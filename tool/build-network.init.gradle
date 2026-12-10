@@ -1,0 +1,26 @@
+settingsEvaluated { settings ->
+  settings.dependencyResolutionManagement.repositories {
+    maven {
+      url = uri("https://maven.aliyun.com/repository/google")
+      content {
+        includeGroupByRegex "com\\.android.*"
+        includeGroupByRegex "androidx\\..*"
+        includeGroupByRegex "com\\.google\\.android.*"
+        includeGroupByRegex "com\\.google\\.testing.*"
+      }
+    }
+  }
+}
+allprojects {
+  buildscript.repositories {
+    maven {
+      url = uri("https://maven.aliyun.com/repository/google")
+      content {
+        includeGroupByRegex "com\\.android.*"
+        includeGroupByRegex "androidx\\..*"
+        includeGroupByRegex "com\\.google\\.android.*"
+        includeGroupByRegex "com\\.google\\.testing.*"
+      }
+    }
+  }
+}
