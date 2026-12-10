@@ -112,11 +112,15 @@ class SyncEngine {
           ? null
           : canonicalJson(remote.toJson());
       final changedWhileWaiting = currentPrint != atSend[id];
-      final conflict = conflictIds.contains(id);
-      if (conflict &&
-          dirty.contains(id) &&
-          current != null &&
-          currentPrint != remotePrint) {
+      // A clean poll has no uploaded change for the server to reject. Detect
+      // both branches changing locally so a newer remote revision is not
+      // silently acknowledged as the base for overwriting it next time.
+      final concurrentPollEdit =
+          changedWhileWaiting &&
+          !dirty.contains(id) &&
+          remotePrint != atSend[id];
+      final conflict = conflictIds.contains(id) || concurrentPollEdit;
+      if (conflict && current != null && currentPrint != remotePrint) {
         final copy = Task.fromJson({
           ...current.toJson(),
           'id': uid(),

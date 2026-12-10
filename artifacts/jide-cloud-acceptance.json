@@ -1,8 +1,8 @@
 {
-  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.0.apk",
-  "bytes": 21133591,
-  "sha256": "9672f622bddf080d6b918175a0610f563a11fdee68db45cfd24858b4ddfe9bdc",
-  "metadata": "package: name='top.yanjie233.jide' versionCode='2' versionName='0.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.1.apk",
+  "bytes": 21133580,
+  "sha256": "e3d6dd51ce24a47721bb4f8dcd3ef16da3b1df85b6017523a889bd2f85a0e0ea",
+  "metadata": "package: name='top.yanjie233.jide' versionCode='3' versionName='0.2.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
   "signing_certificate": "Signer #1 certificate SHA-256 digest: 0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
   "notification_resource_present": true,
   "aot_libraries": [

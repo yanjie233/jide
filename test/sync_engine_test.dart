@@ -101,6 +101,61 @@ void main() {
     expect(upload.any((c) => c['id'] == task.id), false);
   });
 
+  test('空轮询期间两端并发修改保留云端原任务和最新本地副本', () async {
+    for (final remoteDeleted in [false, true]) {
+      SharedPreferences.setMockInitialValues({});
+      final s = TaskStore();
+      await s.load();
+      final task = s.addQuick('两端共有的任务');
+      final engine = SyncEngine(s);
+      await engine.accept({
+        'cursor': 1,
+        'conflicts': [],
+        'items': [
+          {'id': task.id, 'rev': 1, 'deleted': false, 'data': task.toJson()},
+        ],
+      }, engine.prepare());
+      final poll = engine.prepare();
+      expect(poll['changes'], isEmpty);
+      final remote = task.toJson()..['title'] = '另一设备的新内容';
+      task.title = '等待空轮询时的本地编辑';
+      task.event('编辑');
+      final copies = await engine.accept({
+        'cursor': 2,
+        'conflicts': [],
+        'items': [
+          {
+            'id': task.id,
+            'rev': 2,
+            'deleted': remoteDeleted,
+            'data': remoteDeleted ? null : remote,
+          },
+        ],
+      }, poll);
+      expect(copies, 1);
+      expect(
+        s.tasks.any((t) => t.id != task.id && t.title.contains('等待空轮询时的本地编辑')),
+        true,
+      );
+      if (remoteDeleted) {
+        expect(s.tasks.any((t) => t.id == task.id), false);
+      } else {
+        expect(s.tasks.singleWhere((t) => t.id == task.id).title, '另一设备的新内容');
+      }
+      final next = (engine.prepare()['changes'] as List).cast<Map>();
+      expect(next, hasLength(1));
+      expect(next.single['id'], isNot(task.id));
+      expect(next.single['base_rev'], 0);
+      await s.persist();
+      final reloaded = TaskStore();
+      await reloaded.load();
+      expect(
+        reloaded.tasks.map((t) => t.toJson()),
+        s.tasks.map((t) => t.toJson()),
+      );
+    }
+  });
+
   test('云端冲突保留服务器版本并生成本地副本，无效响应不部分写入', () async {
     final s = TaskStore();
     await s.load();

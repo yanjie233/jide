@@ -2,12 +2,12 @@
 
 ## 当前版本
 
-- 源码版本 `0.2.0+2`；Android 包名 `top.yanjie233.jide`，显示名“记得”，版权 `@ Yanjie233`。
-- 安装包：`artifacts/jide-cloud-0.2.0.apk`，21,133,591 bytes。
-- SHA-256：`9672f622bddf080d6b918175a0610f563a11fdee68db45cfd24858b4ddfe9bdc`。
+- 源码版本 `0.2.1+3`；Android 包名 `top.yanjie233.jide`，显示名“记得”，版权 `@ Yanjie233`。
+- 安装包：`artifacts/jide-cloud-0.2.1.apk`，21,133,580 bytes。
+- SHA-256：`e3d6dd51ce24a47721bb4f8dcd3ef16da3b1df85b6017523a889bd2f85a0e0ea`。
 - 使用本机 debug 证书，v2/v3 签名有效。证书 SHA-256 `0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36` 与上一版交付一致。
 - Flutter AOT 为 `arm64-v8a`；部分 JNI 依赖另含其他 ABI。通知图标 `ic_stat_jide` 已在最终资源表校验存在。
-- 本记录替代旧 `0.1.0+1` 体验包；旧包不含云同步。
+- 本记录替代 `0.2.0+2`；修复空轮询期间两端并发修改导致下一轮覆盖云端的边界。
 
 ## 已实现
 
@@ -23,18 +23,18 @@
 
 ## 验证结果
 
-- 完整 36 项 Flutter 测试通过：`proc_ebd052845020`，`00:27 +36: All tests passed!`。
-- `flutter analyze`：`No issues found! (ran in 2.8s)`。
+- 完整 37 项 Flutter 测试通过：`proc_28132bbb1dd5`，`00:28 +37: All tests passed!`。
+- `flutter analyze`：`No issues found! (ran in 5.5s)`。
 - 后端 4 项 pytest 通过；仅测试库弃用提示。
 - 真实公网 HTTPS 双设备验收：一次性配对、上传/下载、重复去重、完成/删除传播、撤销令牌、退出登录全部通过。测试任务已删除。
 - 修复后的 App 实际 TLS 客户端：公网配对、AI 未配置回退、上传/下载/删除通过，`tool/live_cloud_test.dart` exit 0。
 - 管理页 Playwright：手机 393px、桌面 1366px 均无横向溢出，无脚本异常；错误密码、登录、配对、AI 配置/未配置错误、退出登录通过。
 - 页面截图测试通过：`tool/capture_test.dart`，`00:05 +1: All tests passed!`。
-- Android 最终构建：`proc_6c4bd0071bee`，`BUILD SUCCESSFUL in 2m 6s`，285 tasks。
+- Android 最终构建：`proc_0618430cc0ea`，`BUILD SUCCESSFUL in 3m 32s`，285 tasks。
 - Web 最终构建：`proc_b9539d766f77`，`✓ Built build/web`，74.3s。
 - 对 133 项 Git 文件扫描未发现私钥、常见生产令牌、生产管理员密码或已列出的危险执行/SQL拼接模式。
-- 独立客户端审查发现三项问题，已以先失败后通过的回归修复：重新配对期间旧凭据发往新地址；冲突与继续编辑重叠时覆盖远端；无效 AI 日期被自动换算。
-- 后端独立审查被上游模型安全过滤中断；不得宣称该次审查通过。已使用自身代码检查、后端测试和真实公网验收补充核验。
+- 已用先失败后通过的回归修复重新配对地址/凭据混用、冲突期间编辑覆盖远端、无效 AI 日期被自动换算。最终独立复核另发现空轮询期间的并发编辑边界，已增加覆盖云端编辑和云端删除两种分支的回归并修复。
+- 早期审查因上游模型过滤中断；后续限定范围独立复核未发现后端同步事务或上游失败返回的明显功能阻断。范围外安全性及真机表现没有据此保证。
 
 ## 线上服务
 
@@ -81,6 +81,6 @@ Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理
 
 - 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
 - 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
-- 当前源码 GitHub Actions `48598166529`：后端测试与未签名 iOS 构建成功。Android/Web 因 Flutter 默认忽略 Gradle wrapper 文件而失败；已补入 `android/gradlew`、`gradlew.bat` 与 `gradle-wrapper.jar` 并准备重跑。未签名 iOS 包不能直接安装。
+- 云构建已补入 Gradle wrapper。0.2.1 的 Actions 将单独运行并记录结果；旧运行不能代表新版本。未签名 iOS 包不能直接安装。
 - Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
 - 当前为单人任务空间，所有配对设备访问同一份任务。
