@@ -146,6 +146,10 @@ class Settings {
       notifyDevice = '本机提醒';
   int islandHours = 2;
   bool island = true;
+  bool swipeTutorialSeen = false;
+  bool autoSync = true;
+  String aiMode = 'server', aiBaseUrl = '';
+  int aiTimeoutSeconds = 20;
   bool isQuiet(DateTime now) {
     if (!quiet) return false;
     final m = now.hour * 60 + now.minute;
@@ -172,8 +176,13 @@ class Settings {
     'islandRule': islandRule,
     'islandHours': islandHours,
     'island': island,
+    'swipeTutorialSeen': swipeTutorialSeen,
     'server': server,
     'model': model,
+    'autoSync': autoSync,
+    'aiMode': aiMode,
+    'aiBaseUrl': aiBaseUrl,
+    'aiTimeoutSeconds': aiTimeoutSeconds,
     'notifyDevice': notifyDevice,
   };
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -201,8 +210,15 @@ class Settings {
     s.islandRule = j['islandRule'] as String? ?? s.islandRule;
     s.islandHours = (j['islandHours'] as int? ?? 2).clamp(0, 168);
     s.island = j['island'] as bool? ?? true;
+    s.swipeTutorialSeen = j['swipeTutorialSeen'] == true;
     s.server = j['server'] as String? ?? '';
     s.model = j['model'] as String? ?? '';
+    s.autoSync = j['autoSync'] != false;
+    s.aiMode = const ['off', 'server', 'local'].contains(j['aiMode'])
+        ? j['aiMode'] as String
+        : 'server';
+    s.aiBaseUrl = j['aiBaseUrl'] as String? ?? '';
+    s.aiTimeoutSeconds = (j['aiTimeoutSeconds'] as int? ?? 20).clamp(1, 120);
     s.notifyDevice = j['notifyDevice'] as String? ?? '本机提醒';
     return s;
   }
@@ -368,6 +384,7 @@ class TaskStore extends ChangeNotifier {
   List<Task> tasks = [];
   Settings settings = Settings();
   List<String> logs = [];
+  Map<String, dynamic> syncMeta = {};
   SharedPreferences? _prefs;
   String? storageError;
   Future<void> _writes = Future.value();
@@ -384,6 +401,7 @@ class TaskStore extends ChangeNotifier {
           Map<String, dynamic>.from(data['settings'] as Map),
         );
         logs = (data['logs'] as List? ?? []).cast<String>();
+        syncMeta = Map<String, dynamic>.from(data['syncMeta'] as Map? ?? {});
       }
       tickRecurrences(DateTime.now());
     } catch (e) {
@@ -403,6 +421,7 @@ class TaskStore extends ChangeNotifier {
       'tasks': tasks.map((t) => t.toJson()).toList(),
       'settings': settings.toJson(),
       'logs': logs,
+      'syncMeta': syncMeta,
     });
     _writes = _writes.then((_) async {
       try {
@@ -432,10 +451,17 @@ class TaskStore extends ChangeNotifier {
     return list;
   }
 
-  Task addQuick(String text) {
-    final p = parseQuick(text);
+  Task addQuick(String text) => addParsed(text, parseQuick(text));
+
+  Task addParsed(
+    String text,
+    ParsedTask p, {
+    String note = '',
+    String source = '本地时间识别',
+  }) {
     final task = Task(
       title: p.title,
+      note: note,
       original: text.trim(),
       anchor: p.anchor,
       priority: p.priority,
@@ -446,7 +472,7 @@ class TaskStore extends ChangeNotifier {
     if (task.repeat != '不重复' && task.due != null) {
       task.nextOccurrence = following(task.due!, task.repeat, task.customDays);
     }
-    task.event('创建', detail: '本地时间识别');
+    task.event('创建', detail: source);
     tasks.add(task);
     log('已保存任务 ${task.title}');
     persist();
@@ -506,9 +532,32 @@ class TaskStore extends ChangeNotifier {
     persist();
   }
 
+  void deleteTask(Task task) {
+    tasks.removeWhere((t) => t.id == task.id);
+    // Remove only log messages whose title field exactly identifies this task.
+    final title = task.title;
+    logs.removeWhere(
+      (entry) =>
+          [
+            '已保存任务 $title',
+            '已保存 $title',
+            '完成 $title',
+            '放弃 $title',
+            '撤销 $title',
+          ].any((message) => entry.endsWith('  $message')) ||
+          entry.contains('  稍后提醒 $title → '),
+    );
+    log('已删除一条任务记录');
+    persist();
+  }
+
   void restoreSnapshot(Task snapshot) {
     final i = tasks.indexWhere((t) => t.id == snapshot.id);
-    if (i >= 0) tasks[i] = snapshot.clone();
+    if (i >= 0) {
+      tasks[i] = snapshot.clone()..event('撤销');
+    } else {
+      tasks.add(snapshot.clone()..event('撤销'));
+    }
     log('撤销 ${snapshot.title}');
     persist();
   }
@@ -583,6 +632,7 @@ class TaskStore extends ChangeNotifier {
         tasks.add(instance);
       }
       task.nextOccurrence = null;
+      task.event('周期推进');
       changed = true;
     }
     if (changed) persist();

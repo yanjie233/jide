@@ -9,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:jide/main.dart';
 import 'package:jide/domain.dart';
 import 'package:jide/live_preview.dart';
+import 'package:jide/cloud_controller.dart';
+import 'package:jide/connection_page.dart';
 
 void main() {
   testWidgets('capture verified screens', (tester) async {
@@ -37,14 +39,17 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final store = TaskStore();
     await store.load();
+    store.settings.swipeTutorialSeen = true;
     store.addQuick('明天下午3点去南门拿顺丰快递 紧急 #南门顺丰');
     store.addQuick('30分钟后整理本周项目资料 重要 #电脑旁');
     store.addQuick('今天18点买牛奶 一般');
+    final cloud = CloudController(store);
+    addTearDown(cloud.dispose);
     final boundaryKey = GlobalKey();
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundaryKey,
-        child: JideApp(store: store),
+        child: JideApp(store: store, cloud: cloud),
       ),
     );
     await tester.pumpAndSettle();
@@ -73,6 +78,16 @@ void main() {
     await tester.tap(find.text('设置').last);
     await tester.pumpAndSettle();
     await capture('settings');
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: boundaryKey,
+        child: MaterialApp(
+          home: ConnectionPage(store: store, cloud: cloud),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await capture('cloud-settings');
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundaryKey,

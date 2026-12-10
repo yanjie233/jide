@@ -1,9 +1,18 @@
-name: Build Jide frontend
+name: Build Jide
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r server/requirements.txt pytest
+      - run: python -m pytest server/tests -q
   android-web:
     runs-on: ubuntu-latest
     steps:
@@ -13,7 +22,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'ndk;28.2.13676358' 'platforms;android-35' 'cmake;3.22.1'
+        with:
+          packages: platform-tools
+      - run: sdkmanager 'ndk;28.2.13676358' 'platforms;android-35' 'platforms;android-36' 'cmake;3.22.1' 'build-tools;36.0.0'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
@@ -22,8 +33,10 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --release --target-platform android-arm64
-      - run: flutter build web --release
+      - name: Build Android release
+        working-directory: android
+        run: ./gradlew :app:assembleRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon
+      - run: flutter build web --release --no-wasm-dry-run
       - uses: actions/upload-artifact@v4
         with:
           name: jide-android-web

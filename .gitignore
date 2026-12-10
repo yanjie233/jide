@@ -67,3 +67,15 @@ artifacts/*.apk
 artifacts/*.aab
 artifacts/*.ipa
 artifacts/*.zip
+# Admin screenshots can contain ephemeral pairing codes
+artifacts/cloud-admin-*.png
+
+# Runtime cloud credentials and database
+__pycache__/
+.pytest_cache/
+.venv/
+*.sqlite3*
+server/secrets.json
+*.key
+.env
+.env.*

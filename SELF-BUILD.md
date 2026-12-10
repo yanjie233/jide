@@ -1,46 +1,86 @@
-# 记得 · 本轮交付记录
+# 记得 · 云同步版交付记录
 
-## 范围
+## 当前版本
 
-Flutter 本地前端体验版，版本 0.1.0+1，显示名“记得”，版权 @ Yanjie233。
-Android/iOS 共用 lib 下代码，额外提供 Web 构建。系统通知、AI、云同步、系统组件尚未接入，UI 中标注状态。
+- 源码版本 `0.2.0+2`；Android 包名 `top.yanjie233.jide`，显示名“记得”，版权 `@ Yanjie233`。
+- 安装包：`artifacts/jide-cloud-0.2.0.apk`，21,133,591 bytes。
+- SHA-256：`9672f622bddf080d6b918175a0610f563a11fdee68db45cfd24858b4ddfe9bdc`。
+- 使用本机 debug 证书，v2/v3 签名有效。证书 SHA-256 `0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36` 与上一版交付一致。
+- Flutter AOT 为 `arm64-v8a`；部分 JNI 依赖另含其他 ABI。通知图标 `ic_stat_jide` 已在最终资源表校验存在。
+- 本记录替代旧 `0.1.0+1` 体验包；旧包不含云同步。
 
-## 验证证据
+## 已实现
 
-- 功能与交互：13 项测试通过（`proc_790428f6d8a3`，`00:20 +13: All tests passed!`）。
-- 静态检查：`No issues found! (ran in 20.8s)`。
-- 五页截图工具：`proc_f5e3245e1a30`，`00:11 +1: All tests passed!`。
-- 截图检查：任务、编辑、复盘、设置和实时展示预览；任务筛选改为 Wrap，避免右侧截断。
-- Android 构建：`BUILD SUCCESSFUL in 58s`，145 actionable tasks。
-- APK：`build/app/outputs/flutter-apk/app-release.apk`，SHA-256 `bd19c2e24049654bd6f94a2a04ea6b11bdbac794884862751f9ab7a1fc960a2c`。
-- 包信息：`top.yanjie233.jide` / 显示名“记得” / versionCode 1 / versionName 0.1.0 / arm64-v8a。
-- 签名：apksigner 验证通过；v2=true、v3=true，v1=false；当前是本机 debug 签名体验包。
-- Web：`build/web/` 已成功构建。
-- GitHub：源码不含签名材料；私密仓库和 Actions iOS 未签名构建由后续远程验证。
+- 本地优先任务同步：任务、完成、取消、删除和撤销；离线修改保留，恢复网络后重试。
+- 首页搜索左侧三态图标：已同步 / 同步中 / 同步失败，点击手动同步，未配对进入连接设置。
+- 默认自动同步，本地变更约 700ms 后上传，App 打开期间每 30 秒检查，恢复前台时检查。
+- 云端与 App 内两种 OpenAI 兼容 AI，严格校验格式；AI 结果先本地持久化，再上传云端。
+- App AI 超时 1–120 秒，默认 20 秒；失败、超时、未配置或不合格结果会提示并使用本地解析，迟到结果不再创建重复任务。
+- 云端 FastAPI + SQLite 管理页：密码登录、一次性设备配对、撤销设备、统计/记录、AI 配置与测试、修改密码。
+- 管理员密码只保存 scrypt 哈希，设备令牌和 App AI Key 使用平台安全存储；仓库不含运行凭据。
+- 保留既有 UI 变更：任务卡片无完成对勾、右滑到底完成/3 秒撤销、无灰色教程块、无时间筛选收入右侧菜单。
+- Android / iOS 本地通知调度接线；通知操作和后台表现仍须真机验证。
 
-## 构建工具链与排障
+## 验证结果
 
-Flutter 3.50.1，Dart 3.14.0，Java 21，Gradle 9.5.0，AGP 9.3.2。
-SDK `/root/android/sdk`；NDK 28.2.13676358；补装 JNI 模块需要的 Android 35 平台与 CMake 3.22.1。
-Google Maven IPv4 返回 404、IPv6 返回 200；使用按 Google 分组限制的 Aliyun 镜像。
-`tool/build-network.init.gradle` 对 settings dependencyResolutionManagement 和 legacy buildscript 分别注入镜像，兼容 Flutter included build 的仓库策略。
+- 完整 36 项 Flutter 测试通过：`proc_ebd052845020`，`00:27 +36: All tests passed!`。
+- `flutter analyze`：`No issues found! (ran in 2.8s)`。
+- 后端 4 项 pytest 通过；仅测试库弃用提示。
+- 真实公网 HTTPS 双设备验收：一次性配对、上传/下载、重复去重、完成/删除传播、撤销令牌、退出登录全部通过。测试任务已删除。
+- 修复后的 App 实际 TLS 客户端：公网配对、AI 未配置回退、上传/下载/删除通过，`tool/live_cloud_test.dart` exit 0。
+- 管理页 Playwright：手机 393px、桌面 1366px 均无横向溢出，无脚本异常；错误密码、登录、配对、AI 配置/未配置错误、退出登录通过。
+- 页面截图测试通过：`tool/capture_test.dart`，`00:05 +1: All tests passed!`。
+- Android 最终构建：`proc_6c4bd0071bee`，`BUILD SUCCESSFUL in 2m 6s`，285 tasks。
+- Web 最终构建：`proc_b9539d766f77`，`✓ Built build/web`，74.3s。
+- 对 133 项 Git 文件扫描未发现私钥、常见生产令牌、生产管理员密码或已列出的危险执行/SQL拼接模式。
+- 独立客户端审查发现三项问题，已以先失败后通过的回归修复：重新配对期间旧凭据发往新地址；冲突与继续编辑重叠时覆盖远端；无效 AI 日期被自动换算。
+- 后端独立审查被上游模型安全过滤中断；不得宣称该次审查通过。已使用自身代码检查、后端测试和真实公网验收补充核验。
+
+## 线上服务
+
+- 临时管理地址：`https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111`。
+- `jide-cloud` systemd 服务以独立用户运行，nginx HTTPS 44111 代理 `127.0.0.1:44112`，开机启动。
+- 源码 `/opt/jide-cloud/server`；venv `/opt/jide-cloud-venv`；配置 `/etc/jide-cloud/secrets.json`；数据库 `/var/lib/jide-cloud/state.sqlite3`。
+- systemd 设置 `NoNewPrivileges`、`ProtectSystem=strict`、`ProtectHome`；只有私有数据库目录可写。
+- TLS 暂用含公网 IP 的自签名证书。App 追加公开证书到系统根信任，保留主机名与证书校验；浏览器有证书提示。
+- `/downloads/` 对应 `/opt/jide-cloud/downloads/`。上传使用 `.pending` 文件，校验哈希后再更名为正式 APK。
+- 域名映射后需部署匹配域名的可信证书，在 App 更新地址并重新配对。
+- SSH 私钥、管理员哈希和测试登录资料仅位于仓库外私密 scratch，不得提交。
+
+## 工具链与命令
+
+Flutter 3.50.1，Dart 3.14.0，Java 21，Gradle 9.5.0，AGP 9.3.2。SDK `/root/android/sdk`；NDK 28.2.13676358；平台 35/36；CMake 3.22.1；build-tools 36.0.0。
+
+在 `android/` 中执行：
 
 ```sh
 CI=true ANDROID_HOME=/root/android/sdk ANDROID_SDK_ROOT=/root/android/sdk ./gradlew :app:assembleRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon
 ```
 
-SDK 安装用任务私有 hosts 文件与 JAVA_TOOL_OPTIONS，不修改 /etc/hosts。机器专用文件不打入源码。
+Flutter 可靠入口：
 
-## 重要文件
+```sh
+CI=true FLUTTER_SUPPRESS_ANALYTICS=true /opt/flutter/bin/cache/dart-sdk/bin/dart /opt/flutter/bin/cache/flutter_tools.snapshot --suppress-analytics --no-version-check test --reporter expanded
+```
 
-- `lib/domain.dart`：任务模型、本地写入队列、中文解析、周期、备份。
-- `lib/main.dart`：主导航、任务、操作、历史、结算和统计。
-- `lib/task_editor.dart`：编辑表单与校验。
-- `lib/settings_page.dart`：设置、诊断、备份、组件预览。
-- `lib/live_preview.dart`：按规则筛选的紧凑/展开实时展示预览。
-- `test/`：解析、顺延与改期、排序、周期、备份、页面交互。
-- `.github/workflows/build.yml`：安卓/Web 和未签名 iOS 云构建入口，尚未在 GitHub 实际运行。
+Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理。CI 使用相同 Gradle 入口，固定 Android packages，Web 跳过无关 wasm dry run。
 
-## 交付限制
+## 主要文件
 
-Android 为 arm64 release，使用本机 debug 签名，仅供体验。iOS Runner bundle ID 为 `top.yanjie233.jide`，与用户现有描述文件授权包名不符，后续签名需匹配；源码中不含证书、私钥或描述文件。备份导入合并任务，不覆盖本机设置。系统定时催办与声音时长仍未实际接入。
+- `lib/cloud_controller.dart`：安全凭据、自动同步、配对、AI等待和回退。
+- `lib/sync_engine.dart`：revision / cursor / 删除记录 / 冲突副本。
+- `lib/ai_parser.dart`：OpenAI兼容请求、严格任务/日期校验、超时。
+- `lib/connection_page.dart`：云端、AI 与超时配置。
+- `lib/network_client_io.dart`：系统信任根与公开 bootstrap 证书。
+- `lib/domain.dart`：本地模型、持久化、快录、周期与备份。
+- `lib/local_reminders.dart`、`reminder_planner.dart`：本地通知接线和计划。
+- `server/app.py`、`server/static/`、`server/deploy/`：服务器、管理页和部署模板。
+- `.github/workflows/build.yml`：后端测试、Android/Web 和未签名 iOS 编译。
+
+## 验收边界
+
+- 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
+- 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
+- Linux 无 Xcode。上一次 GitHub iOS 未签名构建成功；当前源码的 iOS 构建需要新的 Actions 结果，未签名包不能直接安装。
+- Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
+- 当前为单人任务空间，所有配对设备访问同一份任务。

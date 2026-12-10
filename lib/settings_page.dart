@@ -2,13 +2,16 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'domain.dart';
+import 'cloud_controller.dart';
+import 'connection_page.dart';
+import 'local_reminders.dart';
 import 'task_editor.dart';
-import 'live_preview.dart';
 import 'main.dart' show blue, PriorityPill;
 
 class SettingsPage extends StatefulWidget {
   final TaskStore store;
-  const SettingsPage({super.key, required this.store});
+  final CloudController? cloud;
+  const SettingsPage({super.key, required this.store, this.cloud});
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
@@ -176,69 +179,17 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   Future<void> connection() async {
-    final server = TextEditingController(text: s.server),
-        model = TextEditingController(text: s.model);
-    final form = GlobalKey<FormState>();
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('同步与 AI'),
-        content: SingleChildScrollView(
-          child: Form(
-            key: form,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('本版本仅保存连接偏好，尚未连接服务端。不会上传任务或伪造登录状态。'),
-                const SizedBox(height: 20),
-                TextFormField(
-                  controller: server,
-                  decoration: const InputDecoration(
-                    labelText: '自托管服务器地址',
-                    hintText: 'https://your-server.example',
-                  ),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) return null;
-                    final u = Uri.tryParse(v);
-                    return u == null ||
-                            u.scheme != 'https' ||
-                            u.host.isEmpty ||
-                            u.userInfo.isNotEmpty
-                        ? '请输入不含账号密码的 HTTPS 地址'
-                        : null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: model,
-                  decoration: const InputDecoration(labelText: '模型名称 / 可选'),
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (!form.currentState!.validate()) return;
-              update(() {
-                s.server = server.text.trim();
-                s.model = model.text.trim();
-              });
-              Navigator.pop(ctx);
-            },
-            child: const Text('保存偏好'),
-          ),
-        ],
+    final cloud = widget.cloud;
+    if (cloud == null) {
+      toast('云端服务尚未初始化');
+      return;
+    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ConnectionPage(store: store, cloud: cloud),
       ),
     );
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-    server.dispose();
-    model.dispose();
   }
 
   Future<void> backup(bool importing) async {
@@ -318,7 +269,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> diagnostics() async {
     final text =
-        '记得 0.1.0 前端版\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n系统通知：未接入\nAPNs / 小米推送：未接入\n云同步 / AI：未接入\n小组件 / 实时活动：未接入\n\n${store.logs.join('\n')}';
+        '记得 0.2.0\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n本机通知：${LocalReminderService.instance.lastError ?? '已接入，实际提醒受系统权限限制'}\n云端同步：${widget.cloud?.label ?? '未初始化'}\n同步详情：${widget.cloud?.error ?? '正常'}\nAI：${s.aiMode} / 超时 ${s.aiTimeoutSeconds} 秒\nAPNs / 小米推送 / 系统组件：未接入\n\n${store.logs.join('\n')}';
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -365,10 +316,13 @@ class _SettingsPageState extends State<SettingsPage> {
                 color: blue,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(
-                Icons.done_all_rounded,
-                color: Colors.white,
-                size: 30,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  'assets/branding/jide-mark.png',
+                  width: 48,
+                  height: 48,
+                ),
               ),
             ),
             const SizedBox(width: 14),
@@ -380,7 +334,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     '记得',
                     style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                   ),
-                  Text('任务留在本机，不必登录就能记录', style: TextStyle(fontSize: 12)),
+                  Text('本地记录，联网后自动同步', style: TextStyle(fontSize: 12)),
                 ],
               ),
             ),
@@ -388,18 +342,23 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       ),
       const SizedBox(height: 16),
-      section('提醒策略'),
-      const Padding(
-        padding: EdgeInsets.only(bottom: 8),
-        child: Text(
-          '下面的提醒偏好已保存；系统通知引擎尚未接入。',
-          style: TextStyle(fontSize: 12, color: Colors.grey),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.cloud_outlined),
+        title: const Text('云端同步与 AI'),
+        subtitle: Text(
+          widget.cloud?.paired == true
+              ? '${widget.cloud!.label} · ${s.aiMode == 'off' ? '本地解析' : 'AI 录入'}'
+              : '配对云端、配置 AI 与超时',
         ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: connection,
       ),
+      section('提醒策略'),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
         title: const Text('启用任务提醒'),
-        subtitle: const Text('当前仅保存偏好，不代表通知权限已获得'),
+        subtitle: const Text('本机通知接入后，在截止和催办时间提示'),
         value: s.notifications,
         onChanged: (v) => update(() => s.notifications = v),
       ),
@@ -458,73 +417,7 @@ class _SettingsPageState extends State<SettingsPage> {
           trailing: Text(minuteText(s.reviewAt)),
           onTap: () => pickTime('每日结算时间', s.reviewAt, (v) => s.reviewAt = v),
         ),
-      const Divider(height: 30),
-      section('实时展示与组件'),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('锁屏实时展示'),
-        subtitle: const Text('iPhone 13 使用锁屏实时活动；本版未接入'),
-        value: s.island,
-        onChanged: (v) => update(() => s.island = v),
-      ),
-      DropdownButtonFormField<String>(
-        initialValue: s.islandRule,
-        decoration: const InputDecoration(labelText: '展示范围'),
-        items: [
-          '仅紧急和重要',
-          '所有待办',
-        ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
-        onChanged: (v) => update(() => s.islandRule = v!),
-      ),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('提前展示'),
-        trailing: Text('${s.islandHours} 小时'),
-        onTap: () async {
-          final n = await number('截止前多少小时展示', s.islandHours, 0, 168);
-          if (n != null) update(() => s.islandHours = n);
-        },
-      ),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('组件预览'),
-        subtitle: const Text('查看小、中、大尺寸的任务展示'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(builder: (_) => WidgetPreview(store: store)),
-        ),
-      ),
-      const Divider(height: 30),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('实时展示预览'),
-        subtitle: const Text('紧凑态、展开态、倒计时与快捷结算'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(builder: (_) => LivePreview(store: store)),
-        ),
-      ),
-      section('连接与数据'),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.cloud_off_outlined),
-        title: const Text('本地模式'),
-        subtitle: Text(s.server.isEmpty ? '云同步与 AI 尚未连接' : '已保存服务器地址，尚未建立连接'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: connection,
-      ),
-      DropdownButtonFormField<String>(
-        initialValue: s.notifyDevice,
-        decoration: const InputDecoration(labelText: '跨端提醒偏好 / 待接入'),
-        items: [
-          '本机提醒',
-          '仅主设备提醒',
-          '所有设备提醒',
-        ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
-        onChanged: (v) => update(() => s.notifyDevice = v!),
-      ),
+      section('数据'),
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.ios_share),
@@ -563,7 +456,7 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       const SizedBox(height: 26),
       const Text(
-        '记得 0.1.0 · 本地前端版\n@ Yanjie233',
+        '记得 0.2.0 · 本地与云端\n@ Yanjie233',
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12, color: Colors.grey),
       ),
