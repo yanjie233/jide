@@ -44,6 +44,7 @@
 - systemd 设置 `NoNewPrivileges`、`ProtectSystem=strict`、`ProtectHome`；只有私有数据库目录可写。
 - TLS 暂用含公网 IP 的自签名证书。App 追加公开证书到系统根信任，保留主机名与证书校验；浏览器有证书提示。
 - `/downloads/` 对应 `/opt/jide-cloud/downloads/`。上传使用 `.pending` 文件，校验哈希后再更名为正式 APK。
+- 直链 `https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.1.apk` 已完成严格 TLS 全量下载校验，21,133,580 bytes 与本地 SHA-256 一致；HTTP 200、Range 206、APK MIME 均正确。临时传输监听已关闭。
 - 域名映射后需部署匹配域名的可信证书，在 App 更新地址并重新配对。
 - SSH 私钥、管理员哈希和测试登录资料仅位于仓库外私密 scratch，不得提交。
 
@@ -81,6 +82,6 @@ Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理
 
 - 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
 - 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
-- 云构建已补入 Gradle wrapper。旧运行 `48599087572` 的 Android/Web、后端及未签名 iOS 步骤均成功，但汇总状态仍停留 `in_progress`。0.2.1 提交 `a329212` 已推送，多次触发 Actions 返回 HTTP 500，尚无新运行；本地 Android/Web 构建与完整测试已通过。未签名 iOS 包不能直接安装。
+- 云构建已补入 Gradle wrapper。旧运行 `48599087572` 全部成功。0.2.1 提交 `c9f828a` 对应运行 `48602382979`：后端与未签名 iOS 已通过，Android/Web 进行中；本地 Android/Web 构建与完整测试均通过。未签名 iOS 包不能直接安装。
 - Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
 - 当前为单人任务空间，所有配对设备访问同一份任务。

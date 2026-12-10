@@ -14,5 +14,8 @@
     "Verified using v3 scheme (APK Signature Scheme v3): true",
     "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
     "Verified using v4 scheme (APK Signature Scheme v4): false"
-  ]
+  ],
+  "download_url": "https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.1.apk",
+  "remote_sha256_matches": true,
+  "https_full_download_sha256_matches": true
 }
