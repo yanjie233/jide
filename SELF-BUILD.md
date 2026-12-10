@@ -81,6 +81,6 @@ Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理
 
 - 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
 - 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
-- Linux 无 Xcode。上一次 GitHub iOS 未签名构建成功；当前源码的 iOS 构建需要新的 Actions 结果，未签名包不能直接安装。
+- 当前源码 GitHub Actions `48598166529`：后端测试与未签名 iOS 构建成功。Android/Web 因 Flutter 默认忽略 Gradle wrapper 文件而失败；已补入 `android/gradlew`、`gradlew.bat` 与 `gradle-wrapper.jar` 并准备重跑。未签名 iOS 包不能直接安装。
 - Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
 - 当前为单人任务空间，所有配对设备访问同一份任务。
