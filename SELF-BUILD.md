@@ -31,7 +31,7 @@
 - 管理页 Playwright：手机 393px、桌面 1366px 均无横向溢出，无脚本异常；错误密码、登录、配对、AI 配置/未配置错误、退出登录通过。
 - 页面截图测试通过：`tool/capture_test.dart`，`00:05 +1: All tests passed!`。
 - Android 最终构建：`proc_0618430cc0ea`，`BUILD SUCCESSFUL in 3m 32s`，285 tasks。
-- Web 最终构建：`proc_b9539d766f77`，`✓ Built build/web`，74.3s。
+- Web 0.2.1 构建：`proc_c48eca84feaa`，`✓ Built build/web`，70.4s。
 - 对 133 项 Git 文件扫描未发现私钥、常见生产令牌、生产管理员密码或已列出的危险执行/SQL拼接模式。
 - 已用先失败后通过的回归修复重新配对地址/凭据混用、冲突期间编辑覆盖远端、无效 AI 日期被自动换算。最终独立复核另发现空轮询期间的并发编辑边界，已增加覆盖云端编辑和云端删除两种分支的回归并修复。
 - 早期审查因上游模型过滤中断；后续限定范围独立复核未发现后端同步事务或上游失败返回的明显功能阻断。范围外安全性及真机表现没有据此保证。
@@ -81,6 +81,6 @@ Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理
 
 - 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
 - 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
-- 云构建已补入 Gradle wrapper。0.2.1 的 Actions 将单独运行并记录结果；旧运行不能代表新版本。未签名 iOS 包不能直接安装。
+- 云构建已补入 Gradle wrapper。旧运行 `48599087572` 的 Android/Web、后端及未签名 iOS 步骤均成功，但汇总状态仍停留 `in_progress`。0.2.1 提交 `a329212` 已推送，多次触发 Actions 返回 HTTP 500，尚无新运行；本地 Android/Web 构建与完整测试已通过。未签名 iOS 包不能直接安装。
 - Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
 - 当前为单人任务空间，所有配对设备访问同一份任务。

@@ -1,6 +1,10 @@
 name: Build Jide
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feat/cloud-sync-ai
 permissions:
   contents: read
 jobs:
