@@ -49,6 +49,7 @@ app.*.map.json
 
 # Local build state and generated platform files
 **/.gradle/
+**/build/
 **/ephemeral/
 **/.cxx/
 

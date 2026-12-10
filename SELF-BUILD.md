@@ -16,6 +16,7 @@ Android/iOS 共用 lib 下代码，额外提供 Web 构建。系统通知、AI�
 - 包信息：`top.yanjie233.jide` / 显示名“记得” / versionCode 1 / versionName 0.1.0 / arm64-v8a。
 - 签名：apksigner 验证通过；v2=true、v3=true，v1=false；当前是本机 debug 签名体验包。
 - Web：`build/web/` 已成功构建。
+- GitHub：源码不含签名材料；私密仓库和 Actions iOS 未签名构建由后续远程验证。
 
 ## 构建工具链与排障
 
