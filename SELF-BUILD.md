@@ -82,6 +82,6 @@ Google Maven 的机器网络限制通过 `tool/build-network.init.gradle` 处理
 
 - 尚未在用户 Android 真机安装；系统通知、后台限制与实际声音/震动需用户实测。
 - 尚未提供真实 AI 上游 endpoint/model/key，不能宣称真实模型已接通。接口格式、时区、超时和回退已受控验证。
-- 云构建已补入 Gradle wrapper。旧运行 `48599087572` 全部成功。0.2.1 提交 `c9f828a` 对应运行 `48602382979`：后端与未签名 iOS 已通过，Android/Web 进行中；本地 Android/Web 构建与完整测试均通过。未签名 iOS 包不能直接安装。
+- 云构建已补入 Gradle wrapper。0.2.1 提交 `c9f828a` 对应运行 `48602382979` 已全部成功：后端测试、Android release、Web release、未签名 iOS 编译与产物上传。完整本地测试和本地 Android/Web 构建也通过。未签名 iOS 包不能直接安装。
 - Runner bundle ID 为 `top.yanjie233.jide`，与用户原描述文件授权包名不匹配，签名需单独处理。
 - 当前为单人任务空间，所有配对设备访问同一份任务。
