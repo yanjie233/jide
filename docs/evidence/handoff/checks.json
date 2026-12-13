@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-13",
+  "client_version": "0.2.5+7",
+  "dart_analyze": "passed",
+  "flutter_test": {
+    "passed": 68,
+    "log": "docs/evidence/handoff/flutter-test.log"
+  },
+  "backend_test": {
+    "passed": 36,
+    "warnings": 1,
+    "log": "docs/evidence/handoff/backend-test.log"
+  },
+  "native_test": {
+    "passed": 9,
+    "log": "docs/evidence/handoff/native-test-and-lint.log"
+  },
+  "android_lint": {
+    "errors": 0,
+    "warnings": 18
+  },
+  "source_history_secret_scan": {
+    "tool": "gitleaks 8.30.1",
+    "commits_scanned": 8,
+    "findings": 0
+  },
+  "tracked_snapshot_secret_scan": {
+    "tool": "gitleaks 8.30.1",
+    "findings": 0
+  },
+  "historical_archive_secret_scan": {
+    "tool": "gitleaks 8.30.1",
+    "findings": 0
+  },
+  "source_review_passed": false,
+  "unfixed_reproduced_issue_ids": ["JIDE-H001", "JIDE-H002", "JIDE-H003", "JIDE-H004"],
+  "known_issue_diagnostics": "4 observed defects reproduced; not a fix verification",
+  "production_modified": false,
+  "device_retested_during_handoff": false,
+  "apk_rebuilt_during_handoff": false
+}

@@ -1,0 +1,55 @@
+{
+  "version": "0.2.5+7",
+  "package": "top.yanjie233.jide",
+  "artifact": "/root/projects/jide/artifacts/jide-cloud-0.2.5-arm64.apk",
+  "bytes": 11258518,
+  "sha256": "a75744679c00558ff996827da6b71063f881fe448a25368f3cd54b50d12c0e89",
+  "min_sdk": 24,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "zip_integrity": "passed",
+  "gradle_build": "passed",
+  "gradle_command": "CI=true ANDROID_HOME=/root/android/sdk ANDROID_SDK_ROOT=/root/android/sdk ./gradlew :jide_island:testDebugUnitTest :app:assembleRelease :app:lintRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon",
+  "full_flutter_regression_tests": 67,
+  "island_module_tests_with_added_sdk26_boundary": 5,
+  "native_tests": [
+    {
+      "suite": "top.yanjie233.jide.island.IslandLegacyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "top.yanjie233.jide.island.IslandPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "top.yanjie233.jide.island.RootIdentityTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "total_native_tests": 9,
+  "lint_counts": {
+    "Warning": 18
+  },
+  "dart_analyze": "passed",
+  "independent_static_review": "artifacts/jide-island-review-0.2.5.json",
+  "signing_certificate_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
+  "signing_schemes_verified": [
+    "v1 with --min-sdk-version 23",
+    "v2",
+    "v3"
+  ],
+  "same_signing_certificate_as_previous_release": true,
+  "evidence_logs": [
+    "/root/.hermes/cache/scratch/jide-island-api24-release.log",
+    "/root/.hermes/cache/scratch/jide-island-api24-regression.log",
+    "/root/.hermes/cache/scratch/jide-island-api26-boundary.log",
+    "/root/.hermes/cache/scratch/jide-island-api24-analyze.log"
+  ]
+}

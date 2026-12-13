@@ -10,6 +10,7 @@ void main() {
   Future<TaskStore> store() async {
     final s = TaskStore();
     await s.load();
+    s.settings.swipeTutorialSeen = true;
     return s;
   }
 
@@ -62,7 +63,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('编辑器校验、复盘、设置和组件预览在小屏正常', (tester) async {
+  testWidgets('编辑器校验、复盘和设置在小屏正常，隐藏未接入入口', (tester) async {
     tester.view.physicalSize = const Size(360, 780);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -90,19 +91,13 @@ void main() {
     await tester.tapAt(const Offset(20, 60));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('组件预览'),
+      find.text('数据'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('组件预览'));
-    await tester.pumpAndSettle();
-    expect(find.text('小号 · 当前第一件事'), findsOneWidget);
-    await tester.tap(find.byTooltip('完成任务').first);
-    await tester.pumpAndSettle();
-    expect(s.pending, isEmpty);
-    await tester.tap(find.text('撤销'));
-    await tester.pumpAndSettle();
+    expect(find.text('组件预览'), findsNothing);
+    expect(find.text('实时展示预览'), findsNothing);
     expect(s.pending.length, 1);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

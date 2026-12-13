@@ -6,6 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'domain.dart';
 import 'task_editor.dart';
 import 'settings_page.dart';
+import 'task_effects.dart';
+import 'local_reminders.dart';
+import 'cloud_controller.dart';
+import 'connection_page.dart';
+import 'android_background.dart';
 
 const blue = Color(0xFF2854D8);
 const priorityColors = [
@@ -18,12 +23,18 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = TaskStore();
   await store.load();
-  runApp(JideApp(store: store));
+  await LocalReminderService.instance.initialize();
+  await LocalReminderService.instance.synchronize(store.tasks, store.settings);
+  final cloud = CloudController(store);
+  await cloud.initialize();
+  runApp(JideApp(store: store, cloud: cloud));
+  unawaited(initializeBackgroundPolling());
 }
 
 class JideApp extends StatelessWidget {
   final TaskStore store;
-  const JideApp({super.key, required this.store});
+  final CloudController? cloud;
+  const JideApp({super.key, required this.store, this.cloud});
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: store,
@@ -40,7 +51,7 @@ class JideApp extends StatelessWidget {
           : ThemeMode.system,
       theme: makeTheme(Brightness.light),
       darkTheme: makeTheme(Brightness.dark),
-      home: HomePage(store: store),
+      home: HomePage(store: store, cloud: cloud),
     ),
   );
 }
@@ -74,7 +85,8 @@ ThemeData makeTheme(Brightness b) {
 
 class HomePage extends StatefulWidget {
   final TaskStore store;
-  const HomePage({super.key, required this.store});
+  final CloudController? cloud;
+  const HomePage({super.key, required this.store, this.cloud});
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -82,35 +94,120 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   int tab = 0, filter = 0;
   String query = '', historyFilter = '全部';
-  bool searching = false;
+  bool searching = false, tutorialQueued = false, quickBusy = false;
+  final cancelling = <String>{};
+  final cancelTimers = <String, Timer>{};
+  final cancelCommits = <String, VoidCallback>{};
   final quick = TextEditingController(), search = TextEditingController();
-  Timer? timer;
+  Timer? timer, deviceRefresh;
   TaskStore get store => widget.store;
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    widget.cloud?.addListener(cloudChanged);
+    store.addListener(storeChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final granted = await LocalReminderService.instance
+          .ensureStartupPermission();
+      if (!mounted) return;
+      if (!granted && LocalReminderService.instance.supported) {
+        message('通知未开启，无法收到任务提醒；可在设置中授权');
+      }
+      await refreshDeviceState();
+    });
     timer = Timer.periodic(const Duration(seconds: 30), (_) {
       store.tickRecurrences(DateTime.now());
+      LocalReminderService.instance.synchronize(store.tasks, store.settings);
       if (mounted) setState(() {});
     });
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      store.tickRecurrences(DateTime.now());
-      setState(() {});
-    }
+    widget.cloud?.setForeground(state == AppLifecycleState.resumed);
+    if (state == AppLifecycleState.resumed) unawaited(refreshDeviceState());
+  }
+
+  Future<void> refreshDeviceState() async {
+    await store.reload();
+    if (!mounted) return;
+    store.tickRecurrences(DateTime.now());
+    await LocalReminderService.instance.refreshPermissionStatus();
+    await widget.cloud?.pollAiJobs();
+    if (store.settings.autoSync) await widget.cloud?.sync();
+    if (!mounted) return;
+    await LocalReminderService.instance.synchronize(
+      store.tasks,
+      store.settings,
+    );
+    await updateHomeWidget(store);
+    if (mounted) setState(() {});
+  }
+
+  void storeChanged() {
+    deviceRefresh?.cancel();
+    deviceRefresh = Timer(const Duration(milliseconds: 350), () async {
+      if (!mounted) return;
+      await store.flush();
+      await LocalReminderService.instance.synchronize(
+        store.tasks,
+        store.settings,
+      );
+      await updateHomeWidget(store);
+    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.cloud?.removeListener(cloudChanged);
+    store.removeListener(storeChanged);
+    deviceRefresh?.cancel();
     timer?.cancel();
+    for (final timer in cancelTimers.values) {
+      timer.cancel();
+    }
+    for (final commit in cancelCommits.values) {
+      commit();
+    }
     quick.dispose();
     search.dispose();
     super.dispose();
+  }
+
+  void cloudChanged() {
+    if (!mounted) return;
+    setState(() {});
+    final notice = widget.cloud?.notice;
+    if (notice != null) {
+      widget.cloud?.notice = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) message(notice);
+      });
+    }
+    if (widget.cloud?.status == CloudStatus.synced) {
+      LocalReminderService.instance.synchronize(store.tasks, store.settings);
+    }
+  }
+
+  Future<void> manualSync() async {
+    final cloud = widget.cloud;
+    if (cloud == null || !cloud.paired) {
+      if (cloud != null) {
+        await Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => ConnectionPage(store: store, cloud: cloud),
+          ),
+        );
+      } else {
+        message('请打开设置配置云端连接');
+      }
+      return;
+    }
+    await cloud.sync();
+    if (mounted) message(cloud.error ?? '已同步');
   }
 
   void message(String text) {
@@ -129,7 +226,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void complete(Task task, [String status = 'done']) {
     final snapshot = task.clone();
     store.settle(task, status);
+    LocalReminderService.instance.synchronize(store.tasks, store.settings);
     if (store.settings.haptics) HapticFeedback.mediumImpact();
+    LocalReminderService.instance.synchronize(store.tasks, store.settings);
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -143,6 +242,96 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ),
       ),
     );
+  }
+
+  void queueTutorial() {
+    if (tutorialQueued ||
+        store.settings.swipeTutorialSeen ||
+        store.pending.isEmpty ||
+        tab != 0) {
+      return;
+    }
+    tutorialQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || tab != 0 || ModalRoute.of(context)?.isCurrent != true) {
+        tutorialQueued = false;
+        return;
+      }
+      final result = await showSwipeTutorial(context);
+      if (!mounted || result != true) {
+        tutorialQueued = false;
+        return;
+      }
+      store.settings.swipeTutorialSeen = true;
+      await store.persist();
+      tutorialQueued = false;
+    });
+  }
+
+  Future<void> cancelTask(Task task) async {
+    if (cancelling.contains(task.id) || !task.pending) return;
+    var keep = true;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, change) => AlertDialog(
+          title: const Text('取消任务？'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(task.title),
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('保留该任务记录'),
+                subtitle: Text(keep ? '取消后可在历史记录中查看或恢复' : '记错了，彻底删除这条任务和操作记录'),
+                value: keep,
+                onChanged: (v) => change(() => keep = v ?? true),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('返回'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(keep ? '确认取消' : '彻底删除'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true || !mounted || !task.pending) return;
+    final snapshot = task.clone();
+    cancelCommits[task.id] = () {
+      if (keep) {
+        store.settle(task, 'cancelled');
+      } else {
+        store.deleteTask(task);
+      }
+      LocalReminderService.instance.synchronize(store.tasks, store.settings);
+    };
+    setState(() => cancelling.add(task.id));
+    cancelTimers[task.id] = Timer(const Duration(milliseconds: 850), () {
+      cancelTimers.remove(task.id);
+      cancelCommits.remove(task.id)?.call();
+      if (!mounted) return;
+      setState(() => cancelling.remove(task.id));
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 3),
+          content: Text(keep ? '已取消，记录已保留' : '已删除任务记录'),
+          action: SnackBarAction(
+            label: '撤销',
+            onPressed: () => store.restoreSnapshot(snapshot),
+          ),
+        ),
+      );
+    });
   }
 
   Future<void> snooze(Task task) async {
@@ -177,6 +366,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 trailing: Text(dateText(option.$2)),
                 onTap: () {
                   store.snooze(task, option.$2);
+                  LocalReminderService.instance.synchronize(
+                    store.tasks,
+                    store.settings,
+                  );
                   Navigator.pop(ctx);
                   message('已设为${dateText(option.$2)}提醒');
                 },
@@ -280,10 +473,19 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   ),
                 ),
               if (task.pending)
+                FilledButton.icon(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    complete(task);
+                  },
+                  icon: const Icon(Icons.check),
+                  label: const Text('完成任务'),
+                ),
+              if (task.pending)
                 TextButton.icon(
                   onPressed: () {
                     Navigator.pop(ctx);
-                    complete(task, 'cancelled');
+                    cancelTask(task);
                   },
                   icon: const Icon(Icons.block, size: 18),
                   label: const Text('放弃 / 取消这件事'),
@@ -333,6 +535,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   );
   @override
   Widget build(BuildContext context) {
+    queueTutorial();
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       appBar: AppBar(
@@ -341,6 +544,26 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 26),
         ),
         actions: [
+          if (tab == 0)
+            IconButton(
+              key: const Key('cloudSync'),
+              tooltip: widget.cloud?.label ?? '同步失败',
+              onPressed: manualSync,
+              icon: widget.cloud?.status == CloudStatus.syncing
+                  ? const SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(
+                      widget.cloud?.status == CloudStatus.synced
+                          ? Icons.cloud_done_outlined
+                          : Icons.cloud_off_outlined,
+                      color: widget.cloud?.status == CloudStatus.synced
+                          ? priorityColors[2]
+                          : priorityColors[0],
+                    ),
+            ),
           if (tab == 0)
             IconButton(
               tooltip: '搜索任务',
@@ -369,7 +592,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               ? tasksPage()
               : tab == 1
               ? reviewPage()
-              : SettingsPage(store: store),
+              : SettingsPage(store: store, cloud: widget.cloud),
         ),
       ),
       bottomNavigationBar: Column(
@@ -391,12 +614,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     child: TextField(
                       key: const Key('quickInput'),
                       controller: quick,
+                      enabled: !quickBusy,
                       minLines: 1,
                       maxLines: 3,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => quickSave(),
                       decoration: const InputDecoration(
-                        hintText: '记一句话，例如明天下午3点取快递',
+                        hintText: '一句话记下',
                         contentPadding: EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 13,
@@ -408,13 +632,19 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   IconButton.filled(
                     key: const Key('quickSave'),
                     tooltip: '立即保存',
-                    onPressed: quickSave,
-                    icon: const Icon(Icons.arrow_upward_rounded),
+                    onPressed: quickBusy ? null : quickSave,
+                    icon: quickBusy
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.arrow_upward_rounded),
                   ),
                   IconButton(
                     tooltip: '详细录入',
                     onPressed: () => editor(),
-                    icon: const Icon(Icons.tune_rounded),
+                    icon: const Icon(Icons.add_rounded),
                   ),
                 ],
               ),
@@ -442,16 +672,40 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  void quickSave() {
-    if (quick.text.trim().isEmpty) return;
+  Future<void> quickSave() async {
+    if (quickBusy || quick.text.trim().isEmpty) return;
     if (quick.text.length > 2000) {
       message('快录最多输入 2000 字，长内容请放入备注');
       return;
     }
-    final t = store.addQuick(quick.text);
-    quick.clear();
+    final text = quick.text.trim();
+    setState(() => quickBusy = true);
     FocusScope.of(context).unfocus();
-    message(t.due == null ? '已保存，尚未设置截止时间' : '已保存，截止${dateText(t.due)}');
+    try {
+      final cloud = widget.cloud;
+      final result = cloud == null
+          ? QuickSaveResult(store.addQuick(text))
+          : await cloud.addQuick(text);
+      await store.persist();
+      unawaited(
+        LocalReminderService.instance.synchronize(store.tasks, store.settings),
+      );
+      if (!mounted) return;
+      quick.clear();
+      final t = result.task;
+      message(
+        result.fallback ??
+            (result.pendingAI
+                ? '已保存，云端 AI 正在识别，完成后会自动更新'
+                : t.due == null
+                ? '已保存，尚未设置截止时间'
+                : '${result.usedAI ? 'AI 已识别并保存' : '已保存'}，截止${dateText(t.due)}'),
+      );
+    } catch (_) {
+      if (mounted) message('保存失败，请保留输入内容并重试');
+    } finally {
+      if (mounted) setState(() => quickBusy = false);
+    }
   }
 
   Widget tasksPage() {
@@ -531,43 +785,50 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ],
         ),
         const SizedBox(height: 20),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.notifications_none_rounded, color: blue),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: Text('本地前端版 · 系统通知尚未接入', style: TextStyle(fontSize: 13)),
-              ),
-              TextButton(
-                onPressed: () => setState(() => tab = 2),
-                child: const Text('查看'),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
+
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final entry in [
-              '全部',
-              '今天',
-              '超时',
-              '高优先',
-              '无时间',
-            ].asMap().entries)
-              ChoiceChip(
-                label: Text(entry.value),
-                selected: filter == entry.key,
-                onSelected: (_) => setState(() => filter = entry.key),
+            Expanded(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final entry in ['全部', '今天', '超时', '高优先'].asMap().entries)
+                    ChoiceChip(
+                      label: Text(entry.value),
+                      selected: filter == entry.key,
+                      showCheckmark: false,
+                      onSelected: (_) => setState(() => filter = entry.key),
+                    ),
+                ],
               ),
+            ),
+            PopupMenuButton<int>(
+              tooltip: '筛选任务',
+              initialValue: filter,
+              onSelected: (value) => setState(() => filter = value),
+              icon: Icon(
+                Icons.filter_list_rounded,
+                color: filter == 4
+                    ? Theme.of(context).colorScheme.primary
+                    : null,
+              ),
+              itemBuilder: (_) => [
+                for (final entry in [
+                  '全部',
+                  '今天',
+                  '超时',
+                  '高优先',
+                  '无时间',
+                ].asMap().entries)
+                  CheckedPopupMenuItem<int>(
+                    value: entry.key,
+                    checked: filter == entry.key,
+                    child: Text(entry.value),
+                  ),
+              ],
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -722,6 +983,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 PopupMenuButton<String>(
                   tooltip: '任务操作',
                   onSelected: (v) {
+                    if (cancelling.contains(task.id)) return;
                     if (v == 'pin') {
                       task.pinned = !task.pinned;
                       task.event(task.pinned ? '置顶' : '取消置顶');
@@ -729,7 +991,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     }
                     if (v == 'edit') editor(task);
                     if (v == 'snooze') snooze(task);
-                    if (v == 'cancel') complete(task, 'cancelled');
+                    if (v == 'cancel') cancelTask(task);
+                    if (v == 'done') complete(task);
                     if (v == 'resume') {
                       store.snooze(
                         task,
@@ -742,6 +1005,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     }
                   },
                   itemBuilder: (_) => [
+                    const PopupMenuItem(value: 'done', child: Text('完成任务')),
                     PopupMenuItem(
                       value: 'pin',
                       child: Text(task.pinned ? '取消置顶' : '置顶'),
@@ -764,7 +1028,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (historical) return content;
     return Dismissible(
       key: ValueKey('${task.id}-${task.status}'),
-      direction: DismissDirection.startToEnd,
+      direction: cancelling.contains(task.id)
+          ? DismissDirection.none
+          : DismissDirection.startToEnd,
       dismissThresholds: const {DismissDirection.startToEnd: .9},
       background: Container(
         alignment: Alignment.centerLeft,
@@ -786,7 +1052,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         complete(task);
         return false;
       },
-      child: content,
+      child: CancellationEffect(
+        active: cancelling.contains(task.id),
+        child: content,
+      ),
     );
   }
 
@@ -1065,7 +1334,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             },
           ),
         const Text(
-          '统计只使用本机真实记录；尚未接入通知，因此催办次数暂为 0。',
+          '统计只使用本机记录。',
           style: TextStyle(fontSize: 12, color: Colors.grey),
         ),
       ],

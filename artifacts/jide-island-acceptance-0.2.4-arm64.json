@@ -1,0 +1,53 @@
+{
+  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.4-arm64.apk",
+  "bytes": 11256596,
+  "sha256": "305ec2bdf637df72de6ed33a5252436735e0299b8b7766290595070a31f6a790",
+  "package": "top.yanjie233.jide",
+  "version": "0.2.4+6",
+  "native_abis": [
+    "arm64-v8a"
+  ],
+  "native_libraries_compressed": true,
+  "telegram_size_limit_bytes": 20000000,
+  "telegram_size_check": "passed",
+  "signing_certificate_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
+  "signing_schemes": {
+    "v1_min_api_23": true,
+    "v2": true,
+    "v3": true
+  },
+  "build_log": "/root/.hermes/cache/scratch/jide-island-phone-final-build.log",
+  "build_result": "BUILD SUCCESSFUL in 1m 28s",
+  "lint_errors": 0,
+  "lint_warnings": 18,
+  "packaging_only_change": true,
+  "functional_test_reference": "artifacts/jide-island-acceptance-0.2.4.json",
+  "device": {
+    "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.4-arm64.apk",
+    "sha256": "305ec2bdf637df72de6ed33a5252436735e0299b8b7766290595070a31f6a790",
+    "installed_sha256": "305ec2bdf637df72de6ed33a5252436735e0299b8b7766290595070a31f6a790",
+    "installed_apk_matches_delivery": true,
+    "serial": "emulator-5580",
+    "device_manufacturer": "Google",
+    "device_model": "sdk_gphone64_x86_64",
+    "android_sdk": "35",
+    "build_type": "userdebug",
+    "launch": "passed",
+    "ordinary_notification_with_focus_payload": "passed",
+    "in_app_stock_su_denial_displayed": "passed",
+    "in_app_root_send_denial_displayed": "passed",
+    "privileged_app_process_entry": {
+      "ok": true,
+      "uid": 0,
+      "posted": true,
+      "message": "root 已提交通知；超级岛显示仍由 SystemUI 决定"
+    },
+    "root_notification_op_pkg_android_and_focus_payload": "passed",
+    "clear_notifications": "passed",
+    "copy_diagnostics_button": "invoked without crash",
+    "xiaomi_systemui_visual_island": "not tested: emulator is not Xiaomi",
+    "magisk_kernelsu_grant_and_app_root_success": "not tested: emulator stock su only permits shell/root",
+    "guest_security_policy_modified": false,
+    "evidence_directory": "/root/.hermes/cache/scratch/jide-island-phone-device"
+  }
+}

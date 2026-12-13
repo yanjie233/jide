@@ -1,0 +1,66 @@
+{
+  "release_tag": "handoff-0.2.5",
+  "note": "Historical binaries/archives are stored as separate GitHub Release assets. Old 0.1.0 source ZIP is incomplete relative to the 0.2.5 handoff; use current source ZIP. No credentials or build caches are included.",
+  "files": [
+    {
+      "file": "jide-cloud-0.2.0.apk",
+      "bytes": 21133591,
+      "sha256": "9672f622bddf080d6b918175a0610f563a11fdee68db45cfd24858b4ddfe9bdc",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.1.apk",
+      "bytes": 21133580,
+      "sha256": "e3d6dd51ce24a47721bb4f8dcd3ef16da3b1df85b6017523a889bd2f85a0e0ea",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.2.apk",
+      "bytes": 22404864,
+      "sha256": "88b215c8dea6d53fe737337a07d10035718ea6243958a5a07c83303b44a615b0",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.3.apk",
+      "bytes": 22404863,
+      "sha256": "b94bf53dbb0765a7109c9b766b8df5755a377c90ab512df2ffefdc16983bccc1",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.4-arm64.apk",
+      "bytes": 11256596,
+      "sha256": "305ec2bdf637df72de6ed33a5252436735e0299b8b7766290595070a31f6a790",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.4.apk",
+      "bytes": 43024343,
+      "sha256": "a39d1e406a168c4918a9d65d6e11509e652861ce411f57f0ec1de192fed143c2",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-cloud-0.2.5-arm64.apk",
+      "bytes": 11258518,
+      "sha256": "a75744679c00558ff996827da6b71063f881fe448a25368f3cd54b50d12c0e89",
+      "status": "current APK"
+    },
+    {
+      "file": "jide-source-0.1.0.zip",
+      "bytes": 204876,
+      "sha256": "66ada5ebfc64dfc85efb1e294a1bad834f59f00fea0cba6c19e33cd624e643e3",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-ui-update.apk",
+      "bytes": 20657232,
+      "sha256": "92a53de6016446991d0ec699022c842411fc5cde6e40968021a8ae21a1277481",
+      "status": "historical; superseded; not the current source baseline"
+    },
+    {
+      "file": "jide-web-0.1.0.zip",
+      "bytes": 14268405,
+      "sha256": "0eecc3b1d5795b24a853de35e54a179fb51b3235c39925e6f2f594a0bbbfc020",
+      "status": "historical; superseded; not the current source baseline"
+    }
+  ]
+}

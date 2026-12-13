@@ -67,3 +67,32 @@ artifacts/*.apk
 artifacts/*.aab
 artifacts/*.ipa
 artifacts/*.zip
+artifacts/*.manifest.json
+artifacts/*.SHA256SUMS.txt
+# Admin screenshots can contain ephemeral pairing codes
+artifacts/cloud-admin-*.png
+
+# Runtime cloud credentials and database
+__pycache__/
+.pytest_cache/
+.venv/
+*.sqlite3*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+server/secrets.json
+*.key
+.env
+.env.*
+
+# Credentials and generated device evidence
+**/secrets.json
+**/local.properties
+**/key.properties
+**/.kotlin/
+artifacts/device-check/
+artifacts/jide-telegram-delivery-*.json
+
+# Only explicitly curated evidence logs are versioned
+!docs/evidence/**/*.log
