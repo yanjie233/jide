@@ -1,0 +1,15 @@
+{
+  "apk_sha256": "fc6b9ca83c7bed04f9ca931f1c4efa5c6e452529cc67989a00a351eccdb0646d",
+  "source": "exact final release installed and hash matched on dedicated Android 15 emulator",
+  "keyboard_visible": true,
+  "keyboard_visibility_source": "dumpsys input_method plus visible InputMethod touch region",
+  "input_visible_above_keyboard": true,
+  "save_visible_above_keyboard": true,
+  "input_bottom_px": 1491,
+  "save_bottom_px": 1491,
+  "keyboard_top_px": 1507,
+  "synthetic_input": "926026",
+  "quick_save_task_visible_after_submission": true,
+  "crash_buffer_empty": true,
+  "image": "keyboard-visible.png"
+}

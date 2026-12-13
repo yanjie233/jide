@@ -1,6 +1,18 @@
 # 验收证据索引
 
-## 本次交接重新执行（2026-12-13）
+## 0.2.6 当前验证
+
+`release-0.2.6/` 保存本轮输入框、中文时间、本地/云端 AI、岛汇总与展开详情的验证。后端 0.2.3 已实际部署；真实 App TLS 客户端与既有 GLM 完成一次隔离异步解析（标题买早餐、due=now+1小时），测试设备随后撤销。测试与构建日志包含 mock / 模拟器 / 真实上游的不同范围，应按各自说明使用。
+
+- `flutter-test.log`、`backend-test.log`、`checks.json` 与 `TEST-*.xml`：最终完整回归与原生结果。
+- `android-release.log`、`apk-signature.log`、`apk-verification.json`：最终构建、签名、ABI、版本与 AOT 端点核验。
+- `device-acceptance.json`、`device-install.log`、`keyboard-device-check.json` 和 `keyboard-visible.png`：实际安装、设备 APK 哈希、启动及键盘可见性；不代表 HyperOS 真机通过。
+- `download-verification.json`：完整 HTTPS 下载的大小与哈希回读核验。
+- `cloud-deploy.json`、`app-tls-live-ai.log`：部署源码回读与真实 App 客户端 AI 往返，未保存凭据。
+- `source-review-initial.json`、`native-review-initial.json` 为初审发现的两处 P2；它们已修复，最终限定复审见 `boundary-review-final.json`，回归覆盖正文“小周1小时后”和前台详情时间刷新。初审与最终验证分开保留。
+- `secrets-scan.json`：当前 255 个源码文件的 gitleaks 检查范围。原始扫描返回 3 项，均为 `apk-signature.log` 中公开签名公钥的哈希，逐项复核后确证凭据为 0；保留原始 exit code 和误报解释。完整源码、Release 和本地临时工具的范围见项目交接说明。
+
+## 0.2.5 交接重新执行（2026-12-13）
 
 `handoff/`：
 
@@ -35,7 +47,7 @@
 
 ## 历史云端验收
 
-`artifacts/jide-cloud-acceptance.json` 对应客户端 0.2.3 / 服务端 0.2.2 的真实 HTTPS 配对、双设备同步和真实上游 AI 验收。它不是当前服务可用性探测。本次没有重新修改或写入生产服务器。
+`artifacts/jide-cloud-acceptance.json` 对应客户端 0.2.3 / 服务端 0.2.2 的真实 HTTPS 配对、双设备同步和真实上游 AI 验收。该历史交接没有写入生产服务；0.2.6 的当前真实验证见上方独立目录。
 
 ## 明确不包含
 

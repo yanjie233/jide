@@ -15,7 +15,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
-import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
@@ -106,6 +105,39 @@ internal object IslandEngine {
         return builder.build()
     }
 
+    fun buildTaskNotification(c: Context, model: IslandPresentation): Notification {
+        val iconId = c.resources.getIdentifier("ic_stat_jide", "drawable", c.packageName)
+            .takeIf { it != 0 } ?: c.applicationInfo.icon
+        val icon = Icon.createWithResource(c, iconId)
+        val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(c, CHANNEL) else Notification.Builder(c)
+        val openAll = PendingIntent.getActivity(c, 912, Intent(c, IslandDetailsActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        val action = Notification.Action.Builder(icon, "查看全部", openAll).build()
+        builder.setSmallIcon(icon).setContentTitle(islandPreview(model.title, 160))
+            .setContentText(model.detail).setContentIntent(openAll).addAction(action)
+            .setCategory(Notification.CATEGORY_REMINDER).setOnlyAlertOnce(true)
+            .setOngoing(true).setShowWhen(false).setVisibility(Notification.VISIBILITY_PRIVATE)
+        if (model.inbox) {
+            val style = Notification.InboxStyle().setBigContentTitle(model.title).setSummaryText(model.summary)
+            model.previewLines.forEach { style.addLine(islandPreview(it, 240)) }
+            builder.setStyle(style)
+        } else {
+            builder.setStyle(Notification.BigTextStyle().setBigContentTitle(islandPreview(model.title, 160))
+                .bigText(islandPreview(model.expandedText, 4000)).setSummaryText(model.summary))
+        }
+        if (Build.VERSION.SDK_INT >= 26) builder.setTimeoutAfter(3_600_000L)
+        if (Build.VERSION.SDK_INT >= 36) {
+            builder.setShortCriticalText(islandPreview(model.title, 7))
+            builder.addExtras(Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
+        }
+        builder.addExtras(Bundle().apply {
+            putString("miui.focus.param", IslandPayload.json(model))
+            putBundle("miui.focus.pics", Bundle().apply { putParcelable(IslandPayload.PIC, icon) })
+            putBundle("miui.focus.actions", Bundle().apply { putParcelable(IslandPayload.OPEN_ALL, action) })
+        })
+        return builder.build()
+    }
+
     fun synchronize(c: Context, snapshot: String): Map<String, Any?> {
         require(snapshot.toByteArray().size <= 2_000_000) { "任务快照过大" }
         JSONObject(snapshot) // validate before replacing the last snapshot
@@ -114,46 +146,41 @@ internal object IslandEngine {
         return mapOf("ok" to true)
     }
 
+    fun currentPresentation(c: Context, now: Long = System.currentTimeMillis()): IslandPresentation? =
+        prefs(c).getString("snapshot", null)?.let {
+            runCatching { IslandSnapshot.parse(it, now).presentation(now) }.getOrNull()
+        }
+
     fun refresh(c: Context) {
         val p = prefs(c)
-        val snap = p.getString("snapshot", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return
         val now = System.currentTimeMillis()
-        val config = IslandConfig(snap.optBoolean("enabled", true), snap.optBoolean("notifications", true),
-            snap.optBoolean("onlyImportant", true), snap.optInt("hours", 2).coerceIn(0, 168))
-        val minute = java.util.Calendar.getInstance().let { it.get(java.util.Calendar.HOUR_OF_DAY) * 60 + it.get(java.util.Calendar.MINUTE) }
-        val start = snap.optInt("quietStart", 1380)
-        val end = snap.optInt("quietEnd", 450)
-        val quiet = snap.optBoolean("quiet", true) && when {
-            start == end -> true
-            start > end -> minute >= start || minute < end
-            else -> minute >= start && minute < end
-        }
-        val array = snap.optJSONArray("tasks") ?: JSONArray()
-        val tasks = (0 until array.length()).mapNotNull { i -> array.optJSONObject(i)?.let {
-            IslandTask(it.optString("id"), it.optString("title").take(80), it.optInt("priority", 3),
-                it.optLong("due", 0), it.optBoolean("pending", true), it.optBoolean("fused", false))
-        }}
-        val task = IslandPolicy.select(tasks, config, now, quiet)
+        val snapshot = p.getString("snapshot", null)?.let {
+            runCatching { IslandSnapshot.parse(it, now) }.getOrNull()
+        } ?: return
+        val config = snapshot.config
+        val tasks = snapshot.tasks
+        val model = snapshot.presentation(now)
         val permission = focus(c).first
-        if (task == null || !manager(c).areNotificationsEnabled() || permission != true) {
-            manager(c).cancel(TAG, ID)
-            p.edit().remove("signature").putString("status", when {
-                !config.enabled -> "自动超级岛已关闭"
-                !config.notifications || !manager(c).areNotificationsEnabled() -> "通知未开启"
-                quiet -> "静默时段，已撤下任务岛"
-                permission != true -> "焦点权限未确认；可手动测试并复制日志"
-                else -> "暂无符合规则的任务"
-            }).apply()
-        } else {
-            createChannel(c)
-            val delta = (task.due - now) / 60_000
-            val detail = if (delta <= 0) "已到期 · 打开记得处理" else "${delta} 分钟后到期"
-            val signature = "${task.id}|${task.title}|$detail"
-            val active = manager(c).activeNotifications.any { it.id == ID && it.tag == TAG }
-            if (p.getString("signature", null) != signature || !active) {
-                manager(c).notify(TAG, ID, buildNotification(c, task.title, detail, 3600))
-                p.edit().putString("signature", signature).putString("status", "已提交任务通知，是否上岛请看状态栏").apply()
+        val allowed = manager(c).areNotificationsEnabled() && permission == true
+        val active = manager(c).activeNotifications.any { it.id == ID && it.tag == TAG }
+        when (IslandRefreshAction.decide(if (allowed) model else null, p.getString("signature", null), active)) {
+            IslandRefreshAction.CANCEL -> {
+                manager(c).cancel(TAG, ID)
+                p.edit().remove("signature").putString("status", when {
+                    !config.enabled -> "自动超级岛已关闭"
+                    !config.notifications || !manager(c).areNotificationsEnabled() -> "通知未开启"
+                    snapshot.quiet -> "静默时段，已撤下任务岛"
+                    permission != true -> "焦点权限未确认；可手动测试并复制日志"
+                    else -> "暂无符合规则的任务"
+                }).apply()
             }
+            IslandRefreshAction.POST -> {
+                createChannel(c)
+                manager(c).notify(TAG, ID, buildTaskNotification(c, model!!))
+                p.edit().putString("signature", model.signature)
+                    .putString("status", "已提交${model.tasks.size}项任务；展开预览，点击查看全部；是否上岛请看状态栏").apply()
+            }
+            IslandRefreshAction.KEEP -> Unit
         }
         val alarm = c.getSystemService(AlarmManager::class.java)
         val pending = PendingIntent.getBroadcast(c, 911, Intent(c, IslandRefreshReceiver::class.java).setAction(REFRESH),

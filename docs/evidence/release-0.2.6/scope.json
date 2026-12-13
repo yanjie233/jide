@@ -1,0 +1,35 @@
+{
+  "status": "backend deployed; final APK built, signed, installed, launched, keyboard input and save verified; public HTTPS download verified",
+  "deployed_backend_version": "0.2.3",
+  "actual_app_tls_ai": {
+    "synthetic_input": "一个小时后提醒我买早餐",
+    "title": "买早餐",
+    "due_now_plus_one_hour": true,
+    "duration_ms": 6212,
+    "test_device_revoked": true
+  },
+  "island_limits": {
+    "vendor_base_info_text_rows": 2,
+    "android_inbox_preview_with_action": 6,
+    "all_tasks_destination": "private scrollable Activity"
+  },
+  "known_unfixed": [
+    "JIDE-H001",
+    "JIDE-H003",
+    "JIDE-H004"
+  ],
+  "device_limits": [
+    "HyperOS actual SystemUI",
+    "Magisk/KernelSU app authorization",
+    "long-term vendor background behavior"
+  ],
+  "checks": {
+    "flutter": 167,
+    "backend": 89,
+    "native": 30,
+    "lint_errors": 0,
+    "lint_warnings": 18
+  },
+  "final_apk_sha256": "fc6b9ca83c7bed04f9ca931f1c4efa5c6e452529cc67989a00a351eccdb0646d",
+  "device_acceptance": "Android 15 emulator only; exact final APK hash read back"
+}

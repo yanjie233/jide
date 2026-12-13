@@ -1,6 +1,6 @@
-# 当前已知缺陷 · 0.2.5 交接基线
+# 当前已知缺陷 · 0.2.6
 
-整理于 2026-12-13。以下四项由独立源码复审提出，主代理又使用当前代码与隔离内存适配器复现。**当前源码和已交付 0.2.5 APK 均未修复这些问题**。本次目标是完整交接，不能将测试通过解释成无缺陷或生产发布审批。
+整理于 2026-12-13。0.2.5 交接时独立复审并复现四项缺陷；0.2.6 已修复其中 JIDE-H002 的空 AI 轮询触发提醒重建，默认回归见 `test/cloud_controller_test.dart`。JIDE-H001/H003/H004 仍为已知问题，不将本轮输入、解析和岛展示修复等同于这些问题已解决。
 
 审查摘要：[`evidence/handoff/source-review.json`](evidence/handoff/source-review.json)。
 
@@ -10,7 +10,7 @@
 flutter test tool/diagnostics/known_issues_test.dart --reporter expanded
 ```
 
-脚本在 `tool/diagnostics/`，不进入默认 `flutter test` 目录。它断言的是**当前观察到的错误行为**，所以四项通过表示复现成功，不表示缺陷已修复。修复时应转换成断言正确行为的默认回归测试，并按新行为更新或删除诊断。日志：[`evidence/handoff/known-issues-reproduction.log`](evidence/handoff/known-issues-reproduction.log)。未调用生产服务或实际通知系统。
+脚本在 `tool/diagnostics/`，不进入默认 `flutter test` 目录。H001/H003/H004 仍断言错误行为，三项通过表示复现成功；H002 已改为断言三次空轮询产生零回调，正确行为也纳入默认回归。历史四项复现日志：[`evidence/handoff/known-issues-reproduction.log`](evidence/handoff/known-issues-reproduction.log)。未将规划函数模拟等同于手机通知实测。
 
 ## JIDE-H001 · P1 · 换服务器后旧同步游标回流
 
@@ -20,7 +20,9 @@ flutter test tool/diagnostics/known_issues_test.dart --reporter expanded
 
 后续处理应明确同步状态所属服务器或 epoch，区分同服务器正常版本前进与显式重置，并覆盖另一 engine 的迟到保存。不要简单删除所有并发保护。
 
-## JIDE-H002 · P1 · 空 AI 轮询可能持续推迟提醒
+## JIDE-H002 · 已修复空 AI 轮询触发提醒重建
+
+0.2.6 中，空队列及尚在处理的 AI 作业不再无条件触发 CloudController 回调；只有应用结果或需要展示新反馈时通知界面。`test/cloud_controller_test.dart` 验证三次空轮询为零回调，既有识别完成、失败和重试回归同时保留。历史缺陷与原复现如下。
 
 位置：`lib/cloud_controller.dart:582`、`lib/main.dart:189`、`lib/local_reminders.dart:236`、`lib/reminder_planner.dart:83`。
 

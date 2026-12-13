@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.yanjie233.jide.island.RootIdentityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-13T03:25:38.001Z" hostname="DE-VPS" time="0.007">
+  <properties/>
+  <testcase name="rejectsUnprivilegedUidAndCommandFailure" classname="top.yanjie233.jide.island.RootIdentityTest" time="0.005"/>
+  <testcase name="acceptsSuccessfulIdFromRootManager" classname="top.yanjie233.jide.island.RootIdentityTest" time="0.001"/>
+  <testcase name="requiresACompleteUidToken" classname="top.yanjie233.jide.island.RootIdentityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

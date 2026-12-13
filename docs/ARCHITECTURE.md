@@ -50,7 +50,9 @@ App 内直接 AI 使用 OpenAI 兼容 HTTP 调用，与服务器持久化作业�
 `packages/jide_island` 是本地插件，MethodChannel 为 `jide/island`，注册到前台和 WorkManager engine。Dart 传入经过序列化的任务快照，原生保存快照并选择临近截止任务；系统确认焦点权限后才自动发送。
 
 - `IslandPolicy`：任务资格、优先级、时间窗口。
-- `IslandPayload`：`miui.focus.param` / `miui.focus.pics`。
+- `IslandPayload`：`miui.focus.param` / `miui.focus.pics`，使用公开 baseInfo 的两行预览和 hintInfo.actionInfo 的查看全部入口。
+- `IslandPresentation`：完整资格列表、单任务标题 / 多任务数量、带时刻详情、覆盖全部任务的刷新签名。
+- `IslandSnapshot`、`IslandDetailsActivity`：共享筛选与最新快照，非导出详情页可滚动查看全部；系统通知用 InboxStyle，含操作按钮时预览最多 6 项并明确总数。
 - `IslandEngine`：能力检测、通知、刷新 alarm、诊断、固定 su 命令。
 - `RootIdentity`：Root 检测输出校验。
 - `RootIslandEntry`：经本地 app_process 调用通知服务的独立入口。

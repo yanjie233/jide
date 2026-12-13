@@ -213,7 +213,7 @@ class _ConnectionPageState extends State<ConnectionPage> {
           ),
           const Divider(height: 36),
           heading('AI 录入'),
-          const Text('一句话录入时等待 AI 返回任务格式，校验后写入本地；失败或超过等待时间时，提示并使用本地解析。'),
+          const Text('一句话先保存到本机。服务器 AI 在后台识别，完成后更新原任务；断网或失败会保留本地结果。'),
           const SizedBox(height: 16),
           Form(
             key: aiForm,
@@ -293,9 +293,13 @@ class _ConnectionPageState extends State<ConnectionPage> {
                   key: const Key('aiTimeout'),
                   controller: timeout,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'AI 超时 / 秒',
-                    helperText: '1–120 秒，超时后立即回退本地，不再等待迟到结果',
+                  decoration: InputDecoration(
+                    labelText: mode == 'server'
+                        ? '云端 AI 处理时间 / 秒'
+                        : 'AI 超时 / 秒',
+                    helperText: mode == 'server'
+                        ? '后台至少等待 60 秒，不阻塞输入；上限仍受服务器配置约束'
+                        : '1–120 秒，失败时保留本地任务',
                   ),
                   validator: (v) {
                     final n = int.tryParse(v ?? '');

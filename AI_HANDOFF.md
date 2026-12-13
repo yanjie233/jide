@@ -1,6 +1,6 @@
 # 给后续 AI 的项目交接
 
-本文对应客户端 `0.2.5+7`、服务端健康版本 `0.2.2`、同步协议 `1`，整理于 2026-12-13。以当前源码与实际执行结果为准；历史验收记录只证明记录时的环境。
+本文对应客户端 `0.2.6+8`、服务端健康版本 `0.2.3`、同步协议 `1`，整理于 2026-12-13。0.2.6 的输入、中文时间解析、GLM 兼容、提示词编辑和超级岛汇总变更见 README 及 `SELF-BUILD.md`；旧版本证据只证明记录时的环境。
 
 ## 1. 用户希望你完成什么
 
@@ -34,7 +34,7 @@ Git 默认分支用于交接完整状态。旧 `feat/cloud-sync-ai` 分支和 PR
 - `lib/settings_page.dart`、`lib/connection_page.dart`、`lib/island_page.dart`：用户配置与诊断。
 - `android/app/src/main/kotlin/top/yanjie233/jide/`：系统设置 / 桌面组件原生桥与 `JideWidgetProvider`。
 - `packages/jide_island/`：本地 Flutter Android 插件，自动注册至主 engine 与 WorkManager engine。
-- `server/app.py`：FastAPI 认证、同步、SQLite、持久化 AI 作业与管理接口。
+- `server/app.py`：FastAPI 认证、同步、SQLite、持久化 AI 作业、提示词配置、响应兼容与脱敏诊断。
 - `server/static/`：不依赖外部 CDN 的管理页面。
 - `server/tests/`、`test/`、插件 `android/src/test/`：后端、Flutter 与原生测试。
 
@@ -54,9 +54,9 @@ Git 默认分支用于交接完整状态。旧 `feat/cloud-sync-ai` 分支和 PR
 
 ### 已复现且未修复的缺陷优先
 
-独立源码复审未通过，发现四项缺陷，主代理随后用当前源码复现：`JIDE-H001` 同步游标显式重置被三方合并撤销；`JIDE-H002` 空 AI 轮询与主页提醒重建组合使逾期计划反复后移；`JIDE-H003` 后台 reload 后旧 Task 引用操作未写入当前任务；`JIDE-H004` 删除任务时旧操作日志被合并回来。
+0.2.5 交接复审并复现四项缺陷。0.2.6 已修复 `JIDE-H002`：空 AI 轮询及没有变化的运行中作业不再回调主页重建提醒。仍待修复的是 `JIDE-H001` 同步游标显式重置被三方合并撤销、`JIDE-H003` 后台 reload 后旧 Task 引用操作未写入当前任务、`JIDE-H004` 删除任务时旧操作日志被合并回来。
 
-详细触发条件、位置、影响和后续建议见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)，可执行诊断为 `flutter test tool/diagnostics/known_issues_test.dart --reporter expanded`。该诊断断言当前错误行为，四项通过表示复现成功；业务源码和已交付 APK 没有因交接而修复。深度处理请先将这些场景转为正确行为的回归测试。
+详细触发条件、影响和建议见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。`flutter test tool/diagnostics/known_issues_test.dart --reporter expanded` 中 H001/H003/H004 仍断言错误行为，H002 已断言零回调；默认 `test/cloud_controller_test.dart` 同时覆盖 H002 正确行为。不要把历史错误行为复现通过当成修复通过。
 
 ### 数据可靠性与并发
 
@@ -90,11 +90,11 @@ Git 默认分支用于交接完整状态。旧 `feat/cloud-sync-ai` 分支和 PR
 
 `0.2.5+7` 历史构建记录：67 项 Flutter 全量回归通过；随后补充 SDK26 页面边界，岛模块定向 5 项通过；原生 9 项通过；lint 0 errors / 18 warnings。交接时新增执行的全量结果以 `docs/evidence/handoff/` 为准。
 
-本次 GitHub 云构建 [run 49049188827](https://github.com/yanjie233/jide/actions/runs/49049188827) 的 backend、android-web、ios-unsigned 已全部成功，实际构建提交与日志见 `docs/evidence/handoff/ci-build-success.*`。后续只补交接文档与证据；CI APK 使用不同 debug 证书，未做安装或启动验收，不能覆盖此前交付 APK。四项业务缺陷仍未修复。
+本次 0.2.5 历史 GitHub 云构建 [run 49049188827](https://github.com/yanjie233/jide/actions/runs/49049188827) 的 backend、android-web、ios-unsigned 已全部成功，实际构建提交与日志见 `docs/evidence/handoff/ci-build-success.*`。后续只补交接文档与证据；CI APK 使用不同 debug 证书，未做安装或启动验收，不能覆盖此前交付 APK。该 CI 对应旧版，四项业务缺陷在当时均未修复；0.2.6 的修复和验证结果须看本版证据。
 
 Android 15 模拟器安装路径 APK 哈希与交付包一致；普通 / 特权入口通知在后台于 60.91s / 61.34s 后消失。Android 7 真机、HyperOS 可见超级岛、Magisk / KernelSU 授权和长时间后台行为均没有因此得到验证。
 
-真实公网云端与 AI 往返的历史验收在 `artifacts/jide-cloud-acceptance.json`，对应客户端 0.2.3 / 服务端 0.2.2。本次交接不重新修改或写入生产服务器。当前源码测试默认使用隔离临时数据或 mock transport，不能将此结果写成真实上游验收。
+真实公网云端与 AI 往返的 0.2.3 历史验收在 `artifacts/jide-cloud-acceptance.json`。0.2.6 本轮已在一致性备份后部署后端 0.2.3 与管理页，并用实际 App TLS 客户端核验新 IPv6、真实 GLM 异步解析：“一个小时后提醒我买早餐”返回“买早餐”且 due=now+1小时；专用设备随后撤销。隔离测试和真实服务测试须分开记录，证据见 `docs/evidence/release-0.2.6/`。
 
 原始报告中 `/root/...` 是当时机器的路径，已复制到仓库的相关日志在 `docs/evidence/`。没有复制完整聊天历史、服务器数据库、个人任务或运行凭据。
 

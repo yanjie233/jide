@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "security_concerns": [],
+  "logic_errors": [
+    {
+      "severity": "P2",
+      "file": "packages/jide_island/android/src/main/kotlin/top/yanjie233/jide/island/IslandDetailsActivity.kt:16",
+      "problem": "详情页只响应 snapshot 与 onResume；停留前台时若时间窗口、静默或过期状态变化，IslandEngine.refresh 可更新通知但详情不重算。",
+      "recommendation": "前台响应时间和刷新事件，暂停时清理刷新回调，并补充仅推进时间而不重写快照的回归。"
+    }
+  ],
+  "summary": "初次独立只读原生复审发现一处详情页随时间刷新问题；本文件为审查结论的摘要，修复验证另行记录。"
+}

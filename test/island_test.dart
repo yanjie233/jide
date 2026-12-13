@@ -50,6 +50,8 @@ void main() {
         Task(id: 'no-time', title: '未设时间'),
       ];
       final settings = Settings()..islandHours = 0;
+      // This regression explicitly covers the optional important-only filter.
+      settings.islandRule = '仅紧急和重要';
       await IslandService.synchronize(tasks, settings);
       final snapshot = jsonDecode(
         (calls.single.arguments as Map)['snapshot'] as String,

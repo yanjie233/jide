@@ -381,7 +381,8 @@ class CloudController extends ChangeNotifier {
         'request_id': jobId,
         'text': text,
         'now': localTimeIso(DateTime.now()),
-        'timeout_seconds': s.aiTimeoutSeconds,
+        // Server jobs run after the input is saved and need no foreground wait.
+        'timeout_seconds': s.aiTimeoutSeconds.clamp(60, 120),
       };
       await store.persist();
       if (store.storageError != null) throw StateError('本地保存失败');
@@ -460,6 +461,7 @@ class CloudController extends ChangeNotifier {
     String? token;
     var locked = false;
     var applied = 0;
+    var feedbackChanged = false;
     try {
       if (store.repository.supported) {
         locked = await store.repository.acquireLease('ai-poll', lease);
@@ -498,6 +500,7 @@ class CloudController extends ChangeNotifier {
         final created = DateTime.tryParse(job['created'] as String? ?? '');
         if (created == null || DateTime.now().difference(created).inDays >= 7) {
           await _finishJob(job, 'AI 结果已过期，保留本地解析');
+          feedbackChanged = true;
           continue;
         }
         try {
@@ -556,6 +559,7 @@ class CloudController extends ChangeNotifier {
                 ? raw.substring(0, raw.length.clamp(0, 240))
                 : '服务器请求失败';
             await _finishJob(job, 'AI 不可用（$detail），已保留本地解析');
+            feedbackChanged = true;
           } else if (response['status'] != 'running' &&
               response['status'] != 'queued') {
             throw const FormatException('AI 作业状态无效');
@@ -568,6 +572,7 @@ class CloudController extends ChangeNotifier {
           }
           if (e is CloudRequestException && e.retryable) continue;
           await _finishJob(job, 'AI 不可用（${e.message}），已保留本地解析');
+          feedbackChanged = true;
         } catch (_) {
           // Offline/network failures leave the durable job ready for retry.
         }
@@ -579,7 +584,7 @@ class CloudController extends ChangeNotifier {
     } finally {
       if (locked) await store.repository.releaseLease('ai-poll', lease);
       _pollingAi = false;
-      if (!_disposed) notifyListeners();
+      if (!_disposed && (applied > 0 || feedbackChanged)) notifyListeners();
     }
   }
 

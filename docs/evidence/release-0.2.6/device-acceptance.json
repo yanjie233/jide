@@ -1,0 +1,15 @@
+{
+  "package": "top.yanjie233.jide",
+  "version_name": "0.2.6",
+  "version_code": 8,
+  "apk_sha256": "fc6b9ca83c7bed04f9ca931f1c4efa5c6e452529cc67989a00a351eccdb0646d",
+  "installed_sha256_matches": true,
+  "in_place_update": true,
+  "install": "Performing Streamed Install\nSuccess",
+  "launch": "Status: ok",
+  "process_alive": true,
+  "crash_buffer_empty": true,
+  "device": "sdk_gphone64_x86_64",
+  "android": "15",
+  "scope": "Google Android emulator; does not verify HyperOS island rendering"
+}

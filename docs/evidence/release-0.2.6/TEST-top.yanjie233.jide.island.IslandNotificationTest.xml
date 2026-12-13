@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.yanjie233.jide.island.IslandNotificationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-13T03:25:33.734Z" hostname="DE-VPS" time="4.216">
+  <properties/>
+  <testcase name="productionTaskNotificationStillBuildsAtMinSdk24" classname="top.yanjie233.jide.island.IslandNotificationTest" time="2.255"/>
+  <testcase name="multipleNotificationUsesSystemInboxRowsAndExposesOverflow" classname="top.yanjie233.jide.island.IslandNotificationTest" time="1.664"/>
+  <testcase name="vendorExpandedCardUsesDocumentedTextSlotsAndPendingIntentAction" classname="top.yanjie233.jide.island.IslandNotificationTest" time="0.04"/>
+  <testcase name="payloadTruncationIsVisibleAndRespectsUtf8BudgetForLongUnicode" classname="top.yanjie233.jide.island.IslandNotificationTest" time="0.051"/>
+  <testcase name="singleNotificationHasRealBigTextAndPreservesCompleteTaskName" classname="top.yanjie233.jide.island.IslandNotificationTest" time="0.038"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

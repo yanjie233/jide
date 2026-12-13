@@ -108,6 +108,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final s = await store();
+    s.settings.islandRule = '仅紧急和重要';
     final task = s.addQuick('10分钟后取快递 紧急 #南门');
     s.addQuick('明天9点开会 重要');
     s.addQuick('10分钟后买牛奶 普通');

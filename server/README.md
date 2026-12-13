@@ -1,6 +1,6 @@
 # 记得云端服务
 
-FastAPI + SQLite，服务端健康版本 `0.2.2`、同步协议 `1`。管理网页与 API 共用 HTTPS 来源。完整项目交接见 [AI_HANDOFF.md](../AI_HANDOFF.md)，架构见 [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)。
+FastAPI + SQLite，服务端健康版本 `0.2.3`、同步协议 `1`。管理网页与 API 共用 HTTPS 来源。完整项目交接见 [AI_HANDOFF.md](../AI_HANDOFF.md)，架构见 [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)。
 
 ## 目录
 
@@ -37,6 +37,9 @@ JIDE_CONFIG=/etc/jide-cloud/secrets.json JIDE_DB=/var/lib/jide-cloud/state.sqlit
 - 所有配对设备属于同一份个人任务空间；不是多租户账号系统。仅给自己的设备配对。
 - 同步以 revision 检查冲突，删除使用 tombstone。恢复数据库应保留 meta / tasks 的一致性；云端版本小于设备 cursor 时设备会提示重新配对。
 - AI 默认关闭；填写 HTTPS OpenAI 兼容地址（含 API 前缀，例如 `/v1`）、模型、Key 后启用。「测试解析」不创建任务。
+- 管理页可直接编辑“任务解析提示词”，最多 12000 字；首次及留空使用内置中文提示词。“恢复默认提示词”后需保存；测试使用已保存的提示词与时限，不创建任务。
+- 固定 JSON 字段 / 日期 / 时区约束会附加到自定义提示词后。可选 anchor / note / repeat 的 null 按无地点、无备注、不重复兼容，due 保持带时区的分钟或秒精度校验；失败区分网络、超时、HTTP、截断和字段错误，只输出脱敏诊断。
+- 新 AI 配置和请求默认 60 秒。App 的异步作业至少申请 60 秒，上游实际时限仍取设备请求与服务器设置的较小值；原有显式服务器配置不会被升级覆盖。
 - AI Key 保存于受文件权限保护的数据库，管理接口只返回 has_key，不返回密钥。空 Key 保留已有值；勾选清除才删除。
 - SQLite 运行目录包含任务、AI 配置和会话，应限制访问。使用 sqlite3 backup API 做一致性备份，不在服务运行时只复制主数据库文件而忽略 WAL。
 - 绑定域名后用可信证书替换自签名证书，更新 nginx，再在 App 中修改地址和重新配对。
@@ -50,7 +53,7 @@ journalctl -u jide-cloud -n 80 --no-pager
 curl --cacert /path/to/public-cert.pem https://HOST:44111/api/health
 ```
 
-健康响应包含 `ok: true`、`service: jide-cloud`、`version: 0.2.2`、`protocol: 1`。历史客户端 0.2.3 的真实公网验收覆盖配对、上传下载、完成 / 删除传播、重复请求、撤销访问、登录退出，以及已配置上游的真实异步 AI 结果，记录见 `../artifacts/jide-cloud-acceptance.json`。它不代表当前服务器状态；交接时默认仅运行隔离测试，详见 `../SELF-BUILD.md`。
+健康响应包含 `ok: true`、`service: jide-cloud`、`version: 0.2.3`、`protocol: 1`。历史客户端 0.2.3 的真实公网验收覆盖配对、上传下载、完成 / 删除传播、重复请求、撤销访问、登录退出，以及已配置上游的真实异步 AI 结果，记录见 `../artifacts/jide-cloud-acceptance.json`。它不代表当前服务器状态；交接时默认仅运行隔离测试，详见 `../SELF-BUILD.md`。
 
 ## 异步 AI 作业
 

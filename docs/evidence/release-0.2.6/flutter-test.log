@@ -1,0 +1,190 @@
+00:00 +0: loading /root/projects/jide/test/cloud_controller_test.dart
+00:00 +0: /root/projects/jide/test/cloud_controller_test.dart: 配对新服务器期间不会把旧设备令牌发给新地址
+00:00 +1: /root/projects/jide/test/cloud_controller_test.dart: 异步服务器AI不被旧版20秒前台等待限制
+00:00 +2: /root/projects/jide/test/cloud_controller_test.dart: 空AI轮询不触发主页提醒重建
+00:00 +3: /root/projects/jide/test/cloud_controller_test.dart: 服务器 AI 未配对时提示回退并保存本地
+00:00 +4: /root/projects/jide/test/cloud_controller_test.dart: AI失败/超时各保存一条本地任务，迟到响应不重复创建
+00:00 +5: /root/projects/jide/test/cloud_controller_test.dart: 服务器 AI 异步返回立即保存，重启后拉取同一任务且不重复创建
+00:00 +6: /root/projects/jide/test/cloud_controller_test.dart: 配对凭据写入安全存储，AI先本地落盘再同步，失败后手动重试
+00:00 +7: loading /root/projects/jide/test/state_repository_test.dart
+00:01 +7: /root/projects/jide/test/state_repository_test.dart: independent foreground and background task edits merge without dropping either
+00:01 +8: /root/projects/jide/test/state_repository_test.dart: stale background AI result cannot resurrect a foreground deletion
+00:01 +9: /root/projects/jide/test/state_repository_test.dart: stale sync response preserves a concurrent user edit and a remote copy
+00:01 +10: loading /root/projects/jide/test/quick_keyboard_test.dart
+00:16 +10: /root/projects/jide/test/quick_keyboard_test.dart: 键盘弹出后快录文字和保存按钮可见且能提交
+00:20 +11: loading /root/projects/jide/test/ai_parser_test.dart
+00:21 +11: /root/projects/jide/test/ai_parser_test.dart: OpenAI兼容接口返回严格任务格式并转换时区
+00:21 +12: /root/projects/jide/test/ai_parser_test.dart: 合法的分钟精度带时区AI时间同样可用
+00:21 +13: /root/projects/jide/test/ai_parser_test.dart: 不存在的AI日期和越界时间必须拒绝，闰日正常解析
+00:21 +14: /root/projects/jide/test/ai_parser_test.dart: GLM空的可选文本字段按默认值兼容，不丢弃任务
+00:21 +15: /root/projects/jide/test/ai_parser_test.dart: OpenAI文本块响应与围栏可解析
+00:21 +16: /root/projects/jide/test/ai_parser_test.dart: OpenAI分段跨越JSON字符串时仍完整拼接
+00:21 +17: /root/projects/jide/test/ai_parser_test.dart: AI上游错误显示脱敏原因而不泄露密钥
+00:21 +18: /root/projects/jide/test/ai_parser_test.dart: AI格式错误、HTTP失败、超时均返回错误供本地回退
+00:21 +19: loading /root/projects/jide/test/quick_defaults_test.dart
+00:22 +19: /root/projects/jide/test/quick_defaults_test.dart: 旧版默认的重要任务过滤升级为全待办汇总
+00:22 +20: /root/projects/jide/test/quick_defaults_test.dart: 新安装默认汇总全部待办且默认给AI60秒，保留用户显式偏好
+00:22 +21: loading /root/projects/jide/test/reminder_planner_test.dart
+00:23 +21: /root/projects/jide/test/reminder_planner_test.dart: 按截止时间和单任务间隔计划通知，并受单任务催办上限约束
+00:23 +22: /root/projects/jide/test/reminder_planner_test.dart: 跳过已取消、已完成、熔断及已删除任务
+00:23 +23: /root/projects/jide/test/reminder_planner_test.dart: 不在免打扰时段发送并把提醒推迟到静默结束
+00:23 +24: /root/projects/jide/test/reminder_planner_test.dart: 总数不超过 iOS 本机通知中心保守上限并按时间优先
+00:23 +25: loading /root/projects/jide/test/device_settings_test.dart
+00:25 +25: /root/projects/jide/test/device_settings_test.dart: settings show permission changes and launcher fallback on a small screen
+00:27 +26: loading /root/projects/jide/test/domain_test.dart
+00:28 +26: /root/projects/jide/test/domain_test.dart: 中文时间、优先级、锚点和无时间输入
+00:28 +27: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数1小时后
+00:28 +28: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数3小时后
+00:28 +29: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数一个小时后
+00:28 +30: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数一小时后
+00:28 +31: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数两小时后
+00:28 +32: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数两个小时后
+00:28 +33: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数2个小时后
+00:28 +34: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数十小时后
+00:28 +35: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数二十五小时后
+00:28 +36: /root/projects/jide/test/domain_test.dart: 快录相对时间 中文整数一百零二小时后
+00:28 +37: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达半小时后
+00:28 +38: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达半个小时后
+00:28 +39: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达一个半小时后
+00:28 +40: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达一小时半后
+00:28 +41: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达两个半小时后
+00:28 +42: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达两小时半后
+00:28 +43: /root/projects/jide/test/domain_test.dart: 快录相对时间 半小时表达1个半小时后
+00:28 +44: /root/projects/jide/test/domain_test.dart: 快录相对时间 小数表达1.5小时后
+00:28 +45: /root/projects/jide/test/domain_test.dart: 快录相对时间 小数表达0.5小时后
+00:28 +46: /root/projects/jide/test/domain_test.dart: 快录相对时间 小数表达1.25小时后
+00:28 +47: /root/projects/jide/test/domain_test.dart: 快录相对时间 小数表达1.5分钟后
+00:28 +48: /root/projects/jide/test/domain_test.dart: 快录相对时间 小数表达零点五小时后
+00:28 +49: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位十五分钟后
+00:28 +50: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位两分钟后
+00:28 +51: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位半分钟后
+00:28 +52: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位一天后
+00:28 +53: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位两天后
+00:28 +54: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位3天后
+00:28 +55: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位半天后
+00:28 +56: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位一天半后
+00:28 +57: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位1.5天后
+00:28 +58: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位一个钟头后
+00:28 +59: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位两钟头后
+00:28 +60: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位半个钟头后
+00:28 +61: /root/projects/jide/test/domain_test.dart: 快录相对时间 常用单位一个半钟头后
+00:28 +62: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间1小时30分钟后
+00:28 +63: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间一小时三十分钟后
+00:28 +64: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间一个小时零五分钟后
+00:28 +65: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间一个小时又十五分钟后
+00:28 +66: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间一小时和三十分钟后
+00:28 +67: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间一天两小时三十分钟后
+00:28 +68: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间2天 3小时 15分钟 后
+00:28 +69: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间半天两个半钟头后
+00:28 +70: /root/projects/jide/test/domain_test.dart: 快录相对时间 组合时间1.5小时15分钟后
+00:28 +71: /root/projects/jide/test/domain_test.dart: 快录正文与相对时间边界 正文不阻断相对时间通知小周1小时后开会
+00:28 +72: /root/projects/jide/test/domain_test.dart: 快录正文与相对时间边界 正文不阻断相对时间和小周1小时后吃饭
+00:28 +73: /root/projects/jide/test/domain_test.dart: 快录正文与相对时间边界 正文不阻断相对时间通知小日1小时后开会
+00:28 +74: /root/projects/jide/test/domain_test.dart: 快录正文与相对时间边界 正文不阻断相对时间通知小和1小时后开会
+00:28 +75: /root/projects/jide/test/domain_test.dart: 快录正文与相对时间边界 正文不阻断相对时间周日1小时后开会
+00:28 +76: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段几小时后
+00:28 +77: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段一两小时后
+00:28 +78: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段两三小时后
+00:28 +79: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段十几分钟后
+00:28 +80: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段负一小时后
+00:28 +81: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段-1小时后
+00:28 +82: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段1..5小时后
+00:28 +83: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段1.小时后
+00:28 +84: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段一亿小时后
+00:28 +85: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段零小时后
+00:28 +86: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段100001小时后
+00:28 +87: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段一周后
+00:29 +88: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段一个月后
+00:29 +89: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段1个月2小时后
+00:29 +90: /root/projects/jide/test/domain_test.dart: 快录未识别时间保留 保留完整未识别片段半小时半后
+00:29 +91: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理开头提醒我并保留任务
+00:29 +92: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理开头记得并保留任务
+00:29 +93: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理开头帮我并保留任务
+00:29 +94: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理开头到时候提醒我并保留任务
+00:29 +95: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理开头帮我提醒我并保留任务
+00:29 +96: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理与成功时间相连的提醒语提醒我一个小时后买早餐
+00:29 +97: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理与成功时间相连的提醒语帮我：一个小时后，提醒我，买早餐
+00:29 +98: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理与成功时间相连的提醒语买早餐，一个小时后提醒我
+00:29 +99: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理与成功时间相连的提醒语买早餐 一个小时后 到时候提醒我
+00:29 +100: /root/projects/jide/test/domain_test.dart: 快录标题清理 清理句尾提醒语仍保留正文中的提醒我
+00:29 +101: /root/projects/jide/test/domain_test.dart: 快录标题清理 保留核心任务通知客户
+00:29 +102: /root/projects/jide/test/domain_test.dart: 快录标题清理 保留核心任务研究提醒我功能
+00:29 +103: /root/projects/jide/test/domain_test.dart: 快录标题清理 保留核心任务设计帮我按钮
+00:29 +104: /root/projects/jide/test/domain_test.dart: 快录标题清理 保留核心任务学习记得用法
+00:29 +105: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 日期清理明天下午3点提醒我拿快递
+00:29 +106: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 日期清理星期六上午9点帮我拿快递
+00:29 +107: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 日期清理下周一上午9点记得拿快递
+00:29 +108: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 日期清理拿快递，明天下午3点提醒我
+00:29 +109: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 日期清理拿快递，星期六上午9点到时候提醒我
+00:29 +110: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 保留重复规则每天
+00:29 +111: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 保留重复规则每个工作日
+00:29 +112: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 保留重复规则每周
+00:29 +113: /root/projects/jide/test/domain_test.dart: 快录日期重复回归 保留重复规则每月
+00:29 +114: /root/projects/jide/test/domain_test.dart: 清理标题仍保存完整原始输入供后续AI使用
+00:29 +115: /root/projects/jide/test/domain_test.dart: 顺延保留截止、改期更新提醒、保存后重载不丢任务
+00:29 +116: /root/projects/jide/test/domain_test.dart: 排序为置顶、优先级、截止；空时间排在同级最后
+00:29 +117: /root/projects/jide/test/domain_test.dart: 跨午夜静默区间
+00:29 +118: /root/projects/jide/test/domain_test.dart: 工作日和月末重复计算
+00:29 +119: /root/projects/jide/test/domain_test.dart: 周期生成不堆积历史且重复执行幂等
+00:29 +120: /root/projects/jide/test/domain_test.dart: 未完成阻止下期，完成后生成，取消后终止重复
+00:29 +121: /root/projects/jide/test/domain_test.dart: 无效备份不会部分修改现有数据
+00:29 +122: /root/projects/jide/test/domain_test.dart: 备份重复导入不生成重复任务
+00:29 +123: loading /root/projects/jide/test/island_test.dart
+00:30 +123: /root/projects/jide/test/island_test.dart: snapshot carries current tasks and rules without completed tasks
+00:30 +124: /root/projects/jide/test/island_test.dart: Android 24 blocks test notifications and keeps root detection available
+00:33 +125: /root/projects/jide/test/island_test.dart: Android 25 blocks test notifications and keeps root detection available
+00:33 +126: /root/projects/jide/test/island_test.dart: Android 26 enables and routes ordinary and root test notification buttons
+00:33 +127: /root/projects/jide/test/island_test.dart: root is requested only from its explicit button and rejection stays visible
+00:34 +128: loading /root/projects/jide/test/async_ai_jobs_test.dart
+00:35 +128: /root/projects/jide/test/async_ai_jobs_test.dart: 后台 AI 结果只覆盖未被用户改动的占位任务
+00:35 +129: /root/projects/jide/test/async_ai_jobs_test.dart: 后台 AI 返回迟到时不覆盖用户已编辑的任务
+00:35 +130: /root/projects/jide/test/async_ai_jobs_test.dart: 桌面小组件只输出排序后的待办摘要，不带同步凭据
+00:35 +131: loading /root/projects/jide/test/state_repository_sqlite_test.dart
+00:36 +131: /root/projects/jide/test/state_repository_sqlite_test.dart: (setUpAll)
+00:36 +131: /root/projects/jide/test/state_repository_sqlite_test.dart: two engines save independent edits and durable jobs without dropping data
+00:36 +132: /root/projects/jide/test/state_repository_sqlite_test.dart: transaction rejects AI result when user deleted original in another engine
+00:36 +133: /root/projects/jide/test/state_repository_sqlite_test.dart: rapid UI writes retain the latest task state through transaction merging
+00:37 +134: /root/projects/jide/test/state_repository_sqlite_test.dart: network lease is exclusive across engines and released only by owner
+00:37 +135: /root/projects/jide/test/state_repository_sqlite_test.dart: (tearDownAll)
+00:37 +135: loading /root/projects/jide/test/sync_engine_test.dart
+00:37 +135: /root/projects/jide/test/sync_engine_test.dart: 同步后不重复上传，完成、删除、撤销都会成为后续变更
+00:38 +136: /root/projects/jide/test/sync_engine_test.dart: 网络请求期间的本地编辑保留，并在下一轮上传
+00:38 +137: /root/projects/jide/test/sync_engine_test.dart: 同步冲突期间继续编辑也保留云端与本地两个版本
+00:38 +138: /root/projects/jide/test/sync_engine_test.dart: 空轮询期间两端并发修改保留云端原任务和最新本地副本
+00:38 +139: /root/projects/jide/test/sync_engine_test.dart: 云端冲突保留服务器版本并生成本地副本，无效响应不部分写入
+00:38 +140: loading /root/projects/jide/test/task_actions_test.dart
+00:39 +140: /root/projects/jide/test/task_actions_test.dart: 快录提示精简，加号打开录入，卡片无完成对勾且右滑完成可撤销
+00:43 +141: /root/projects/jide/test/task_actions_test.dart: 无时间收进右侧筛选菜单，选择和返回全部可更新任务列表
+00:44 +142: /root/projects/jide/test/task_actions_test.dart: 取消须确认，默认保留历史，先划去再移除
+00:46 +143: /root/projects/jide/test/task_actions_test.dart: 取消不保留记录会彻底删除任务，重载也不出现
+00:46 +144: /root/projects/jide/test/task_actions_test.dart: 首次有任务才展示右滑教程，关闭后持久化且不重复显示
+00:47 +145: /root/projects/jide/test/task_actions_test.dart: 彻底删除周期实例不再从该实例生成，恢复快照可撤销删除
+00:47 +146: loading /root/projects/jide/test/cloud_address_test.dart
+00:48 +146: /root/projects/jide/test/cloud_address_test.dart: 内置服务地址跟随本次IPv6变化且不改自定义站点
+00:48 +147: /root/projects/jide/test/cloud_address_test.dart: only the known bootstrap service address follows its IPv6 change
+00:48 +148: loading /root/projects/jide/test/cloud_reliability_test.dart
+00:49 +148: /root/projects/jide/test/cloud_reliability_test.dart: (setUpAll)
+00:49 +148: /root/projects/jide/test/cloud_reliability_test.dart: HTTP 429 preserves the durable AI job for a later successful retry
+00:49 +149: /root/projects/jide/test/cloud_reliability_test.dart: HTTP 503 preserves the durable AI job for a later successful retry
+00:49 +150: /root/projects/jide/test/cloud_reliability_test.dart: another engine pairing a new server never reuses a cached old token
+00:49 +151: /root/projects/jide/test/cloud_reliability_test.dart: saving again after disk failure retains the previously unsaved task
+00:49 +152: /root/projects/jide/test/cloud_reliability_test.dart: jobs from a previous server do not block AI results on the current server
+00:49 +153: /root/projects/jide/test/cloud_reliability_test.dart: existing bootstrap pairing survives the observed IPv6 move
+00:49 +154: /root/projects/jide/test/cloud_reliability_test.dart: reload of metadata preserves unchanged task references used by open actions
+00:49 +155: /root/projects/jide/test/cloud_reliability_test.dart: (tearDownAll)
+00:49 +155: loading /root/projects/jide/test/widget_test.dart
+00:51 +155: /root/projects/jide/test/widget_test.dart: 快录、编辑、顺延保留截止、滑动完成与撤销
+00:56 +156: /root/projects/jide/test/widget_test.dart: 编辑器校验、复盘和设置在小屏正常，隐藏未接入入口
+00:58 +157: /root/projects/jide/test/widget_test.dart: 实时展示按规则筛选、稍后提醒、完成与撤销
+00:58 +158: /root/projects/jide/test/widget_test.dart: 深色大字体布局不溢出
+00:58 +159: loading /root/projects/jide/test/device_permissions_test.dart
+00:59 +159: /root/projects/jide/test/device_permissions_test.dart: a missing request result cannot claim that blocked notifications are granted
+00:59 +160: /root/projects/jide/test/device_permissions_test.dart: startup asks once after denial, including concurrent callers
+00:59 +161: /root/projects/jide/test/device_permissions_test.dart: an existing system grant skips the startup permission dialog
+00:59 +162: /root/projects/jide/test/device_permissions_test.dart: refresh reads changes made in the system settings without prompting
+00:59 +163: /root/projects/jide/test/device_permissions_test.dart: system notification settings can be opened without requesting a grant
+01:00 +164: /root/projects/jide/test/device_permissions_test.dart: AI completion notices respect the current system permission
+01:00 +165: loading /root/projects/jide/test/cloud_ui_test.dart
+01:01 +165: /root/projects/jide/test/cloud_ui_test.dart: 首页三态图标在搜索左侧，未配对可打开配置
+01:05 +166: /root/projects/jide/test/cloud_ui_test.dart: 小屏配置AI与超时可保存并重载，不出现布局溢出
+01:06 +167: All tests passed!

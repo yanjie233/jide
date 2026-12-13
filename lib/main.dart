@@ -595,79 +595,87 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               : SettingsPage(store: store, cloud: widget.cloud),
         ),
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (tab == 0)
-            Container(
-              padding: EdgeInsets.fromLTRB(
-                width > 800 ? (width - 720) / 2 : 16,
-                10,
-                width > 800 ? (width - 720) / 2 : 16,
-                6,
-              ),
-              color: Theme.of(context).colorScheme.surface,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: const Key('quickInput'),
-                      controller: quick,
-                      enabled: !quickBusy,
-                      minLines: 1,
-                      maxLines: 3,
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: (_) => quickSave(),
-                      decoration: const InputDecoration(
-                        hintText: '一句话记下',
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 13,
+      bottomNavigationBar: AnimatedPadding(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (tab == 0)
+              Container(
+                padding: EdgeInsets.fromLTRB(
+                  width > 800 ? (width - 720) / 2 : 16,
+                  10,
+                  width > 800 ? (width - 720) / 2 : 16,
+                  6,
+                ),
+                color: Theme.of(context).colorScheme.surface,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        key: const Key('quickInput'),
+                        controller: quick,
+                        enabled: !quickBusy,
+                        minLines: 1,
+                        maxLines: 3,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (_) => quickSave(),
+                        decoration: const InputDecoration(
+                          hintText: '一句话记下',
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 13,
+                          ),
                         ),
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    IconButton.filled(
+                      key: const Key('quickSave'),
+                      tooltip: '立即保存',
+                      onPressed: quickBusy ? null : quickSave,
+                      icon: quickBusy
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.arrow_upward_rounded),
+                    ),
+                    IconButton(
+                      tooltip: '详细录入',
+                      onPressed: () => editor(),
+                      icon: const Icon(Icons.add_rounded),
+                    ),
+                  ],
+                ),
+              ),
+            if (MediaQuery.viewInsetsOf(context).bottom == 0)
+              NavigationBar(
+                selectedIndex: tab,
+                onDestinationSelected: (v) => setState(() => tab = v),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.checklist_rounded),
+                    label: '待办',
                   ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    key: const Key('quickSave'),
-                    tooltip: '立即保存',
-                    onPressed: quickBusy ? null : quickSave,
-                    icon: quickBusy
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.arrow_upward_rounded),
+                  NavigationDestination(
+                    icon: Icon(Icons.insights_rounded),
+                    label: '复盘',
                   ),
-                  IconButton(
-                    tooltip: '详细录入',
-                    onPressed: () => editor(),
-                    icon: const Icon(Icons.add_rounded),
+                  NavigationDestination(
+                    icon: Icon(Icons.tune_rounded),
+                    label: '设置',
                   ),
                 ],
               ),
-            ),
-          NavigationBar(
-            selectedIndex: tab,
-            onDestinationSelected: (v) => setState(() => tab = v),
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.checklist_rounded),
-                label: '待办',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.insights_rounded),
-                label: '复盘',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.tune_rounded),
-                label: '设置',
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

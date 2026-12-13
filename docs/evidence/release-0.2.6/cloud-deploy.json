@@ -1,0 +1,13 @@
+{
+  "all_deployed_source_hashes_read_back_match": true,
+  "files": {
+    "server/app.py": "78033c9b8175d31d9d5952df90d66c15862528237b6d2340e8e9a8f9fe4f2d90",
+    "server/static/index.html": "0a556b2f63dfd6aedf0b4061108b2d1ad3d9c150abebd8bdf2dfc465fa99ac8a",
+    "server/static/admin.js": "6ccb4a11474d16a50350944c085b564198a96deb5f8fda3eb8920c0b611fd404",
+    "server/static/admin.css": "0a61f81c6d10dde1c7c30bbdc373968e00e928536b073a710b8f55cb20af5b86"
+  },
+  "backend_version": "0.2.3",
+  "database_snapshot_verified": true,
+  "root_ca_unchanged": true,
+  "test_device_revoked_and_read_back": true
+}

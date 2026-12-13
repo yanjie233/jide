@@ -1,0 +1,74 @@
+{
+  "native_tests": 30,
+  "failures": 0,
+  "native_test_classes": [
+    {
+      "name": "top.yanjie233.jide.island.IslandLegacyTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:33.717Z",
+      "hostname": "DE-VPS",
+      "time": "0.007"
+    },
+    {
+      "name": "top.yanjie233.jide.island.IslandNotificationTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:33.734Z",
+      "hostname": "DE-VPS",
+      "time": "4.216"
+    },
+    {
+      "name": "top.yanjie233.jide.island.IslandPolicyTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:37.957Z",
+      "hostname": "DE-VPS",
+      "time": "0.008"
+    },
+    {
+      "name": "top.yanjie233.jide.island.IslandPresentationTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:37.972Z",
+      "hostname": "DE-VPS",
+      "time": "0.025"
+    },
+    {
+      "name": "top.yanjie233.jide.island.IslandRefreshTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:25.578Z",
+      "hostname": "DE-VPS",
+      "time": "8.132"
+    },
+    {
+      "name": "top.yanjie233.jide.island.RootIdentityTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-13T03:25:38.001Z",
+      "hostname": "DE-VPS",
+      "time": "0.007"
+    }
+  ],
+  "lint": {
+    "errors": 0,
+    "warnings": 18
+  },
+  "flutter_tests": 167,
+  "backend_tests": 89,
+  "backend_warnings": 1,
+  "analyze": "No issues found"
+}

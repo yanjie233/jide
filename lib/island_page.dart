@@ -83,7 +83,7 @@ class _IslandPageState extends State<IslandPage> with WidgetsBindingObserver {
       ? '未允许'
       : '未知 / 接口不可用';
   String get report =>
-      '''记得 0.2.5+7 · 小米超级岛诊断
+      '''记得 0.2.6+8 · 小米超级岛诊断
 设备：${data['manufacturer']} ${data['model']}
 Android：${data['android']} (SDK ${data['sdk']})
 HyperOS：${data['hyperOS']} / MIUI：${data['miui']}

@@ -1,8 +1,8 @@
 // Diagnostic test outside test/: mocks platform storage and prints observed values.
 // ignore_for_file: invalid_use_of_visible_for_testing_member, avoid_print
 
-// Explicit diagnostics for the unfixed 0.2.5 handoff. These assertions describe
-// observed defects, not desired behavior. Keep outside the default test suite.
+// Explicit diagnostics for the 0.2.5 handoff plus the H002 fix regression.
+// H001/H003/H004 still assert observed defects; H002 now asserts corrected behavior.
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -75,7 +75,7 @@ void main() {
   });
 
   test(
-    'JIDE-H002 observe empty poll callbacks and drifting reminder',
+    'JIDE-H002 fixed empty polling leaves the reminder plan untouched',
     () async {
       final store = TaskStore();
       await store.load();
@@ -96,7 +96,7 @@ void main() {
       for (var i = 0; i < 3; i++) {
         await cloud.pollAiJobs();
       }
-      expect(callbacks, 3);
+      expect(callbacks, 0);
       final start = DateTime(2026, 12, 13, 10);
       final task = Task(
         title: 'synthetic overdue',
@@ -118,7 +118,8 @@ void main() {
           'issue': 'JIDE-H002',
           'empty_polls': 3,
           'synced_callbacks': callbacks,
-          'first_reminder_offsets_seconds': offsets,
+          'hypothetical_rebuild_offsets_seconds': offsets,
+          'fix_verified_empty_poll_does_not_request_rebuild': callbacks == 0,
           'device_notification_observed': false,
         }),
       );

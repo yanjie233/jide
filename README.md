@@ -2,7 +2,7 @@
 
 **本地优先的中文任务与催办 App，支持个人自托管同步、AI 录入和 Android 系统集成。**
 
-@ Yanjie233 · 客户端 `0.2.5+7` · 服务端 `0.2.2` · 同步协议 `1`
+@ Yanjie233 · 客户端 `0.2.6+8` · 服务端 `0.2.3` · 同步协议 `1`
 
 这是一个持续开发中的个人项目。Android 是目前主要的交付平台；iOS 保留工程与未签名构建流程，Web 可用于界面预览。**系统通知、后台调度、小组件和小米超级岛的实际效果需要分别验收。**
 
@@ -10,7 +10,9 @@
 
 请先阅读 [AI_HANDOFF.md](AI_HANDOFF.md)：其中包含项目目标、模块入口、数据流、已知问题、建议的深入处理顺序和验收边界。
 
-**当前有四项已复现、尚未修复的缺陷**：同步游标重置被撤销、空 AI 轮询可能推迟提醒、reload 后旧任务引用操作未生效、彻底删除后日志回流。详情与复现脚本见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。现有自动测试通过不代表覆盖了这些情形。
+**0.2.6 新增**：小米超级岛单任务显示标题、多任务显示数量；展开卡片提供任务时间与标题及查看全部入口。快录输入框随键盘上移。本地解析支持中文、半小时、小数和组合相对时间，清理“提醒我”等指令词。云端可编辑解析提示词、恢复内置默认，兼容 GLM 的可选空字段及合法分钟精度时间，并提供具体脱敏错误。默认查看未来两小时内全部待办，范围可在设置中调整。
+
+0.2.5 交接时有四项复现缺陷；本版修复了空 AI 轮询触发提醒重建的 JIDE-H002。同步游标重置、reload 后旧任务引用、彻底删除后日志回流仍待处理，见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
 
 - [AGENTS.md](AGENTS.md)：代码修改约定与必须保留的行为。
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：客户端、原生插件及服务端架构。
@@ -39,7 +41,7 @@
 - 前台本地变更约 700ms 后上传，约 30 秒检查远端；恢复前台时重新读取与同步。
 - AI 可使用服务器配置或 App 内 OpenAI 兼容接口，也可关闭。失败、超时或结果不合规则保留本地解析任务。
 - 云端 AI 使用持久化异步作业：先保存一条本地任务，再将结果更新至原 ID。用户编辑、完成或删除后，迟到结果不覆盖当前状态。
-- 后端提供管理员登录、配对与撤销、统计、服务记录、AI 设置与测试、修改管理员密码。
+- 后端提供管理员登录、配对与撤销、统计、服务记录、AI 设置与测试、可编辑中文任务提示词及恢复默认、修改管理员密码。
 
 所有配对设备属于**同一份个人任务空间**；当前没有多人账号或租户隔离模型。
 
@@ -83,13 +85,15 @@ Android 原生测试、Release 和 lint 的完整命令，以及 Web / iOS 构�
 3. App「设置 → 云端同步与 AI」填写 HTTPS 地址、设备名称与配对码，点击连接。
 4. 按需配置服务器 AI 或 App 内 AI；未配置时本地录入仍可使用。
 
-代码保留既有 IPv6 bootstrap 地址和公开信任证书，入口在 [lib/cloud_defaults.dart](lib/cloud_defaults.dart)。该地址属于历史部署，**不代表当前服务可用**；新部署应填写自己的 HTTPS 地址。TLS 客户端保留系统根、证书链和主机名校验。
+代码保留 IPv6 bootstrap 地址和公开信任证书，入口在 [lib/cloud_defaults.dart](lib/cloud_defaults.dart)。0.2.6 已核验默认地址的 TLS 链、主机名和真实异步 AI 调用，证据仅代表当时状态；新部署应填写自己的 HTTPS 地址。TLS 客户端保留系统根、证书链和主机名校验。
 
 管理员密码、设备令牌、AI Key、数据库、TLS 私钥及 Android/iOS 签名材料均不属于源码。接手者需另行配置自己的测试环境。
 
 ## 验证范围与当前限制
 
-本次交接的 [GitHub 云构建](https://github.com/yanjie233/jide/actions/runs/49049188827) 已全部通过：后端、Android/Web、iOS 未签名三个任务成功。实际构建提交、输出和产物哈希见 `docs/evidence/handoff/ci-build-success.json`。云端 APK 的 debug 签名与此前交付不同，保存在单独 CI 存档中，不能覆盖旧安装。
+0.2.6 当前验证为 Flutter 167 项、后端 89 项、原生 30 项通过，analyze 无问题；Release lint 结果和交付包信息见 [SELF-BUILD.md](SELF-BUILD.md)。真实 App TLS 客户端与 GLM 异步解析已核验，本轮证据位于 `docs/evidence/release-0.2.6/`。
+
+0.2.5 交接的 [GitHub 云构建](https://github.com/yanjie233/jide/actions/runs/49049188827) 已全部通过：后端、Android/Web、iOS 未签名三个任务成功。实际构建提交、输出和产物哈希见 `docs/evidence/handoff/ci-build-success.json`。云端 APK 的 debug 签名与此前交付不同，保存在单独 CI 存档中，不能覆盖旧安装。
 
 `0.2.5+7` 的已交付 APK 已在 Android 15 userdebug 模拟器覆盖安装并核对安装文件哈希；普通与特权入口测试通知在后台分别于 `60.91s` 和 `61.34s` 后消失。普通通知的焦点参数、应用内 stock su 拒绝提示、特权通知提交、清除和诊断复制已验证。详细记录见 [SELF-BUILD.md](SELF-BUILD.md)。
 

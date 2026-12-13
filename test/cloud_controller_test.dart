@@ -60,6 +60,50 @@ void main() {
     cloud.dispose();
   });
 
+  test('异步服务器AI不被旧版20秒前台等待限制', () async {
+    final store = TaskStore();
+    await store.load();
+    store.settings.server = 'https://cloud.example';
+    store.settings.aiMode = 'server';
+    store.settings.aiTimeoutSeconds = 20;
+    store.settings.autoSync = false;
+    final vault = MemoryVault();
+    vault.values['cloud'] = jsonEncode({
+      'server': store.settings.server,
+      'token': 'device-secret-1234567890',
+    });
+    final cloud = CloudController(store, vault: vault);
+    await cloud.initialize(startTimers: false);
+    final result = await cloud.addQuick('一个小时后提醒我买早餐');
+    final jobs = await store.readAiJobs();
+    expect(result.pendingAI, isTrue);
+    expect((jobs.single['body'] as Map)['timeout_seconds'], 60);
+    expect(store.tasks.single.id, result.task.id);
+    cloud.dispose();
+  });
+
+  test('空AI轮询不触发主页提醒重建', () async {
+    final store = TaskStore();
+    await store.load();
+    store.settings.server = 'https://cloud.example';
+    store.settings.autoSync = false;
+    final vault = MemoryVault();
+    vault.values['cloud'] = jsonEncode({
+      'server': store.settings.server,
+      'token': 'device-secret-1234567890',
+    });
+    final cloud = CloudController(store, vault: vault);
+    await cloud.initialize(startTimers: false);
+    cloud.status = CloudStatus.synced;
+    var callbacks = 0;
+    cloud.addListener(() => callbacks++);
+    for (var i = 0; i < 3; i++) {
+      await cloud.pollAiJobs();
+    }
+    expect(callbacks, 0);
+    cloud.dispose();
+  });
+
   test('服务器 AI 未配对时提示回退并保存本地', () async {
     final s = TaskStore();
     await s.load();

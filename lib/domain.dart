@@ -142,7 +142,7 @@ class Settings {
   bool quiet = true, dailyReview = true, haptics = true, notifications = true;
   int quietStart = 23 * 60, quietEnd = 7 * 60 + 30, reviewAt = 21 * 60 + 30;
   String theme = '跟随系统',
-      islandRule = '仅紧急和重要',
+      islandRule = '所有待办',
       server = '',
       model = '',
       notifyDevice = '本机提醒';
@@ -151,7 +151,7 @@ class Settings {
   bool swipeTutorialSeen = false;
   bool autoSync = true;
   String aiMode = 'server', aiBaseUrl = '';
-  int aiTimeoutSeconds = 20;
+  int aiTimeoutSeconds = 60;
   bool isQuiet(DateTime now) {
     if (!quiet) return false;
     final m = now.hour * 60 + now.minute;
@@ -176,6 +176,7 @@ class Settings {
     'reviewAt': reviewAt,
     'theme': theme,
     'islandRule': islandRule,
+    'islandSummaryVersion': 1,
     'islandHours': islandHours,
     'island': island,
     'swipeTutorialSeen': swipeTutorialSeen,
@@ -209,7 +210,9 @@ class Settings {
     s.quietEnd = (j['quietEnd'] as int? ?? s.quietEnd).clamp(0, 1439);
     s.reviewAt = (j['reviewAt'] as int? ?? s.reviewAt).clamp(0, 1439);
     s.theme = j['theme'] as String? ?? s.theme;
-    s.islandRule = j['islandRule'] as String? ?? s.islandRule;
+    s.islandRule = j['islandSummaryVersion'] == 1
+        ? j['islandRule'] as String? ?? s.islandRule
+        : '所有待办';
     s.islandHours = (j['islandHours'] as int? ?? 2).clamp(0, 168);
     s.island = j['island'] as bool? ?? true;
     s.swipeTutorialSeen = j['swipeTutorialSeen'] == true;
@@ -220,7 +223,7 @@ class Settings {
         ? j['aiMode'] as String
         : 'server';
     s.aiBaseUrl = j['aiBaseUrl'] as String? ?? '';
-    s.aiTimeoutSeconds = (j['aiTimeoutSeconds'] as int? ?? 20).clamp(1, 120);
+    s.aiTimeoutSeconds = (j['aiTimeoutSeconds'] as int? ?? 60).clamp(1, 120);
     s.notifyDevice = j['notifyDevice'] as String? ?? '本机提醒';
     return s;
   }
@@ -238,6 +241,79 @@ class ParsedTask {
     this.due,
     this.repeat = '不重复',
   });
+}
+
+int? _quickInteger(String text) {
+  final arabic = int.tryParse(text);
+  if (arabic != null) return arabic;
+  const digits = {
+    '零': 0,
+    '〇': 0,
+    '一': 1,
+    '二': 2,
+    '两': 2,
+    '三': 3,
+    '四': 4,
+    '五': 5,
+    '六': 6,
+    '七': 7,
+    '八': 8,
+    '九': 9,
+  };
+  const units = {'十': 10, '百': 100, '千': 1000, '万': 10000};
+  var total = 0, section = 0, digit = 0;
+  for (final character in text.split('')) {
+    final value = digits[character];
+    if (value != null) {
+      if (digit != 0) return null;
+      digit = value;
+    } else {
+      final unit = units[character];
+      if (unit == null) return null;
+      if (unit == 10000) {
+        total += (section + digit) * unit;
+        section = 0;
+      } else {
+        section += (digit == 0 ? 1 : digit) * unit;
+      }
+      digit = 0;
+    }
+  }
+  return total + section + digit;
+}
+
+double? _quickNumber(String text) {
+  final arabic = double.tryParse(text);
+  if (arabic != null) return arabic;
+  final parts = text.split('点');
+  final integer = _quickInteger(parts.first);
+  if (integer == null || parts.length > 2) return null;
+  if (parts.length == 1) return integer.toDouble();
+  const digits = '零一二三四五六七八九';
+  final fraction = StringBuffer();
+  for (final character in parts[1].split('')) {
+    final digit = digits.indexOf(character);
+    if (digit < 0) return null;
+    fraction.write(digit);
+  }
+  return double.tryParse('$integer.$fraction');
+}
+
+String _quickRemoveTime(String title, String time) {
+  final start = title.indexOf(time);
+  var before = title.substring(0, start);
+  var after = title.substring(start + time.length);
+  if (RegExp(r'^[\s，,：:；;]*(?:(?:到时候提醒我|提醒我|记得|帮我)[\s，,：:；;]*)+$')
+      .hasMatch(after)) {
+    after = '';
+  }
+  if (after.trim().isEmpty) {
+    before = before.replaceFirst(RegExp(r'[\s，,：:；;]+$'), '');
+  }
+  if (before.trim().isEmpty) {
+    after = after.replaceFirst(RegExp(r'^[\s，,：:；;]+'), '');
+  }
+  return before + after;
 }
 
 ParsedTask parseQuick(String input, {DateTime? now}) {
@@ -313,22 +389,54 @@ ParsedTask parseQuick(String input, {DateTime? now}) {
       if (!hasDay && due.isBefore(now)) {
         due = DateTime(due.year, due.month, due.day + 1, h, minute);
       }
-      title = title.replaceFirst(time[0]!, '');
+      title = _quickRemoveTime(title, time[0]!);
     }
   } else if (hasDay) {
     due = DateTime(base.year, base.month, base.day, 9);
   }
-  final relative = RegExp(r'(\d+)\s*(分钟|小时)后').firstMatch(title);
+  const relativePart =
+      r'([0-9零〇一二两三四五六七八九十百千万]+(?:[.点][0-9零〇一二两三四五六七八九]+)?)?\s*个?\s*(半)?\s*个?\s*(分钟|小时|钟头|天)(半)?';
+  final relative = RegExp(
+    '($relativePart(?:\\s*(?:又|和)?\\s*$relativePart)*)\\s*后',
+  ).firstMatch(title);
   if (relative != null) {
-    final value = int.parse(relative[1]!);
-    if (value > 0 && value <= 100000) {
-      due = now.add(Duration(minutes: value * (relative[2] == '小时' ? 60 : 1)));
-      title = title.replaceFirst(relative[0]!, '');
+    var minutes = 0.0;
+    // Do not turn the tail of an unsupported/malformed duration into a new due.
+    final before = title.substring(0, relative.start).trimRight();
+    var valid = !RegExp(
+      r'[0-9零〇一二两三四五六七八九十百千万亿几多半点.负+\-]$|'
+      r'[0-9零〇一二两三四五六七八九十百千万亿几多半点.负+\-]+\s*个?\s*(?:年|月|周|星期|日|天|小时|时|分钟|分|钟头|秒)\s*(?:又|和)?$',
+    ).hasMatch(before);
+    for (final part in RegExp(relativePart).allMatches(relative[1]!)) {
+      final whole = part[1] == null ? 0 : _quickNumber(part[1]!);
+      final hasHalf = part[2] != null || part[4] != null;
+      final value = whole == null ? null : whole + (hasHalf ? 0.5 : 0.0);
+      if (value == null ||
+          value < 0 ||
+          value > 100000 ||
+          (part[2] != null && part[4] != null)) {
+        valid = false;
+        break;
+      }
+      final unitMinutes = part[3] == '天'
+          ? 1440
+          : part[3] == '分钟'
+          ? 1
+          : 60;
+      minutes += value * unitMinutes;
+    }
+    if (valid && minutes > 0) {
+      due = now.add(Duration(milliseconds: (minutes * 60000).round()));
+      title = _quickRemoveTime(title, relative[0]!);
     }
   }
   final anchorMatch = RegExp(r'[#＃]([^\s#＃]+)').firstMatch(title);
   final anchor = anchorMatch?[1] ?? '';
   if (anchorMatch != null) title = title.replaceFirst(anchorMatch[0]!, '');
+  title = title.replaceAll(
+    RegExp(r'^\s*(?:(?:到时候提醒我|提醒我|记得|帮我)[\s，,：:；;]*)+'),
+    '',
+  );
   title = title.replaceAll(RegExp(r'\s+'), ' ').trim();
   return ParsedTask(
     title.isEmpty ? input.trim() : title,

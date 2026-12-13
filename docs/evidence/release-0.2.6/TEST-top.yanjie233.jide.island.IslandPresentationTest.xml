@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.yanjie233.jide.island.IslandPresentationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-13T03:25:37.972Z" hostname="DE-VPS" time="0.025">
+  <properties/>
+  <testcase name="notificationPreviewHonorsSixRowsAndKeepsEveryTaskForOpenAll" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.005"/>
+  <testcase name="overdueTasksAreExplicitInTheCountWindow" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.002"/>
+  <testcase name="noTasksProducesCancellationInsteadOfAnEmptyNotification" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.002"/>
+  <testcase name="multipleTasksUseCountAndEveryTimeTitleLine" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.002"/>
+  <testcase name="removalSwitchesFromSummaryToSingleNameThenCancels" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.002"/>
+  <testcase name="changesAfterFirstTaskIncludingBeyondPreviewTriggerRefresh" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.007"/>
+  <testcase name="singleTaskKeepsItsNameAndFullDueTime" classname="top.yanjie233.jide.island.IslandPresentationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

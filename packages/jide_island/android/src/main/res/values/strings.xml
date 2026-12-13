@@ -1,0 +1,6 @@
+<resources>
+    <string name="island_details_title">临期待办</string>
+    <string name="island_details_count">%1$d个待办</string>
+    <string name="island_details_empty">当前没有符合超级岛规则的待办</string>
+    <string name="island_open_app">打开记得</string>
+</resources>

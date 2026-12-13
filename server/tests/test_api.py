@@ -47,7 +47,7 @@ def exchange(c, auth, changes=None, cursor=0):
 
 def test_health_reports_async_jobs_version(tmp_path):
     with client(tmp_path) as c:
-        assert c.get("/api/health").json() == {"ok": True, "service": "jide-cloud", "version": "0.2.2", "protocol": 1}
+        assert c.get("/api/health").json() == {"ok": True, "service": "jide-cloud", "version": "0.2.3", "protocol": 1}
 
 
 def test_auth_cookie_csrf_and_injection(tmp_path):

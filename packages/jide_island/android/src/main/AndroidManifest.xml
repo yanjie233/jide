@@ -3,6 +3,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <application>
+        <activity
+            android:name=".IslandDetailsActivity"
+            android:exported="false"
+            android:label="@string/island_details_title"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
         <receiver android:name=".IslandRefreshReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

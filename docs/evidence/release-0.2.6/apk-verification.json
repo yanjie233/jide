@@ -1,0 +1,30 @@
+{
+  "file": "jide-cloud-0.2.6-arm64.apk",
+  "bytes": 11270457,
+  "sha256": "fc6b9ca83c7bed04f9ca931f1c4efa5c6e452529cc67989a00a351eccdb0646d",
+  "package": "top.yanjie233.jide",
+  "versionName": "0.2.6",
+  "versionCode": 8,
+  "minSdk": 24,
+  "targetSdk": 36,
+  "native_abis": [
+    "arm64-v8a"
+  ],
+  "aot_strings_present": {
+    "AI 响应缺少 choices": true,
+    "2409:8a55:860:4f11:3e15:c2ff:fec2:ba": true
+  },
+  "signer_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
+  "same_signer_as_025": true,
+  "signature_schemes": {
+    "v1_forced_min_api23": true,
+    "v2": true,
+    "v3": true
+  },
+  "gradle_result": "BUILD SUCCESSFUL in 7m 54s",
+  "release_inputs_unchanged": true,
+  "release_lint": {
+    "errors": 0,
+    "warnings": 18
+  }
+}
