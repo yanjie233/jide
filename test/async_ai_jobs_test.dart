@@ -29,7 +29,7 @@ void main() {
     expect(task.priority, 1);
     expect(task.anchor, '超市');
     expect(task.note, '全脂');
-    expect(task.due, DateTime(2027, 2, 2, 10, 30));
+    expect(task.due!.toUtc(), DateTime.utc(2027, 2, 2, 2, 30));
     expect(task.id, isNotEmpty);
   });
 

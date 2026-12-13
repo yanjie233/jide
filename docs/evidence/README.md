@@ -12,6 +12,9 @@
 - `lint-summary.json`：0 errors / 18 warnings，保留警告类别和位置。
 - `source-review.json`：独立业务源码复审发现四项未修复逻辑缺陷；不应把现有测试通过等同于审查通过。
 - `known-issues-reproduction.log`：当前源码四项错误行为的隔离复现成功；脚本在 `tool/diagnostics/known_issues_test.dart`，不是修复通过证明。
+- `ci-utc-test-before.log`：首次主分支 CI 的原始失败，固定本地时间断言在 UTC 时区错差 8 小时。
+- `ci-utc-test-after.log`、`ci-shanghai-test-after.log`：修正为比较同一 UTC 时刻后，三个异步 AI / 组件测试在两种时区均通过。
+- `ci-utc-full-after.log`：时区断言修正后的 UTC 全量测试，68 项全部通过。
 
 测试默认不写生产服务器。部分文件为 UP-TO-DATE 是 Gradle 对未改源码的增量判断，不能冒称进行了新设备验收。
 

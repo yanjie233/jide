@@ -25,7 +25,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest server/tests -q
 ```
 
-源码测试默认不访问既有生产服务器；HTTP mock 不证明真实上游质量。Python CI 使用 3.13。
+源码测试默认不访问既有生产服务器；HTTP mock 不证明真实上游质量。Python CI 使用 3.13。带时区输入应断言同一绝对时刻，不依赖运行机器时区；可用 `TZ=UTC flutter test test/async_ai_jobs_test.dart` 与 `TZ=Asia/Shanghai flutter test test/async_ai_jobs_test.dart` 检查。
 
 ## Android Release
 

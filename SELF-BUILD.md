@@ -29,6 +29,10 @@ Android 7 / SDK24、25 的普通与 Root 测试通知无法使用系统 60 秒�
 
 原始日志 / XML / 警告摘要见 [docs/evidence/](docs/evidence/README.md)，命令见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。历史 0.2.5 release 构建记录为 `BUILD SUCCESSFUL in 25m 22s`；本次主要整理文档与交付工具，不冒称重新进行了真机或生产验收。
 
+## 交接时 CI 时区修正
+
+主分支首次交接 run `49048354599` 中，后端测试和 iOS 未签名构建通过；Flutter 全量在 UTC runner 下有 1 项失败，原因是 `test/async_ai_jobs_test.dart` 将带 `+08:00` 的输入与固定本地 10:30 比较。使用 `TZ=UTC` 在本机复现同样的 8 小时差后，测试改成比较 UTC 的同一时刻，业务解析与已交付 APK 不变。失败原始日志为 `docs/evidence/handoff/ci-utc-test-before.log`；UTC 与 Asia/Shanghai 的定向 3 项各通过，随后 UTC 全量 68 项通过，修正后日志见同目录 `ci-*-after.log`。
+
 ## 模拟器已验证
 
 Google `sdk_gphone64_x86_64`、Android 15 / SDK35 userdebug（具有运行 arm64 包的环境），对应的安装路径 APK 与交付文件 SHA-256 一致。

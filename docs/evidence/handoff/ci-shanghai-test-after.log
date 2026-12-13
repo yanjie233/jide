@@ -1,0 +1,18 @@
+Resolving dependencies...
+Downloading packages...
+  flutter_local_notifications 22.3.3 (23.0.4 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.0.0 available)
+  flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+8 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /root/projects/jide/test/async_ai_jobs_test.dart
+00:00 +0: 后台 AI 结果只覆盖未被用户改动的占位任务
+00:00 +1: 后台 AI 返回迟到时不覆盖用户已编辑的任务
+00:00 +2: 桌面小组件只输出排序后的待办摘要，不带同步凭据
+00:00 +3: All tests passed!
