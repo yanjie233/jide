@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "security_concerns": [],
+  "logic_errors": [],
+  "suggestions": [
+    "审查时的源码 ZIP 含200文件，索引203文件，需在交付前重新打包。",
+    "tool/verify_island_emulator.py:115 仅检查versionCode；建议同时验证versionName。",
+    "tool/verify_island_emulator.py:143 已等通知到期，146-147随后点击清除；不能单独证明按钮清除了活跃通知。建议先重发并确认活跃，再清除。"
+  ],
+  "summary": "两个工具的只读复审通过；未发现阻塞性安全或逻辑问题。源码选择、常见私密路径拒绝、ZIP路径与权限、逐文件哈希核验符合开发文档。参数化设备流程未重跑。",
+  "provenance": {
+    "delegation_id": "deleg_ec68c16f",
+    "reviewer_model": "gpt-6.1-sol:free",
+    "scope": [
+      "tool/package_delivery.py",
+      "tool/verify_island_emulator.py"
+    ],
+    "read_only": true,
+    "adb_or_production_calls": false,
+    "reviewed_file_sha256": {
+      "tool/package_delivery.py": "5f6230514822dddae5fb3bb7c1f044458ecc7bb738d74e209000895bb994e530",
+      "tool/verify_island_emulator.py": "26fff55532839911aa1602210a417043c6e188973cfac32249c726c8ccde265f"
+    }
+  },
+  "owner_disposition": {
+    "archive_snapshot_difference": "已在此前交付前解决：f60ac26源码ZIP为213个文件，GitHub全部14附件已下载回验。加入此复审资料后将重新打包与逐文件核验。",
+    "version_name_check": "保留为验收脚本增强项；当前只校验versionCode与安装文件SHA-256，报告version不能单独证明versionName已验证。",
+    "clear_active_notification": "保留为验收脚本增强项；clear_notifications=passed仅说明已到期后点击清除未崩溃且通知为空，不证明清除了仍活跃的通知。",
+    "device_flow_rerun": false,
+    "business_defects_fixed": false
+  }
+}

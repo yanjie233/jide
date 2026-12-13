@@ -11,6 +11,7 @@
 - `TEST-*.xml`：原生 9 项（旧 SDK 门槛 2、任务策略 4、Root 身份解析 3），无失败。
 - `lint-summary.json`：0 errors / 18 warnings，保留警告类别和位置。
 - `source-review.json`：独立业务源码复审发现四项未修复逻辑缺陷；不应把现有测试通过等同于审查通过。
+- `tools-review.json`：交付打包与参数化设备脚本的独立只读复审通过；审查时旧归档已在最终交付前重新打包。设备脚本只核对 versionCode，且清除发生在通知到期后，不能据此断言已校验 versionName 或清除了活跃通知。参数化设备流程仍未重跑。
 - `known-issues-reproduction.log`：当前源码四项错误行为的隔离复现成功；脚本在 `tool/diagnostics/known_issues_test.dart`，不是修复通过证明。
 - `ci-utc-test-before.log`：首次主分支 CI 的原始失败，固定本地时间断言在 UTC 时区错差 8 小时。
 - `ci-utc-test-after.log`、`ci-shanghai-test-after.log`：修正为比较同一 UTC 时刻后，三个异步 AI / 组件测试在两种时区均通过。

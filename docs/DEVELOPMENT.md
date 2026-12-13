@@ -64,6 +64,8 @@ python3 tool/verify_island_emulator.py artifacts/jide-cloud-0.2.5-arm64.apk --se
 
 `--help` 可查看选项；脚本参数化后的相同流程没有在新的模拟器重跑，历史运行证据位于 `docs/evidence/release-0.2.5/`。
 
+独立工具复审通过，另有两项覆盖限制需继续完善：当前脚本只检查 `versionCode`，`--version` 中的 `versionName` 未与设备单独比对；点击清除按钮前通知已到期，所以报告中的 `clear_notifications=passed` 仅证明该条件下点击未崩溃且通知为空，不能证明清除了仍活跃的通知。后续可增加版本名称检查，并在清除前重新发送和确认通知活跃。复审与处理说明见 `docs/evidence/handoff/tools-review.json`。
+
 ## 可选真实云端测试
 
 `tool/live_cloud_test.dart` 使用实际 App TLS 客户端。只有明确授权且有隔离测试条件时才执行。通过仓库外 JSON 提供 `server` / `code` / `name`：
