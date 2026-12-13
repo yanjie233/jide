@@ -16,6 +16,7 @@
 - `ci-utc-test-before.log`：首次主分支 CI 的原始失败，固定本地时间断言在 UTC 时区错差 8 小时。
 - `ci-utc-test-after.log`、`ci-shanghai-test-after.log`：修正为比较同一 UTC 时刻后，三个异步 AI / 组件测试在两种时区均通过。
 - `ci-utc-full-after.log`：时区断言修正后的 UTC 全量测试，68 项全部通过。
+- `ci-build-success.json`、`ci-build-success.log`：run 49049188827 的三个 job 全部成功，保留实际构建提交、68/36 项测试、Android 原生测试 / release / lint、Web、iOS 未签名构建输出及云端产物哈希。CI APK 签名不同于已交付 APK，未做新设备验收。
 
 测试默认不写生产服务器。部分文件为 UP-TO-DATE 是 Gradle 对未改源码的增量判断，不能冒称进行了新设备验收。
 

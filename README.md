@@ -89,6 +89,8 @@ Android 原生测试、Release 和 lint 的完整命令，以及 Web / iOS 构�
 
 ## 验证范围与当前限制
 
+本次交接的 [GitHub 云构建](https://github.com/yanjie233/jide/actions/runs/49049188827) 已全部通过：后端、Android/Web、iOS 未签名三个任务成功。实际构建提交、输出和产物哈希见 `docs/evidence/handoff/ci-build-success.json`。云端 APK 的 debug 签名与此前交付不同，保存在单独 CI 存档中，不能覆盖旧安装。
+
 `0.2.5+7` 的已交付 APK 已在 Android 15 userdebug 模拟器覆盖安装并核对安装文件哈希；普通与特权入口测试通知在后台分别于 `60.91s` 和 `61.34s` 后消失。普通通知的焦点参数、应用内 stock su 拒绝提示、特权通知提交、清除和诊断复制已验证。详细记录见 [SELF-BUILD.md](SELF-BUILD.md)。
 
 以下仍需继续处理或验证：

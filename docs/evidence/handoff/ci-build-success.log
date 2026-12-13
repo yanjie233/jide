@@ -1,0 +1,1001 @@
+backend	Run python -m pytest server/tests -q	﻿2026-12-13T01:05:36.0297446Z ##[group]Run python -m pytest server/tests -q
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0297979Z [36;1mpython -m pytest server/tests -q[0m
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0335930Z shell: /usr/bin/bash -e {0}
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0336303Z env:
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0336687Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0337443Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0338120Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0338713Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0339333Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0339958Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:36.0340456Z ##[endgroup]
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8289903Z ....................................                                     [100%]
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8291362Z =============================== warnings summary ===============================
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8292925Z ../../../../../opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/fastapi/testclient.py:1
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8295516Z   /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8297751Z     from starlette.testclient import TestClient as TestClient  # noqa
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8298535Z 
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8299058Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+backend	Run python -m pytest server/tests -q	2026-12-13T01:05:48.8299978Z 36 passed, 1 warning in 11.78s
+android-web	Run flutter analyze	﻿2026-12-13T01:07:00.0350075Z ##[group]Run flutter analyze
+android-web	Run flutter analyze	2026-12-13T01:07:00.0350374Z [36;1mflutter analyze[0m
+android-web	Run flutter analyze	2026-12-13T01:07:00.0369917Z shell: /usr/bin/bash -e {0}
+android-web	Run flutter analyze	2026-12-13T01:07:00.0370181Z env:
+android-web	Run flutter analyze	2026-12-13T01:07:00.0370486Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter analyze	2026-12-13T01:07:00.0370969Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter analyze	2026-12-13T01:07:00.0371360Z   ANDROID_HOME: /usr/local/lib/android/sdk
+android-web	Run flutter analyze	2026-12-13T01:07:00.0371657Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+android-web	Run flutter analyze	2026-12-13T01:07:00.0372196Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+android-web	Run flutter analyze	2026-12-13T01:07:00.0372572Z   PUB_CACHE: /home/runner/.pub-cache
+android-web	Run flutter analyze	2026-12-13T01:07:00.0372831Z ##[endgroup]
+android-web	Run flutter analyze	2026-12-13T01:07:00.2663248Z Resolving dependencies...
+android-web	Run flutter analyze	2026-12-13T01:07:00.3711033Z Downloading packages...
+android-web	Run flutter analyze	2026-12-13T01:07:00.3847189Z   flutter_local_notifications 22.3.3 (23.0.4 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3848315Z   flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3849489Z   flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3850599Z   flutter_local_notifications_web 1.0.0 (2.0.0 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3851562Z   flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3852496Z   http 1.6.0 (1.7.0 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3853183Z   http_parser 4.1.2 (4.1.3 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3853982Z   material_color_utilities 0.13.0 (0.13.1 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3854753Z   sqflite 2.4.6 (2.4.7 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3855400Z   sqflite_android 2.4.6 (2.4.7 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3856081Z   sqflite_common 2.5.17 (2.5.18 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3856819Z   sqflite_common_ffi 2.4.7 (2.4.8 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3857658Z   sqflite_platform_interface 2.4.4 (2.4.4+1 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3858465Z   synchronized 3.6.1+2 (3.6.1+3 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3859524Z   test_api 0.7.14 (0.7.16 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3860224Z   vector_math 2.4.3 (2.4.4 available)
+android-web	Run flutter analyze	2026-12-13T01:07:00.3860874Z Got dependencies!
+android-web	Run flutter analyze	2026-12-13T01:07:00.3861765Z 16 packages have newer versions incompatible with dependency constraints.
+android-web	Run flutter analyze	2026-12-13T01:07:00.3862930Z Try `flutter pub outdated` for more information.
+android-web	Run flutter analyze	2026-12-13T01:07:12.8053812Z Analyzing jide...                                               
+android-web	Run flutter analyze	2026-12-13T01:07:12.8083124Z No issues found! (ran in 11.7s)
+android-web	Run flutter test	﻿2026-12-13T01:07:12.8209923Z ##[group]Run flutter test
+android-web	Run flutter test	2026-12-13T01:07:12.8210402Z [36;1mflutter test[0m
+android-web	Run flutter test	2026-12-13T01:07:12.8239825Z shell: /usr/bin/bash -e {0}
+android-web	Run flutter test	2026-12-13T01:07:12.8240289Z env:
+android-web	Run flutter test	2026-12-13T01:07:12.8240871Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter test	2026-12-13T01:07:12.8241769Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter test	2026-12-13T01:07:12.8242618Z   ANDROID_HOME: /usr/local/lib/android/sdk
+android-web	Run flutter test	2026-12-13T01:07:12.8243182Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+android-web	Run flutter test	2026-12-13T01:07:12.8243878Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+android-web	Run flutter test	2026-12-13T01:07:12.8244557Z   PUB_CACHE: /home/runner/.pub-cache
+android-web	Run flutter test	2026-12-13T01:07:12.8245007Z ##[endgroup]
+android-web	Run flutter test	2026-12-13T01:07:13.0732906Z Resolving dependencies...
+android-web	Run flutter test	2026-12-13T01:07:13.1754550Z Downloading packages...
+android-web	Run flutter test	2026-12-13T01:07:13.1883625Z   flutter_local_notifications 22.3.3 (23.0.4 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1884790Z   flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1885884Z   flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1886880Z   flutter_local_notifications_web 1.0.0 (2.0.0 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1887796Z   flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1888600Z   http 1.6.0 (1.7.0 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1889159Z   http_parser 4.1.2 (4.1.3 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1889928Z   material_color_utilities 0.13.0 (0.13.1 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1890611Z   sqflite 2.4.6 (2.4.7 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1891284Z   sqflite_android 2.4.6 (2.4.7 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1891951Z   sqflite_common 2.5.17 (2.5.18 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1892819Z   sqflite_common_ffi 2.4.7 (2.4.8 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1893619Z   sqflite_platform_interface 2.4.4 (2.4.4+1 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1894411Z   synchronized 3.6.1+2 (3.6.1+3 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1895113Z   test_api 0.7.14 (0.7.16 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1895800Z   vector_math 2.4.3 (2.4.4 available)
+android-web	Run flutter test	2026-12-13T01:07:13.1896459Z Got dependencies!
+android-web	Run flutter test	2026-12-13T01:07:13.1897377Z 16 packages have newer versions incompatible with dependency constraints.
+android-web	Run flutter test	2026-12-13T01:07:13.1898387Z Try `flutter pub outdated` for more information.
+android-web	Run flutter test	2026-12-13T01:07:16.9788958Z 
+android-web	Run flutter test	2026-12-13T01:07:25.4344718Z ##[group]✅ Passing tests
+android-web	Run flutter test	2026-12-13T01:07:25.4352151Z ✅ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 后台 AI 结果只覆盖未被用户改动的占位任务
+android-web	Run flutter test	2026-12-13T01:07:25.4396066Z ✅ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 后台 AI 返回迟到时不覆盖用户已编辑的任务
+android-web	Run flutter test	2026-12-13T01:07:25.4442636Z ✅ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 桌面小组件只输出排序后的待办摘要，不带同步凭据
+android-web	Run flutter test	2026-12-13T01:07:26.0984038Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 按截止时间和单任务间隔计划通知，并受单任务催办上限约束
+android-web	Run flutter test	2026-12-13T01:07:26.1009542Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 跳过已取消、已完成、熔断及已删除任务
+android-web	Run flutter test	2026-12-13T01:07:26.1031741Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 不在免打扰时段发送并把提醒推迟到静默结束
+android-web	Run flutter test	2026-12-13T01:07:26.1080434Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 总数不超过 iOS 本机通知中心保守上限并按时间优先
+android-web	Run flutter test	2026-12-13T01:07:26.8054231Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: HTTP 429 preserves the durable AI job for a later successful retry
+android-web	Run flutter test	2026-12-13T01:07:26.8212837Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: HTTP 503 preserves the durable AI job for a later successful retry
+android-web	Run flutter test	2026-12-13T01:07:26.9360418Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: another engine pairing a new server never reuses a cached old token
+android-web	Run flutter test	2026-12-13T01:07:26.9457263Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: saving again after disk failure retains the previously unsaved task
+android-web	Run flutter test	2026-12-13T01:07:26.9888137Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: jobs from a previous server do not block AI results on the current server
+android-web	Run flutter test	2026-12-13T01:07:26.9938912Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: existing bootstrap pairing survives the observed IPv6 move
+android-web	Run flutter test	2026-12-13T01:07:27.0191486Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: reload of metadata preserves unchanged task references used by open actions
+android-web	Run flutter test	2026-12-13T01:07:37.6892432Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 快录、编辑、顺延保留截止、滑动完成与撤销
+android-web	Run flutter test	2026-12-13T01:07:38.5323069Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 编辑器校验、复盘和设置在小屏正常，隐藏未接入入口
+android-web	Run flutter test	2026-12-13T01:07:38.6771035Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 实时展示按规则筛选、稍后提醒、完成与撤销
+android-web	Run flutter test	2026-12-13T01:07:38.7781461Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 深色大字体布局不溢出
+android-web	Run flutter test	2026-12-13T01:07:39.3953276Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: two engines save independent edits and durable jobs without dropping data
+android-web	Run flutter test	2026-12-13T01:07:39.4253267Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: transaction rejects AI result when user deleted original in another engine
+android-web	Run flutter test	2026-12-13T01:07:39.4822458Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: rapid UI writes retain the latest task state through transaction merging
+android-web	Run flutter test	2026-12-13T01:07:39.4984330Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: network lease is exclusive across engines and released only by owner
+android-web	Run flutter test	2026-12-13T01:07:39.9277963Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: independent foreground and background task edits merge without dropping either
+android-web	Run flutter test	2026-12-13T01:07:39.9312625Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: stale background AI result cannot resurrect a foreground deletion
+android-web	Run flutter test	2026-12-13T01:07:39.9350685Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: stale sync response preserves a concurrent user edit and a remote copy
+android-web	Run flutter test	2026-12-13T01:07:40.4089434Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 同步后不重复上传，完成、删除、撤销都会成为后续变更
+android-web	Run flutter test	2026-12-13T01:07:40.4151183Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 网络请求期间的本地编辑保留，并在下一轮上传
+android-web	Run flutter test	2026-12-13T01:07:40.4211807Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 同步冲突期间继续编辑也保留云端与本地两个版本
+android-web	Run flutter test	2026-12-13T01:07:40.4355546Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 空轮询期间两端并发修改保留云端原任务和最新本地副本
+android-web	Run flutter test	2026-12-13T01:07:40.4434457Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 云端冲突保留服务器版本并生成本地副本，无效响应不部分写入
+android-web	Run flutter test	2026-12-13T01:07:42.6566307Z ✅ /home/runner/work/jide/jide/test/device_settings_test.dart: settings show permission changes and launcher fallback on a small screen
+android-web	Run flutter test	2026-12-13T01:07:43.3058521Z ✅ /home/runner/work/jide/jide/test/island_test.dart: snapshot carries current tasks and rules without completed tasks
+android-web	Run flutter test	2026-12-13T01:07:44.5423628Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 24 blocks test notifications and keeps root detection available
+android-web	Run flutter test	2026-12-13T01:07:44.6997994Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 25 blocks test notifications and keeps root detection available
+android-web	Run flutter test	2026-12-13T01:07:44.9918355Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 26 enables and routes ordinary and root test notification buttons
+android-web	Run flutter test	2026-12-13T01:07:45.1892623Z ✅ /home/runner/work/jide/jide/test/island_test.dart: root is requested only from its explicit button and rejection stays visible
+android-web	Run flutter test	2026-12-13T01:07:47.9391871Z ✅ /home/runner/work/jide/jide/test/cloud_ui_test.dart: 首页三态图标在搜索左侧，未配对可打开配置
+android-web	Run flutter test	2026-12-13T01:07:48.6286312Z ✅ /home/runner/work/jide/jide/test/cloud_ui_test.dart: 小屏配置AI与超时可保存并重载，不出现布局溢出
+android-web	Run flutter test	2026-12-13T01:07:49.2577686Z ✅ /home/runner/work/jide/jide/test/cloud_address_test.dart: only the known bootstrap service address follows its IPv6 change
+android-web	Run flutter test	2026-12-13T01:07:51.8062583Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 快录提示精简，加号打开录入，卡片无完成对勾且右滑完成可撤销
+android-web	Run flutter test	2026-12-13T01:07:52.3440708Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 无时间收进右侧筛选菜单，选择和返回全部可更新任务列表
+android-web	Run flutter test	2026-12-13T01:07:52.9519140Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 取消须确认，默认保留历史，先划去再移除
+android-web	Run flutter test	2026-12-13T01:07:53.2717974Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 取消不保留记录会彻底删除任务，重载也不出现
+android-web	Run flutter test	2026-12-13T01:07:53.5673793Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 首次有任务才展示右滑教程，关闭后持久化且不重复显示
+android-web	Run flutter test	2026-12-13T01:07:53.5749037Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 彻底删除周期实例不再从该实例生成，恢复快照可撤销删除
+android-web	Run flutter test	2026-12-13T01:07:54.0459958Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: OpenAI兼容接口返回严格任务格式并转换时区
+android-web	Run flutter test	2026-12-13T01:07:54.0503512Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: 不存在的AI日期和越界时间必须拒绝，闰日正常解析
+android-web	Run flutter test	2026-12-13T01:07:54.0855813Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: AI格式错误、HTTP失败、超时均返回错误供本地回退
+android-web	Run flutter test	2026-12-13T01:07:55.0127700Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: a missing request result cannot claim that blocked notifications are granted
+android-web	Run flutter test	2026-12-13T01:07:55.0182987Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: startup asks once after denial, including concurrent callers
+android-web	Run flutter test	2026-12-13T01:07:55.0210796Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: an existing system grant skips the startup permission dialog
+android-web	Run flutter test	2026-12-13T01:07:55.0236462Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: refresh reads changes made in the system settings without prompting
+android-web	Run flutter test	2026-12-13T01:07:55.0259572Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: system notification settings can be opened without requesting a grant
+android-web	Run flutter test	2026-12-13T01:07:55.0335391Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: AI completion notices respect the current system permission
+android-web	Run flutter test	2026-12-13T01:07:55.4945743Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 配对新服务器期间不会把旧设备令牌发给新地址
+android-web	Run flutter test	2026-12-13T01:07:55.5080868Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 服务器 AI 未配对时提示回退并保存本地
+android-web	Run flutter test	2026-12-13T01:07:55.5759792Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: AI失败/超时各保存一条本地任务，迟到响应不重复创建
+android-web	Run flutter test	2026-12-13T01:07:55.6018745Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 服务器 AI 异步返回立即保存，重启后拉取同一任务且不重复创建
+android-web	Run flutter test	2026-12-13T01:07:55.6236323Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 配对凭据写入安全存储，AI先本地落盘再同步，失败后手动重试
+android-web	Run flutter test	2026-12-13T01:07:56.0693838Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 中文时间、优先级、锚点和无时间输入
+android-web	Run flutter test	2026-12-13T01:07:56.0938025Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 顺延保留截止、改期更新提醒、保存后重载不丢任务
+android-web	Run flutter test	2026-12-13T01:07:56.0970172Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 排序为置顶、优先级、截止；空时间排在同级最后
+android-web	Run flutter test	2026-12-13T01:07:56.0992348Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 跨午夜静默区间
+android-web	Run flutter test	2026-12-13T01:07:56.1028460Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 工作日和月末重复计算
+android-web	Run flutter test	2026-12-13T01:07:56.1098668Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 周期生成不堆积历史且重复执行幂等
+android-web	Run flutter test	2026-12-13T01:07:56.1155479Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 未完成阻止下期，完成后生成，取消后终止重复
+android-web	Run flutter test	2026-12-13T01:07:56.1206245Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 无效备份不会部分修改现有数据
+android-web	Run flutter test	2026-12-13T01:07:56.1283489Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 备份重复导入不生成重复任务
+android-web	Run flutter test	2026-12-13T01:07:56.1379355Z ##[endgroup]
+android-web	Run flutter test	2026-12-13T01:07:56.1380477Z 
+android-web	Run flutter test	2026-12-13T01:07:56.1386968Z 🎉 68 tests passed.
+android-web	Build and verify Android release	﻿2026-12-13T01:07:56.2051497Z ##[group]Run ./gradlew :jide_island:testDebugUnitTest :app:assembleRelease :app:lintRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon
+android-web	Build and verify Android release	2026-12-13T01:07:56.2054502Z [36;1m./gradlew :jide_island:testDebugUnitTest :app:assembleRelease :app:lintRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon[0m
+android-web	Build and verify Android release	2026-12-13T01:07:56.2081231Z shell: /usr/bin/bash -e {0}
+android-web	Build and verify Android release	2026-12-13T01:07:56.2081505Z env:
+android-web	Build and verify Android release	2026-12-13T01:07:56.2081814Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Build and verify Android release	2026-12-13T01:07:56.2082499Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Build and verify Android release	2026-12-13T01:07:56.2082897Z   ANDROID_HOME: /usr/local/lib/android/sdk
+android-web	Build and verify Android release	2026-12-13T01:07:56.2083191Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+android-web	Build and verify Android release	2026-12-13T01:07:56.2083561Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+android-web	Build and verify Android release	2026-12-13T01:07:56.2083922Z   PUB_CACHE: /home/runner/.pub-cache
+android-web	Build and verify Android release	2026-12-13T01:07:56.2084213Z ##[endgroup]
+android-web	Build and verify Android release	2026-12-13T01:07:56.3648217Z Downloading https://services.gradle.org/distributions/gradle-9.5.0-all.zip
+android-web	Build and verify Android release	2026-12-13T01:07:58.8123505Z .................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+android-web	Build and verify Android release	2026-12-13T01:07:58.8184774Z Unzipping /home/runner/.gradle/wrapper/dists/gradle-9.5.0-all/aca6g93cdtcf0oapcfka748qh/gradle-9.5.0-all.zip to /home/runner/.gradle/wrapper/dists/gradle-9.5.0-all/aca6g93cdtcf0oapcfka748qh
+android-web	Build and verify Android release	2026-12-13T01:08:01.4434835Z Set executable permissions for: /home/runner/.gradle/wrapper/dists/gradle-9.5.0-all/aca6g93cdtcf0oapcfka748qh/gradle-9.5.0/bin/gradle
+android-web	Build and verify Android release	2026-12-13T01:08:01.9958446Z 
+android-web	Build and verify Android release	2026-12-13T01:08:01.9959191Z Welcome to Gradle 9.5.0!
+android-web	Build and verify Android release	2026-12-13T01:08:01.9960750Z 
+android-web	Build and verify Android release	2026-12-13T01:08:01.9961069Z Here are the highlights of this release:
+android-web	Build and verify Android release	2026-12-13T01:08:01.9961751Z  - Task provenance in reports and failure messages
+android-web	Build and verify Android release	2026-12-13T01:08:01.9962742Z  - Type-safe accessors for precompiled Kotlin Settings plugins
+android-web	Build and verify Android release	2026-12-13T01:08:01.9963210Z 
+android-web	Build and verify Android release	2026-12-13T01:08:01.9963692Z For more details see https://docs.gradle.org/9.5.0/release-notes.html
+android-web	Build and verify Android release	2026-12-13T01:08:01.9964407Z 
+android-web	Build and verify Android release	2026-12-13T01:08:02.2076707Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+android-web	Build and verify Android release	2026-12-13T01:08:03.6054640Z Daemon will be stopped at the end of the build 
+android-web	Build and verify Android release	2026-12-13T01:08:56.0923606Z > Task :gradle:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:09:14.8913229Z > Task :gradle:pluginDescriptors
+android-web	Build and verify Android release	2026-12-13T01:09:14.9905928Z > Task :gradle:processResources
+android-web	Build and verify Android release	2026-12-13T01:09:26.0899294Z > Task :gradle:compileKotlin
+android-web	Build and verify Android release	2026-12-13T01:09:35.3934787Z w: file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:13:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+android-web	Build and verify Android release	2026-12-13T01:09:35.3953831Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+android-web	Build and verify Android release	2026-12-13T01:09:35.3963251Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+android-web	Build and verify Android release	2026-12-13T01:09:35.3974423Z 
+android-web	Build and verify Android release	2026-12-13T01:09:35.3975313Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+android-web	Build and verify Android release	2026-12-13T01:09:35.3982566Z w: file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:15:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4003475Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4023018Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4042310Z 
+android-web	Build and verify Android release	2026-12-13T01:09:35.4062932Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4065705Z w: file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:17:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4083506Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4103060Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4122237Z 
+android-web	Build and verify Android release	2026-12-13T01:09:35.4142888Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4145915Z w: file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/Deeplink.kt:19:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4148672Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4173621Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4192375Z 
+android-web	Build and verify Android release	2026-12-13T01:09:35.4203039Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+android-web	Build and verify Android release	2026-12-13T01:09:35.4253788Z w: file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle/src/main/kotlin/FlutterPluginUtils.kt:777:29 Condition is always 'true'.
+android-web	Build and verify Android release	2026-12-13T01:09:36.7898034Z 
+android-web	Build and verify Android release	2026-12-13T01:09:36.7913633Z > Task :gradle:compileJava NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:09:36.7924174Z > Task :gradle:compileGroovy NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:09:36.7952683Z > Task :gradle:classes
+android-web	Build and verify Android release	2026-12-13T01:09:36.8896070Z > Task :gradle:jar
+android-web	Build and verify Android release	2026-12-13T01:10:34.5903125Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.5929364Z > Configure project :app
+android-web	Build and verify Android release	2026-12-13T01:10:34.5955077Z Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+android-web	Build and verify Android release	2026-12-13T01:10:34.5956642Z WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+android-web	Build and verify Android release	2026-12-13T01:10:34.5957973Z The current default is 'true'.
+android-web	Build and verify Android release	2026-12-13T01:10:34.5984474Z Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+android-web	Build and verify Android release	2026-12-13T01:10:34.5985574Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6002240Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6003246Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6005022Z WARNING: The option setting 'android.newDsl=false' is deprecated.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6023997Z Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/jide/jide/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6025939Z The current default is 'true'.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6042827Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6045139Z If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/jide/jide/android/build.gradle) by the ext.kotlin_version property.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6062264Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6063490Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6083186Z WARNING: API 'applicationVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6102761Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6122925Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6124044Z     android.newDsl=false
+android-web	Build and verify Android release	2026-12-13T01:10:34.6142620Z to this project's gradle.properties file.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6162881Z For more information, see http://developer.android.com/build/r/new-dsl.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6182178Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6183526Z To determine what is calling applicationVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6203204Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6223041Z WARNING: API 'testVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6241847Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6261271Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6262422Z     android.newDsl=false
+android-web	Build and verify Android release	2026-12-13T01:10:34.6282658Z to this project's gradle.properties file.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6302774Z For more information, see http://developer.android.com/build/r/new-dsl.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6322167Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6323432Z To determine what is calling testVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6343139Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6363065Z WARNING: API 'unitTestVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6382665Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6383974Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6402625Z     android.newDsl=false
+android-web	Build and verify Android release	2026-12-13T01:10:34.6422637Z to this project's gradle.properties file.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6442788Z For more information, see http://developer.android.com/build/r/new-dsl.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6443389Z 
+android-web	Build and verify Android release	2026-12-13T01:10:34.6463470Z To determine what is calling unitTestVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+android-web	Build and verify Android release	2026-12-13T01:10:34.6483054Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:10:38.4933651Z w: file:///home/runner/work/jide/jide/android/app/build.gradle.kts:12:1: 'fun Project.android(configure: Action<BaseAppModuleExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.ApplicationExtension.
+android-web	Build and verify Android release	2026-12-13T01:10:38.4953781Z This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+android-web	Build and verify Android release	2026-12-13T01:10:40.1903841Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:10:40.1916059Z The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:10:40.1941955Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:10:40.1943544Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:10:40.1962380Z 
+android-web	Build and verify Android release	2026-12-13T01:10:59.8922564Z 
+android-web	Build and verify Android release	2026-12-13T01:10:59.8943159Z > Configure project :flutter_local_notifications
+android-web	Build and verify Android release	2026-12-13T01:10:59.8963367Z WARNING: API 'libraryVariants' is obsolete and has been replaced with 'AndroidComponentsExtension'.
+android-web	Build and verify Android release	2026-12-13T01:10:59.8964569Z It will be removed in version 10.0 of the Android Gradle plugin.
+android-web	Build and verify Android release	2026-12-13T01:10:59.8983221Z The legacy variant API is disabled by default in AGP 9.0, but can be re-enabled by adding 
+android-web	Build and verify Android release	2026-12-13T01:10:59.9002634Z     android.newDsl=false
+android-web	Build and verify Android release	2026-12-13T01:10:59.9022808Z to this project's gradle.properties file.
+android-web	Build and verify Android release	2026-12-13T01:10:59.9023983Z For more information, see http://developer.android.com/build/r/new-dsl.
+android-web	Build and verify Android release	2026-12-13T01:10:59.9042377Z 
+android-web	Build and verify Android release	2026-12-13T01:10:59.9063470Z To determine what is calling libraryVariants, use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+android-web	Build and verify Android release	2026-12-13T01:10:59.9083224Z Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties file to suppress this warning.
+android-web	Build and verify Android release	2026-12-13T01:11:00.2923801Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:00.2925979Z The 'org.jetbrains.kotlin.android' plugin in project ':flutter_local_notifications' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:00.2943677Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:00.2960214Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:00.2982371Z 
+android-web	Build and verify Android release	2026-12-13T01:11:00.7912752Z 
+android-web	Build and verify Android release	2026-12-13T01:11:00.7913807Z > Configure project :flutter_secure_storage
+android-web	Build and verify Android release	2026-12-13T01:11:00.7933492Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:00.7953542Z The 'org.jetbrains.kotlin.android' plugin in project ':flutter_secure_storage' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:00.7973385Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:00.7974814Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:00.7992395Z 
+android-web	Build and verify Android release	2026-12-13T01:11:26.2912468Z 
+android-web	Build and verify Android release	2026-12-13T01:11:26.2933048Z > Configure project :flutter_timezone
+android-web	Build and verify Android release	2026-12-13T01:11:26.2953385Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:26.2973583Z The 'org.jetbrains.kotlin.android' plugin in project ':flutter_timezone' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:26.2993524Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:26.3012944Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:26.3032280Z 
+android-web	Build and verify Android release	2026-12-13T01:11:52.2902749Z 
+android-web	Build and verify Android release	2026-12-13T01:11:52.2903604Z > Configure project :home_widget
+android-web	Build and verify Android release	2026-12-13T01:11:52.2923604Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:52.2943412Z The 'org.jetbrains.kotlin.android' plugin in project ':home_widget' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:52.2963558Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:52.2982946Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:52.2983589Z 
+android-web	Build and verify Android release	2026-12-13T01:11:52.6896557Z 
+android-web	Build and verify Android release	2026-12-13T01:11:52.6903137Z > Configure project :jide_island
+android-web	Build and verify Android release	2026-12-13T01:11:52.6923494Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:52.6943463Z The 'org.jetbrains.kotlin.android' plugin in project ':jide_island' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:52.6963422Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:52.6974334Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:52.6982431Z 
+android-web	Build and verify Android release	2026-12-13T01:11:53.2897428Z 
+android-web	Build and verify Android release	2026-12-13T01:11:53.2924854Z > Configure project :jni
+android-web	Build and verify Android release	2026-12-13T01:11:53.2946470Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:53.2963238Z The 'org.jetbrains.kotlin.android' plugin in project ':jni' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:53.2978580Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:53.2997046Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:53.3015352Z 
+android-web	Build and verify Android release	2026-12-13T01:11:53.6901817Z 
+android-web	Build and verify Android release	2026-12-13T01:11:53.6921303Z > Configure project :jni_flutter
+android-web	Build and verify Android release	2026-12-13T01:11:53.6943400Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:11:53.6963903Z The 'org.jetbrains.kotlin.android' plugin in project ':jni_flutter' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:11:53.6983579Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:11:53.7002930Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:11:53.7022445Z 
+android-web	Build and verify Android release	2026-12-13T01:12:11.2896716Z 
+android-web	Build and verify Android release	2026-12-13T01:12:11.2913394Z > Configure project :shared_preferences_android
+android-web	Build and verify Android release	2026-12-13T01:12:11.2934524Z w: file:///home/runner/.pub-cache/hosted/pub.dev/shared_preferences_android-2.5.5/android/build.gradle.kts:40:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+android-web	Build and verify Android release	2026-12-13T01:12:11.2953589Z This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+android-web	Build and verify Android release	2026-12-13T01:12:11.5898181Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:12:11.5923701Z The 'org.jetbrains.kotlin.android' plugin in project ':shared_preferences_android' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:12:11.5925992Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:12:11.5963101Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:12:11.5982286Z 
+android-web	Build and verify Android release	2026-12-13T01:12:14.4952387Z 
+android-web	Build and verify Android release	2026-12-13T01:12:14.4992972Z > Configure project :sqflite_android
+android-web	Build and verify Android release	2026-12-13T01:12:14.5022312Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:12:14.5024045Z The 'org.jetbrains.kotlin.android' plugin in project ':sqflite_android' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:12:14.5025879Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:12:14.5027220Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:12:14.5027774Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.0913621Z WARNING: Your Android app project: app located at: /home/runner/work/jide/jide/android/app/build.gradle.kts
+android-web	Build and verify Android release	2026-12-13T01:12:15.0914457Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.0935016Z applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
+android-web	Build and verify Android release	2026-12-13T01:12:15.0936019Z > Configure project :workmanager_android
+android-web	Build and verify Android release	2026-12-13T01:12:15.0953781Z Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
+android-web	Build and verify Android release	2026-12-13T01:12:15.0955358Z w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
+android-web	Build and verify Android release	2026-12-13T01:12:15.0975448Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.0976555Z The 'org.jetbrains.kotlin.android' plugin in project ':workmanager_android' is no longer required for Kotlin support since AGP 9.0.
+android-web	Build and verify Android release	2026-12-13T01:12:15.0993362Z WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): home_widget, jide_island, workmanager_android
+android-web	Build and verify Android release	2026-12-13T01:12:15.0994994Z Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:12:15.1023110Z Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+android-web	Build and verify Android release	2026-12-13T01:12:15.1024307Z See https://kotl.in/gradle/agp-built-in-kotlin for more details.
+android-web	Build and verify Android release	2026-12-13T01:12:15.1199888Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.1199996Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.1863632Z Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+android-web	Build and verify Android release	2026-12-13T01:12:15.1908565Z If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+android-web	Build and verify Android release	2026-12-13T01:12:15.2094927Z an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+android-web	Build and verify Android release	2026-12-13T01:12:15.2122287Z 
+android-web	Build and verify Android release	2026-12-13T01:12:15.2198777Z If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+android-web	Build and verify Android release	2026-12-13T01:12:18.4902608Z 
+android-web	Build and verify Android release	2026-12-13T01:12:18.4903884Z > Task :jide_island:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:12:18.4912741Z > Task :jide_island:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:18.4914064Z > Task :jide_island:preDebugBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:18.5896083Z > Task :jide_island:generateDebugResources
+android-web	Build and verify Android release	2026-12-13T01:12:18.5900136Z > Task :jide_island:packageDebugResources
+android-web	Build and verify Android release	2026-12-13T01:12:18.5901765Z > Task :jide_island:processDebugNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:12:19.4943473Z > Task :jide_island:javaPreCompileDebug
+android-web	Build and verify Android release	2026-12-13T01:12:19.5013030Z > Task :jide_island:preDebugUnitTestBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5020502Z > Task :jide_island:javaPreCompileDebugUnitTest
+android-web	Build and verify Android release	2026-12-13T01:12:19.5032878Z > Task :app:ReleaseMinSdkCheck
+android-web	Build and verify Android release	2026-12-13T01:12:19.5069059Z > Task :app:validateCompileSdkVersion
+android-web	Build and verify Android release	2026-12-13T01:12:19.5088494Z > Task :app:preBuild
+android-web	Build and verify Android release	2026-12-13T01:12:19.5132651Z > Task :app:preReleaseBuild
+android-web	Build and verify Android release	2026-12-13T01:12:19.5151072Z > Task :flutter_local_notifications:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5189047Z > Task :flutter_local_notifications:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5212898Z > Task :flutter_local_notifications:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5218003Z > Task :flutter_secure_storage:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5257304Z > Task :flutter_secure_storage:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5258273Z > Task :flutter_secure_storage:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5259131Z > Task :flutter_timezone:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5259964Z > Task :flutter_timezone:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5260797Z > Task :flutter_timezone:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5261535Z > Task :home_widget:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5262454Z > Task :home_widget:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5263252Z > Task :home_widget:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5264045Z > Task :jide_island:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5264876Z > Task :jide_island:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5265548Z > Task :jni:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5266200Z > Task :jni:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5266866Z > Task :jni:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5267549Z > Task :jni_flutter:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5268270Z > Task :jni_flutter:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5268997Z > Task :jni_flutter:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5269824Z > Task :shared_preferences_android:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5270753Z > Task :shared_preferences_android:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5271718Z > Task :shared_preferences_android:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5272741Z > Task :sqflite_android:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5273524Z > Task :sqflite_android:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5274348Z > Task :sqflite_android:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5275167Z > Task :workmanager_android:preBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5276019Z > Task :workmanager_android:preReleaseBuild UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:12:19.5276910Z > Task :workmanager_android:prepareReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:19.5897241Z > Task :jide_island:parseDebugLocalResources
+android-web	Build and verify Android release	2026-12-13T01:12:41.4896328Z > Task :app:mergeReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:12:41.4898004Z > Task :jide_island:generateDebugRFile
+android-web	Build and verify Android release	2026-12-13T01:12:47.0896807Z > Task :app:expandReleaseL8ArtProfileWildcards
+android-web	Build and verify Android release	2026-12-13T01:12:56.5961340Z > Task :jide_island:generateDebugUnitTestStubRFile
+android-web	Build and verify Android release	2026-12-13T01:12:56.6003614Z > Task :flutter_local_notifications:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:12:56.6021163Z > Task :flutter_local_notifications:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:12:56.6066297Z > Task :flutter_local_notifications:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:12:56.6114824Z > Task :flutter_local_notifications:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:12:56.6125977Z > Task :flutter_local_notifications:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:12:56.6903600Z > Task :flutter_local_notifications:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:12:56.6925067Z > Task :flutter_local_notifications:compileReleaseKotlin NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:12:56.6938337Z > Task :flutter_local_notifications:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:16.3906438Z 
+android-web	Build and verify Android release	2026-12-13T01:13:16.3943194Z > Task :jide_island:compileDebugKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:16.3945292Z w: file:///home/runner/work/jide/jide/packages/jide_island/android/src/main/kotlin/top/yanjie233/jide/island/IslandEngine.kt:89:107 'constructor(p0: Context!): Notification.Builder' is deprecated. Deprecated in Java.
+android-web	Build and verify Android release	2026-12-13T01:13:16.3984220Z w: file:///home/runner/work/jide/jide/packages/jide_island/android/src/main/kotlin/top/yanjie233/jide/island/RootIslandEntry.kt:21:51 'static fun prepareMainLooper(): Unit' is deprecated. Deprecated in Java.
+android-web	Build and verify Android release	2026-12-13T01:13:18.4895432Z 
+android-web	Build and verify Android release	2026-12-13T01:13:18.4913691Z > Task :flutter_local_notifications:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:13:18.4937766Z > Task :jide_island:compileDebugJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:18.5895850Z > Task :jide_island:bundleLibCompileToJarDebug
+android-web	Build and verify Android release	2026-12-13T01:13:18.5897761Z > Task :jide_island:bundleLibRuntimeToJarDebug
+android-web	Build and verify Android release	2026-12-13T01:13:18.7915296Z > Task :jide_island:processDebugJavaRes
+android-web	Build and verify Android release	2026-12-13T01:13:18.7951436Z > Task :flutter_local_notifications:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:18.7974942Z > Task :flutter_local_notifications:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:18.8013001Z > Task :flutter_secure_storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:18.8915405Z > Task :flutter_secure_storage:generateReleaseBuildConfig
+android-web	Build and verify Android release	2026-12-13T01:13:18.8953288Z > Task :flutter_secure_storage:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:18.8974137Z > Task :flutter_secure_storage:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:18.8975212Z > Task :flutter_secure_storage:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:18.8976252Z > Task :flutter_secure_storage:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:18.9965696Z > Task :flutter_secure_storage:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:18.9967032Z > Task :flutter_secure_storage:compileReleaseKotlin NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:19.0023089Z > Task :flutter_secure_storage:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:20.8907092Z > Task :jide_island:compileDebugUnitTestKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:21.9903454Z > Task :flutter_secure_storage:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:13:21.9913080Z > Task :jide_island:compileDebugUnitTestJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:21.9934815Z > Task :jide_island:processDebugUnitTestJavaRes
+android-web	Build and verify Android release	2026-12-13T01:13:25.2903461Z > Task :jide_island:testDebugUnitTest
+android-web	Build and verify Android release	2026-12-13T01:13:25.2923449Z > Task :flutter_secure_storage:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:25.2933162Z > Task :flutter_timezone:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:25.2943025Z > Task :flutter_secure_storage:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:25.2955381Z > Task :flutter_timezone:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:25.3895553Z > Task :flutter_timezone:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:25.3896433Z > Task :flutter_timezone:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:26.2937633Z > Task :flutter_timezone:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:26.2983202Z > Task :home_widget:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:26.3042894Z > Task :home_widget:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:26.3082976Z > Task :flutter_timezone:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:26.3102743Z > Task :home_widget:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:26.3122952Z > Task :home_widget:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:26.3142697Z > Task :flutter_timezone:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:26.3904575Z > Task :home_widget:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:27.2914418Z > Task :home_widget:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:28.6910243Z > Task :flutter_timezone:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:31.8896135Z > Task :flutter_timezone:compileReleaseJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:31.8923378Z > Task :flutter_timezone:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:31.9911374Z > Task :flutter_timezone:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:31.9922953Z > Task :home_widget:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:31.9943044Z > Task :jide_island:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:31.9962791Z > Task :jide_island:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:31.9963843Z > Task :jide_island:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:31.9982960Z > Task :jide_island:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:32.0009681Z > Task :jide_island:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:37.3896744Z 
+android-web	Build and verify Android release	2026-12-13T01:13:37.3903319Z > Task :jide_island:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:37.3944103Z w: file:///home/runner/work/jide/jide/packages/jide_island/android/src/main/kotlin/top/yanjie233/jide/island/IslandEngine.kt:89:107 'constructor(p0: Context!): Notification.Builder' is deprecated. Deprecated in Java.
+android-web	Build and verify Android release	2026-12-13T01:13:37.3984277Z w: file:///home/runner/work/jide/jide/packages/jide_island/android/src/main/kotlin/top/yanjie233/jide/island/RootIslandEntry.kt:21:51 'static fun prepareMainLooper(): Unit' is deprecated. Deprecated in Java.
+android-web	Build and verify Android release	2026-12-13T01:13:37.5926564Z 
+android-web	Build and verify Android release	2026-12-13T01:13:37.5962856Z > Task :jide_island:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:37.6031888Z > Task :jide_island:compileReleaseJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:37.6057602Z > Task :jide_island:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:37.6903384Z > Task :jide_island:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:37.6973304Z > Task :jni:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:37.7063042Z > Task :jni:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:37.7122773Z > Task :jni:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:37.7182908Z > Task :jni:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:37.7242793Z > Task :jni:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:37.7322727Z > Task :jni:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:37.7382763Z > Task :jni:compileReleaseKotlin NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:37.7412499Z > Task :jni:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:43.0916121Z 
+android-web	Build and verify Android release	2026-12-13T01:13:43.0953276Z > Task :home_widget:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:43.1024482Z w: file:///home/runner/.pub-cache/hosted/pub.dev/home_widget-0.10.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetBackgroundService.kt:27:70 'class JobIntentService : Service' is deprecated. Deprecated in Java.
+android-web	Build and verify Android release	2026-12-13T01:13:43.1075737Z w: file:///home/runner/.pub-cache/hosted/pub.dev/home_widget-0.10.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetBackgroundService.kt:41:28 'class HomeWidgetBackgroundService : MethodChannel.MethodCallHandler, JobIntentService' is deprecated. This class uses the deprecated JobIntentService. Use HomeWidgetBackgroundWorker instead. If encountered in the Android Manifest you can remove this service entry.
+android-web	Build and verify Android release	2026-12-13T01:13:43.1080037Z w: file:///home/runner/.pub-cache/hosted/pub.dev/home_widget-0.10.0/android/src/main/kotlin/es/antonborri/home_widget/HomeWidgetPlugin.kt:72:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Any'.
+android-web	Build and verify Android release	2026-12-13T01:13:45.7922641Z 
+android-web	Build and verify Android release	2026-12-13T01:13:45.7934758Z > Task :jni:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:13:45.7963120Z > Task :home_widget:compileReleaseJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:45.7964472Z > Task :home_widget:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:45.7983451Z > Task :home_widget:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:45.8004388Z > Task :jni_flutter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:45.8022866Z > Task :jni:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:13:45.8044280Z > Task :jni_flutter:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8082779Z > Task :jni_flutter:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8100208Z > Task :jni_flutter:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8122724Z > Task :jni_flutter:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:45.8143319Z > Task :shared_preferences_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:45.8144568Z > Task :shared_preferences_android:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8163011Z > Task :jni_flutter:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8182903Z > Task :shared_preferences_android:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8927952Z > Task :jni_flutter:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:45.8953155Z > Task :shared_preferences_android:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:45.8954381Z > Task :jni_flutter:compileReleaseKotlin NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:46.0898332Z > Task :jni_flutter:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:13:46.0905206Z > Task :jni_flutter:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:46.0906246Z > Task :jni_flutter:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:46.0907850Z > Task :shared_preferences_android:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:46.0911125Z > Task :shared_preferences_android:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:46.0912209Z > Task :jni:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:46.0915521Z > Task :shared_preferences_android:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:46.1903441Z > Task :jni:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:47.6896589Z > Task :sqflite_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:47.6964255Z > Task :sqflite_android:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:47.6996311Z > Task :sqflite_android:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:47.7042913Z > Task :sqflite_android:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:47.7903470Z > Task :sqflite_android:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:47.7934592Z > Task :sqflite_android:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:47.7953566Z > Task :sqflite_android:compileReleaseKotlin NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:47.7982968Z > Task :sqflite_android:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:48.9928169Z > Task :sqflite_android:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:13:48.9949095Z > Task :sqflite_android:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:48.9986960Z > Task :sqflite_android:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:49.0003533Z > Task :workmanager_android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:13:49.0915096Z > Task :workmanager_android:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:49.0916205Z > Task :workmanager_android:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:13:49.0933342Z > Task :workmanager_android:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:13:49.0952849Z > Task :workmanager_android:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:13:49.1896464Z > Task :workmanager_android:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:13:56.5896023Z > Task :shared_preferences_android:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:56.6903688Z > Task :shared_preferences_android:compileReleaseJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:13:56.6953150Z > Task :shared_preferences_android:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:56.6973069Z > Task :shared_preferences_android:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:13:56.7012953Z > Task :workmanager_android:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:13:56.8313480Z > Task :app:buildKotlinToolingMetadata
+android-web	Build and verify Android release	2026-12-13T01:13:59.6918966Z 
+android-web	Build and verify Android release	2026-12-13T01:13:59.6925228Z > Task :workmanager_android:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:13:59.6943474Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/BackgroundWorker.kt:169:48 Unnecessary safe call on a non-null receiver of type 'FlutterCallbackInformation'.
+android-web	Build and verify Android release	2026-12-13T01:13:59.6964434Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/BackgroundWorker.kt:427:67 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+android-web	Build and verify Android release	2026-12-13T01:13:59.6991830Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/BackgroundWorker.kt:427:77 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+android-web	Build and verify Android release	2026-12-13T01:13:59.7014328Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/BackgroundWorker.kt:427:91 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+android-web	Build and verify Android release	2026-12-13T01:13:59.7034253Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/ProgressUpdateCoordinator.kt:88:67 Unchecked cast of 'Map<String, Any?>' to 'Map<String?, Any?>'.
+android-web	Build and verify Android release	2026-12-13T01:13:59.7037678Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/WorkManagerUtils.kt:80:58 Redundant call of conversion method.
+android-web	Build and verify Android release	2026-12-13T01:13:59.7064378Z w: file:///home/runner/.pub-cache/hosted/pub.dev/workmanager_android-0.10.9/android/src/main/kotlin/dev/fluttercommunity/workmanager/WorkManagerUtils.kt:221:62 Redundant call of conversion method.
+android-web	Build and verify Android release	2026-12-13T01:14:00.7920453Z 
+android-web	Build and verify Android release	2026-12-13T01:14:00.7940051Z > Task :workmanager_android:compileReleaseJavaWithJavac NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:00.7946885Z > Task :workmanager_android:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:14:00.7967778Z > Task :app:checkReleaseDuplicateClasses
+android-web	Build and verify Android release	2026-12-13T01:14:00.7990241Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:14:00.8020209Z > Task :workmanager_android:exportReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:14:00.8039980Z > Task :app:generateReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:14:00.8903117Z > Task :app:packageReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:14:00.9903677Z > Task :app:processReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:14:00.9904990Z > Task :flutter_local_notifications:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.0920033Z > Task :flutter_secure_storage:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.0943220Z > Task :flutter_timezone:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.0963589Z > Task :app:parseReleaseLocalResources
+android-web	Build and verify Android release	2026-12-13T01:14:01.0984752Z > Task :home_widget:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1003195Z > Task :jide_island:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1023055Z > Task :app:generateReleaseRFile
+android-web	Build and verify Android release	2026-12-13T01:14:01.1032968Z > Task :jni_flutter:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1052780Z > Task :shared_preferences_android:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1896549Z > Task :workmanager_android:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1897701Z > Task :app:javaPreCompileRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1898706Z > Task :sqflite_android:bundleLibCompileToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:01.1899761Z > Task :flutter_local_notifications:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.1919149Z > Task :flutter_secure_storage:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.1925540Z > Task :flutter_timezone:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.1955616Z > Task :home_widget:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.1972888Z > Task :jide_island:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.2032989Z > Task :jni:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.2044408Z > Task :jni_flutter:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.2913241Z > Task :shared_preferences_android:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.2924885Z > Task :sqflite_android:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.2933312Z > Task :workmanager_android:writeReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.6903748Z > Task :app:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:14:02.6924669Z > Task :app:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:04.2915576Z > Task :app:compileReleaseKotlin
+android-web	Build and verify Android release	2026-12-13T01:14:04.2933100Z > Task :app:compileReleaseNavigationResources
+android-web	Build and verify Android release	2026-12-13T01:14:05.9903427Z > Task :app:compileReleaseJavaWithJavac
+android-web	Build and verify Android release	2026-12-13T01:14:08.3901337Z > Task :app:createReleaseCompatibleScreenManifests
+android-web	Build and verify Android release	2026-12-13T01:14:08.3923043Z > Task :app:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.3923863Z > Task :flutter_local_notifications:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.4913608Z > Task :app:mergeReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:14:08.4933232Z > Task :flutter_secure_storage:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.4973216Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.4983181Z > Task :flutter_local_notifications:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5003987Z package="com.dexterous.flutterlocalnotifications" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/flutter_local_notifications-22.3.3/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5044986Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5055125Z Recommendation: remove package="com.dexterous.flutterlocalnotifications" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/flutter_local_notifications-22.3.3/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5057846Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5058384Z > Task :flutter_secure_storage:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5059212Z > Task :flutter_timezone:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.5060016Z > Task :home_widget:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.5060455Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5060899Z > Task :flutter_timezone:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5062813Z package="net.wolverinebeach.flutter_timezone" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/flutter_timezone-5.1.1/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5065039Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5067282Z Recommendation: remove package="net.wolverinebeach.flutter_timezone" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/flutter_timezone-5.1.1/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5101413Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5101969Z > Task :jide_island:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.5913574Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5932812Z > Task :home_widget:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5934599Z package="es.antonborri.home_widget" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/home_widget-0.10.0/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5936468Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5938789Z Recommendation: remove package="es.antonborri.home_widget" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/home_widget-0.10.0/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5940045Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5940416Z > Task :jni:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.5941005Z > Task :jide_island:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5941624Z > Task :jni_flutter:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.5942138Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.5942439Z > Task :jni:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.5943696Z package="com.github.dart_lang.jni" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/jni-1.2.1/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5945523Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.5965525Z Recommendation: remove package="com.github.dart_lang.jni" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/jni-1.2.1/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6054136Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.6093823Z > Task :shared_preferences_android:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.6094284Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.6109427Z > Task :jni_flutter:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.6110938Z package="com.github.dart_lang.jni_flutter" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/jni_flutter-1.1.0/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6112982Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6133326Z Recommendation: remove package="com.github.dart_lang.jni_flutter" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/jni_flutter-1.1.0/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6134966Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.6135360Z > Task :sqflite_android:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.6135755Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.6136172Z > Task :shared_preferences_android:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.6138303Z package="io.flutter.plugins.sharedpreferences" found in source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_android-2.5.5/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6140578Z Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6153656Z Recommendation: remove package="io.flutter.plugins.sharedpreferences" from the source AndroidManifest.xml: /home/runner/.pub-cache/hosted/pub.dev/shared_preferences_android-2.5.5/android/src/main/AndroidManifest.xml.
+android-web	Build and verify Android release	2026-12-13T01:14:08.6155086Z 
+android-web	Build and verify Android release	2026-12-13T01:14:08.6155463Z > Task :sqflite_android:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.6156218Z > Task :workmanager_android:extractDeepLinksRelease
+android-web	Build and verify Android release	2026-12-13T01:14:08.6157013Z > Task :flutter_local_notifications:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:08.6157845Z > Task :workmanager_android:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:08.6923499Z > Task :flutter_local_notifications:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:08.9933277Z > Task :app:processReleaseMainManifest
+android-web	Build and verify Android release	2026-12-13T01:14:09.0903763Z > Task :app:outputReleaseAppLinkSettings
+android-web	Build and verify Android release	2026-12-13T01:14:09.1907519Z > Task :app:processReleaseManifest
+android-web	Build and verify Android release	2026-12-13T01:14:09.2908587Z > Task :flutter_secure_storage:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2909604Z > Task :app:processReleaseManifestForPackage
+android-web	Build and verify Android release	2026-12-13T01:14:09.2910394Z > Task :flutter_secure_storage:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2914062Z > Task :flutter_timezone:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2915007Z > Task :flutter_timezone:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2915967Z > Task :home_widget:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2916761Z > Task :home_widget:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2917574Z > Task :jide_island:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2918284Z > Task :jide_island:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2918997Z > Task :jni:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2919780Z > Task :jni:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2920586Z > Task :jni_flutter:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2921321Z > Task :jni_flutter:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2922415Z > Task :shared_preferences_android:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2923508Z > Task :shared_preferences_android:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2924406Z > Task :sqflite_android:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2925243Z > Task :sqflite_android:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.2926037Z > Task :workmanager_android:mapReleaseSourceSetPaths
+android-web	Build and verify Android release	2026-12-13T01:14:09.2926870Z > Task :workmanager_android:compileReleaseLibraryResources
+android-web	Build and verify Android release	2026-12-13T01:14:09.3896380Z > Task :flutter_local_notifications:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.7896408Z > Task :flutter_secure_storage:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.7914334Z > Task :flutter_timezone:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.8903345Z > Task :home_widget:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.8949177Z > Task :jide_island:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.8992849Z > Task :jni:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.9032828Z > Task :jni_flutter:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.9053368Z > Task :shared_preferences_android:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.9092801Z > Task :sqflite_android:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.9132826Z > Task :workmanager_android:bundleLibRuntimeToJarRelease
+android-web	Build and verify Android release	2026-12-13T01:14:10.9152685Z > Task :app:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:14:10.9182708Z > Task :app:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:10.9202760Z > Task :flutter_local_notifications:processReleaseJavaRes NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:10.9203906Z > Task :flutter_secure_storage:processReleaseJavaRes NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:10.9204536Z > Task :flutter_timezone:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:10.9902269Z > Task :home_widget:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:10.9938582Z > Task :jide_island:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:10.9953060Z > Task :jni:processReleaseJavaRes NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:10.9979865Z > Task :jni_flutter:processReleaseJavaRes NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:11.0003024Z > Task :shared_preferences_android:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:11.0032963Z > Task :sqflite_android:processReleaseJavaRes NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:14:11.0072888Z > Task :workmanager_android:processReleaseJavaRes
+android-web	Build and verify Android release	2026-12-13T01:14:11.6903221Z > Task :app:processReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:14:13.7933187Z > Task :app:expandReleaseArtProfileWildcards
+android-web	Build and verify Android release	2026-12-13T01:14:13.7966613Z > Task :app:mergeReleaseGeneratedProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:14:13.7977180Z > Task :app:mergeReleaseStartupProfile
+android-web	Build and verify Android release	2026-12-13T01:14:14.0294137Z > Task :app:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:14:43.7933039Z > Task :app:compileFlutterBuildRelease
+android-web	Build and verify Android release	2026-12-13T01:14:58.8919603Z > Task :app:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.8953105Z > Task :flutter_local_notifications:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.8978885Z > Task :flutter_local_notifications:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:58.9007111Z > Task :flutter_secure_storage:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.9082831Z > Task :flutter_secure_storage:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:58.9083683Z > Task :flutter_timezone:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.9119201Z > Task :flutter_timezone:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:58.9142503Z > Task :home_widget:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.9192373Z > Task :home_widget:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:58.9211804Z > Task :jide_island:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.9901951Z > Task :jide_island:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:58.9902908Z > Task :jni:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:58.9974763Z > Task :jni:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.0012717Z > Task :jni_flutter:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:59.0043187Z > Task :jni_flutter:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.0044957Z > Task :shared_preferences_android:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:59.0084422Z > Task :shared_preferences_android:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.0122787Z > Task :sqflite_android:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:59.0132897Z > Task :sqflite_android:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.0143479Z > Task :workmanager_android:generateReleaseAssets UP-TO-DATE
+android-web	Build and verify Android release	2026-12-13T01:14:59.0240240Z > Task :workmanager_android:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.1912340Z > Task :app:mergeReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.2914667Z > Task :app:copyFlutterAssetsRelease
+android-web	Build and verify Android release	2026-12-13T01:14:59.4924181Z Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_tools/gradle
+android-web	Build and verify Android release	2026-12-13T01:14:59.4925223Z 
+android-web	Build and verify Android release	2026-12-13T01:14:59.4982928Z > Task :app:minifyReleaseWithR8
+android-web	Build and verify Android release	2026-12-13T01:14:59.5912486Z 
+android-web	Build and verify Android release	2026-12-13T01:14:59.5973085Z > Task :app:compressReleaseAssets
+android-web	Build and verify Android release	2026-12-13T01:14:59.8913194Z > Task :app:extractReleaseVersionControlInfo
+android-web	Build and verify Android release	2026-12-13T01:14:59.9903490Z > Task :flutter_local_notifications:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:00.0933841Z > Task :flutter_local_notifications:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:03.4896597Z > Task :flutter_local_notifications:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:03.4897930Z > Task :flutter_local_notifications:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:03.4913165Z > Task :flutter_secure_storage:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:03.4933076Z > Task :flutter_secure_storage:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:03.6905515Z > Task :flutter_secure_storage:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:03.6953575Z > Task :flutter_secure_storage:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:03.7003091Z > Task :flutter_timezone:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:03.7012979Z > Task :flutter_timezone:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:04.7901362Z > Task :flutter_timezone:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:04.8915707Z > Task :flutter_timezone:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:04.8934024Z > Task :home_widget:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:04.8953469Z > Task :home_widget:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:07.8310313Z > Task :home_widget:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:07.8312697Z > Task :home_widget:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:07.8313268Z > Task :jide_island:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:07.8313819Z > Task :jide_island:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:07.9254070Z > Task :jide_island:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:07.9292830Z > Task :jide_island:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:07.9659974Z > Task :jni:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:07.9682894Z > Task :jni:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:08.0163251Z > Task :jni:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:08.0259755Z > Task :jni:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:08.0803249Z > Task :jni_flutter:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:08.0823685Z > Task :jni_flutter:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:08.1033978Z > Task :jni_flutter:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:08.1333183Z > Task :jni_flutter:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:08.1543121Z > Task :shared_preferences_android:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:08.1562842Z > Task :shared_preferences_android:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:09.2916220Z > Task :shared_preferences_android:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:09.3006553Z > Task :shared_preferences_android:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:09.3062984Z > Task :sqflite_android:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:09.3108588Z > Task :sqflite_android:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:09.3909711Z > Task :sqflite_android:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:09.3953312Z > Task :sqflite_android:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:09.4913278Z > Task :workmanager_android:createFullJarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:09.4952916Z > Task :workmanager_android:extractProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:10.3913289Z > Task :workmanager_android:generateReleaseLintModel
+android-web	Build and verify Android release	2026-12-13T01:15:10.3933109Z > Task :workmanager_android:prepareLintJarForPublish
+android-web	Build and verify Android release	2026-12-13T01:15:10.5922825Z > Task :app:generateReleaseLintVitalReportModel
+android-web	Build and verify Android release	2026-12-13T01:15:10.6895725Z > Task :flutter_local_notifications:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:10.6959277Z > Task :flutter_local_notifications:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:30.0908471Z > Task :flutter_local_notifications:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:30.0953391Z > Task :flutter_local_notifications:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:30.0993074Z > Task :flutter_local_notifications:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:30.1003004Z > Task :flutter_local_notifications:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:30.1902192Z > Task :flutter_local_notifications:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:30.1903420Z > Task :flutter_secure_storage:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:30.1904472Z > Task :flutter_secure_storage:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:30.2933530Z > Task :flutter_secure_storage:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:30.2963240Z > Task :flutter_secure_storage:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:30.2972699Z > Task :flutter_secure_storage:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:30.3933227Z > Task :flutter_secure_storage:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:30.3934409Z > Task :flutter_secure_storage:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:30.3966046Z > Task :flutter_timezone:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:30.3982789Z > Task :flutter_timezone:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:30.4895542Z > Task :flutter_timezone:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:30.4903141Z > Task :flutter_timezone:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:30.4923041Z > Task :flutter_timezone:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:30.5908025Z > Task :flutter_timezone:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:30.5933004Z > Task :flutter_timezone:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:30.6921564Z > Task :home_widget:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:30.6943053Z > Task :home_widget:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:31.0896408Z > Task :home_widget:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:31.0923383Z > Task :home_widget:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:31.0962803Z > Task :home_widget:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:31.1011086Z > Task :home_widget:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:31.1905568Z > Task :home_widget:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:31.1923057Z > Task :jide_island:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:31.1962998Z > Task :jide_island:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:31.2002737Z > Task :jide_island:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:31.2034816Z > Task :jide_island:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:31.2913379Z > Task :jide_island:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:31.2942916Z > Task :jide_island:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:31.2943636Z > Task :jide_island:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:31.2944325Z > Task :jni_flutter:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:31.2945054Z > Task :jni_flutter:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:31.2945783Z > Task :jni_flutter:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:31.2946575Z > Task :jni_flutter:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:31.3913155Z > Task :jni_flutter:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:31.3958861Z > Task :jni_flutter:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:31.3984193Z > Task :jni_flutter:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:31.4050368Z > Task :shared_preferences_android:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:31.4067535Z > Task :shared_preferences_android:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:31.9895738Z > Task :shared_preferences_android:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:31.9897149Z > Task :shared_preferences_android:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:31.9913137Z > Task :shared_preferences_android:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:32.0899272Z > Task :shared_preferences_android:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:32.0900571Z > Task :shared_preferences_android:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:32.1905257Z > Task :jni:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:32.1923258Z > Task :jni:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:32.1942941Z > Task :jni:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:32.1943896Z > Task :jni:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:32.2896846Z > Task :jni:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:32.2915881Z > Task :jni:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:32.2934457Z > Task :jni:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:32.2952970Z > Task :sqflite_android:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:32.2992857Z > Task :sqflite_android:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:32.3913111Z > Task :sqflite_android:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:32.3933059Z > Task :sqflite_android:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:32.3951936Z > Task :sqflite_android:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:32.3975591Z > Task :sqflite_android:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:32.3993803Z > Task :sqflite_android:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:32.4010395Z > Task :workmanager_android:checkReleaseAarMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:32.4022920Z > Task :workmanager_android:extractDeepLinksForAarRelease
+android-web	Build and verify Android release	2026-12-13T01:15:32.4895498Z > Task :workmanager_android:extractReleaseAnnotations
+android-web	Build and verify Android release	2026-12-13T01:15:32.5896443Z > Task :workmanager_android:mergeReleaseConsumerProguardFiles
+android-web	Build and verify Android release	2026-12-13T01:15:32.5933246Z > Task :workmanager_android:mergeReleaseJavaResource
+android-web	Build and verify Android release	2026-12-13T01:15:32.5963145Z > Task :workmanager_android:syncReleaseLibJars
+android-web	Build and verify Android release	2026-12-13T01:15:32.5984212Z > Task :workmanager_android:bundleReleaseLocalLintAar
+android-web	Build and verify Android release	2026-12-13T01:15:46.4061501Z > Task :flutter_local_notifications:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:15:46.4064046Z > Task :flutter_local_notifications:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:15:49.4913484Z > Task :flutter_secure_storage:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:15:49.4928911Z > Task :flutter_secure_storage:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:16:01.4895685Z > Task :flutter_timezone:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:16:01.5895801Z > Task :flutter_timezone:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:16:23.5923589Z The Daemon will expire after the build after running out of JVM Metaspace.
+android-web	Build and verify Android release	2026-12-13T01:16:23.5975350Z The project memory settings are likely not configured or are configured to an insufficient value.
+android-web	Build and verify Android release	2026-12-13T01:16:23.6023151Z The daemon will restart for the next build, which may increase subsequent build times.
+android-web	Build and verify Android release	2026-12-13T01:16:23.6063164Z These settings can be adjusted by setting 'org.gradle.jvmargs' in 'gradle.properties'.
+android-web	Build and verify Android release	2026-12-13T01:16:23.6083026Z The currently configured max heap space is '1.7 GiB' and the configured max metaspace is '512 MiB'.
+android-web	Build and verify Android release	2026-12-13T01:16:23.6123876Z For more information on how to set these values, please refer to https://docs.gradle.org/9.5.0/userguide/build_environment.html#sec:configuring_jvm_memory in the Gradle documentation.
+android-web	Build and verify Android release	2026-12-13T01:16:23.6142972Z To disable this warning, set 'org.gradle.daemon.performance.disable-logging=true'.
+android-web	Build and verify Android release	2026-12-13T01:16:31.5933354Z > Task :home_widget:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:16:35.1911691Z > Task :home_widget:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:16:50.6914854Z > Task :jide_island:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:16:50.6993192Z > Task :jide_island:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:16:58.1333683Z > Task :jni:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:16:58.2014746Z > Task :jni:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:16:58.6363997Z > Task :jni_flutter:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:16:58.6368159Z > Task :jni_flutter:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:17:15.2903810Z > Task :shared_preferences_android:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:17:15.2923240Z > Task :shared_preferences_android:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:17:17.4903335Z > Task :sqflite_android:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:17:17.5913352Z > Task :sqflite_android:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:17:35.3901782Z > Task :workmanager_android:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:17:35.3970840Z > Task :workmanager_android:writeReleaseLintModelMetadata
+android-web	Build and verify Android release	2026-12-13T01:17:40.1898138Z > Task :app:lintVitalAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:17:40.2924189Z > Task :flutter_local_notifications:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.2943106Z > Task :flutter_secure_storage:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.3925765Z > Task :flutter_timezone:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.3933493Z > Task :home_widget:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.4914001Z > Task :jide_island:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.4952767Z > Task :jni:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.4958267Z > Task :jni_flutter:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.5938412Z > Task :shared_preferences_android:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.5982073Z > Task :sqflite_android:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.6923199Z > Task :workmanager_android:generateReleaseLintVitalModel
+android-web	Build and verify Android release	2026-12-13T01:17:40.6941910Z > Task :app:lintVitalReportRelease SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:17:40.6983087Z > Task :app:lintVitalRelease SKIPPED
+android-web	Build and verify Android release	2026-12-13T01:17:40.9913489Z > Task :app:convertShrunkResourcesToBinaryRelease
+android-web	Build and verify Android release	2026-12-13T01:17:41.1897617Z > Task :app:optimizeReleaseResources
+android-web	Build and verify Android release	2026-12-13T01:17:41.4895249Z > Task :app:collectReleaseDependencies
+android-web	Build and verify Android release	2026-12-13T01:17:41.7895227Z > Task :app:sdkReleaseDependencyData
+android-web	Build and verify Android release	2026-12-13T01:17:44.7902626Z > Task :app:configureCMakeRelease[arm64-v8a]
+android-web	Build and verify Android release	2026-12-13T01:17:44.7913082Z > Task :app:buildCMakeRelease[arm64-v8a]
+android-web	Build and verify Android release	2026-12-13T01:17:44.8903539Z > Task :app:copyJniLibsflutterBuildRelease
+android-web	Build and verify Android release	2026-12-13T01:17:44.9948714Z > Task :app:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.0006299Z > Task :flutter_local_notifications:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.0044042Z > Task :flutter_local_notifications:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:45.0093310Z > Task :flutter_local_notifications:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:45.0121704Z > Task :flutter_secure_storage:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.0920581Z > Task :flutter_secure_storage:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:45.0922646Z > Task :flutter_secure_storage:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:45.0923993Z > Task :flutter_timezone:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.0924822Z > Task :flutter_timezone:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:45.0926198Z > Task :flutter_timezone:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:45.0927272Z > Task :home_widget:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.0928022Z > Task :home_widget:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:45.0929242Z > Task :home_widget:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:45.1896105Z > Task :jide_island:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:45.1943410Z > Task :jide_island:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:45.1963036Z > Task :jide_island:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:45.5895701Z > Task :jni:configureCMakeRelWithDebInfo[arm64-v8a]
+android-web	Build and verify Android release	2026-12-13T01:17:47.0897496Z > Task :jni:buildCMakeRelWithDebInfo[arm64-v8a]
+android-web	Build and verify Android release	2026-12-13T01:17:47.3895477Z > Task :jni:configureCMakeRelWithDebInfo[armeabi-v7a]
+android-web	Build and verify Android release	2026-12-13T01:17:48.8895411Z > Task :jni:buildCMakeRelWithDebInfo[armeabi-v7a]
+android-web	Build and verify Android release	2026-12-13T01:17:49.2913185Z > Task :jni:configureCMakeRelWithDebInfo[x86]
+android-web	Build and verify Android release	2026-12-13T01:17:51.2895403Z > Task :jni:buildCMakeRelWithDebInfo[x86]
+android-web	Build and verify Android release	2026-12-13T01:17:51.5895407Z > Task :jni:configureCMakeRelWithDebInfo[x86_64]
+android-web	Build and verify Android release	2026-12-13T01:17:53.2895980Z > Task :jni:buildCMakeRelWithDebInfo[x86_64]
+android-web	Build and verify Android release	2026-12-13T01:17:53.2914775Z > Task :jni:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:53.2934975Z > Task :jni:mergeReleaseNativeLibs
+android-web	Build and verify Android release	2026-12-13T01:17:53.2968159Z > Task :jni:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:53.2998472Z > Task :jni_flutter:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:53.3039561Z > Task :jni_flutter:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:53.3076028Z > Task :jni_flutter:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:53.3899334Z > Task :shared_preferences_android:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:53.3936696Z > Task :shared_preferences_android:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:53.3984437Z > Task :shared_preferences_android:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:53.3992795Z > Task :sqflite_android:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:53.4033447Z > Task :sqflite_android:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:53.4074176Z > Task :sqflite_android:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:53.4103188Z > Task :workmanager_android:mergeReleaseJniLibFolders
+android-web	Build and verify Android release	2026-12-13T01:17:53.4126861Z > Task :workmanager_android:mergeReleaseNativeLibs NO-SOURCE
+android-web	Build and verify Android release	2026-12-13T01:17:53.4142969Z > Task :workmanager_android:copyReleaseJniLibsProjectOnly
+android-web	Build and verify Android release	2026-12-13T01:17:53.7903232Z > Task :app:l8DexDesugarLibRelease
+android-web	Build and verify Android release	2026-12-13T01:17:55.6895838Z > Task :app:compileReleaseArtProfile
+android-web	Build and verify Android release	2026-12-13T01:17:56.2913112Z > Task :app:mergeReleaseNativeLibs
+android-web	Build and verify Android release	2026-12-13T01:17:57.8903260Z > Task :app:validateSigningRelease
+android-web	Build and verify Android release	2026-12-13T01:17:57.8953068Z > Task :app:writeReleaseAppMetadata
+android-web	Build and verify Android release	2026-12-13T01:17:57.9895321Z > Task :app:writeReleaseSigningConfigVersions
+android-web	Build and verify Android release	2026-12-13T01:17:57.9903082Z > Task :app:generateReleaseLintReportModel
+android-web	Build and verify Android release	2026-12-13T01:17:58.2901763Z > Task :app:stripReleaseDebugSymbols
+android-web	Build and verify Android release	2026-12-13T01:18:01.3903189Z > Task :app:packageRelease
+android-web	Build and verify Android release	2026-12-13T01:18:01.3915260Z > Task :app:copyFlutterApksRelease
+android-web	Build and verify Android release	2026-12-13T01:18:02.1896185Z > Task :app:extractReleaseNativeSymbolTables
+android-web	Build and verify Android release	2026-12-13T01:18:04.5914682Z > Task :app:mergeReleaseNativeDebugMetadata
+android-web	Build and verify Android release	2026-12-13T01:18:04.5943350Z > Task :app:createReleaseApkListingFileRedirect
+android-web	Build and verify Android release	2026-12-13T01:18:04.5953405Z > Task :app:assembleRelease
+android-web	Build and verify Android release	2026-12-13T01:18:12.4903588Z > Task :flutter_local_notifications:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:13.4903564Z > Task :flutter_secure_storage:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:19.5913385Z > Task :flutter_timezone:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:32.1903739Z > Task :jide_island:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:39.4918599Z > Task :jni:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:40.7912819Z > Task :jni_flutter:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:42.8924280Z > Task :home_widget:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:18:48.2913707Z > Task :sqflite_android:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:19:10.7922357Z > Task :shared_preferences_android:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:19:18.2916735Z > Task :workmanager_android:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:19:26.0922500Z > Task :app:lintAnalyzeRelease
+android-web	Build and verify Android release	2026-12-13T01:19:26.4900895Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.4916436Z > Task :app:lintReportRelease
+android-web	Build and verify Android release	2026-12-13T01:19:26.4929671Z Wrote HTML report to file:///home/runner/work/jide/jide/build/app/reports/lint-results-release.html
+android-web	Build and verify Android release	2026-12-13T01:19:26.4945908Z Wrote SARIF report to file:///home/runner/work/jide/jide/build/app/reports/lint-results-release.sarif
+android-web	Build and verify Android release	2026-12-13T01:19:26.4953622Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.4974353Z > Task :app:lintRelease
+android-web	Build and verify Android release	2026-12-13T01:19:26.4976943Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.4978043Z [Incubating] Problems report is available at: file:///home/runner/work/jide/jide/build/reports/problems/problems-report.html
+android-web	Build and verify Android release	2026-12-13T01:19:26.4978992Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.4984017Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+android-web	Build and verify Android release	2026-12-13T01:19:26.4985185Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.5023372Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+android-web	Build and verify Android release	2026-12-13T01:19:26.5028339Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.5029491Z For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+android-web	Build and verify Android release	2026-12-13T01:19:26.5030522Z 
+android-web	Build and verify Android release	2026-12-13T01:19:26.5035713Z BUILD SUCCESSFUL in 11m 30s
+android-web	Build and verify Android release	2026-12-13T01:19:26.5062757Z 447 actionable tasks: 447 executed
+android-web	Run flutter build web --release --no-wasm-dry-run	﻿2026-12-13T01:19:27.1015888Z ##[group]Run flutter build web --release --no-wasm-dry-run
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1024224Z [36;1mflutter build web --release --no-wasm-dry-run[0m
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1560906Z shell: /usr/bin/bash -e {0}
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1564445Z env:
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1566068Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1570548Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1572928Z   ANDROID_HOME: /usr/local/lib/android/sdk
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1574833Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1577629Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1580816Z   PUB_CACHE: /home/runner/.pub-cache
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.1582559Z ##[endgroup]
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.5814977Z Resolving dependencies...
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.6546071Z Downloading packages...
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.6974275Z   flutter_local_notifications 22.3.3 (23.0.4 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7005452Z   flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7008114Z   flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7013505Z   flutter_local_notifications_web 1.0.0 (2.0.0 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7019550Z   flutter_local_notifications_windows 3.1.1 (4.0.1 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7022714Z   http 1.6.0 (1.7.0 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7023941Z   http_parser 4.1.2 (4.1.3 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7030043Z   material_color_utilities 0.13.0 (0.13.1 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7033079Z   sqflite 2.4.6 (2.4.7 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7035724Z   sqflite_android 2.4.6 (2.4.7 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7040608Z   sqflite_common 2.5.17 (2.5.18 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7041450Z   sqflite_common_ffi 2.4.7 (2.4.8 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7052924Z   sqflite_platform_interface 2.4.4 (2.4.4+1 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7057809Z   synchronized 3.6.1+2 (3.6.1+3 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7066405Z   test_api 0.7.14 (0.7.16 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7068823Z   vector_math 2.4.3 (2.4.4 available)
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7083649Z Got dependencies!
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7092151Z 16 packages have newer versions incompatible with dependency constraints.
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:19:27.7117691Z Try `flutter pub outdated` for more information.
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:20:05.9192731Z Compiling lib/main.dart for the Web...                          
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:20:05.9197197Z Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 6288 bytes (99.6% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:20:06.3745812Z Compiling lib/main.dart for the Web...                             38.1s
+android-web	Run flutter build web --release --no-wasm-dry-run	2026-12-13T01:20:06.3766517Z ✓ Built build/web
+ios-unsigned	Run flutter build ios --release --no-codesign	﻿2026-12-13T01:06:00.4380150Z ##[group]Run flutter build ios --release --no-codesign
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4380440Z [36;1mflutter build ios --release --no-codesign[0m
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4408210Z shell: /bin/bash -e {0}
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4408360Z env:
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4408590Z   FLUTTER_ROOT: /Users/runner/hostedtoolcache/flutter/stable-3.50.1-arm64/flutter
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4408890Z   PUB_CACHE: /Users/runner/.pub-cache
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:00.4409060Z ##[endgroup]
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:01.1799250Z Warning: Building for device with codesigning disabled. You will have to manually codesign before deploying to device.
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:06:14.3669230Z Building top.yanjie233.jide for device (ios-release)...
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:07:05.6585130Z Running Xcode build...                                          
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:07:05.6596080Z Xcode build done.                                           51.2s
+ios-unsigned	Run flutter build ios --release --no-codesign	2026-12-13T01:07:06.3450470Z ✓ Built build/ios/iphoneos/Runner.app (20.7MB)

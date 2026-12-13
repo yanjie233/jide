@@ -1,0 +1,79 @@
+{
+  "run_id": 49049188827,
+  "url": "https://github.com/yanjie233/jide/actions/runs/49049188827",
+  "built_commit": "f60ac26b8e9ce0d1d43efbcbba336e3b6e8e1cda",
+  "status": "completed",
+  "conclusion": "success",
+  "updated_at": "2026-12-13T01:20:44Z",
+  "jobs": [
+    {
+      "databaseId": 150873859425,
+      "name": "backend",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T01:05:26Z",
+      "completedAt": "2026-12-13T01:05:50Z"
+    },
+    {
+      "databaseId": 150873859683,
+      "name": "android-web",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T01:05:26Z",
+      "completedAt": "2026-12-13T01:20:44Z"
+    },
+    {
+      "databaseId": 150873859690,
+      "name": "ios-unsigned",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-13T01:05:26Z",
+      "completedAt": "2026-12-13T01:07:12Z"
+    }
+  ],
+  "flutter_analyze": "passed",
+  "flutter_tests": 68,
+  "backend_tests": 36,
+  "android_gradle_tasks": [
+    ":jide_island:testDebugUnitTest",
+    ":app:assembleRelease",
+    ":app:lintRelease"
+  ],
+  "android_gradle_result": "BUILD SUCCESSFUL in 11m 30s",
+  "web_build": "success",
+  "ios_build": "success; unsigned Runner.app",
+  "combined_archive": {
+    "file": "jide-ci-android-web-0.2.5.zip",
+    "bytes": 25293347,
+    "sha256": "617a49799e2c0b600d34b40e3b01ae7a36f76648c970c8bccaa6abf68aa01651",
+    "includes": [
+      "app/outputs/flutter-apk/app-release.apk",
+      "web/"
+    ]
+  },
+  "ci_apk": {
+    "nested_path": "app/outputs/flutter-apk/app-release.apk",
+    "bytes": 11258381,
+    "sha256": "44afb0634119b799e432c28408efaf842bd4d1ec7128377c1244c01373c3b245",
+    "package": "top.yanjie233.jide",
+    "version_name": "0.2.5",
+    "version_code": 7,
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "native_abis": [
+      "arm64-v8a"
+    ],
+    "v1_forced_min_sdk_23": true,
+    "v2": true,
+    "v3": true,
+    "signing_certificate_sha256": "ddd4acf9f3ed9b0b8929b27db143504bdac2f00ea94e2e8dc0cf68e9cc62eb6a",
+    "matches_previously_delivered_apk_signer": false,
+    "device_install_or_launch_tested": false
+  },
+  "limits": [
+    "Later commits update only handoff documentation and evidence.",
+    "CI debug signing differs from the previously delivered APK; do not use it for an in-place update.",
+    "No new device or production acceptance performed.",
+    "JIDE-H001 through JIDE-H004 remain unfixed."
+  ]
+}

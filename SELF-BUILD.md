@@ -33,6 +33,12 @@ Android 7 / SDK24、25 的普通与 Root 测试通知无法使用系统 60 秒�
 
 主分支首次交接 run `49048354599` 中，后端测试和 iOS 未签名构建通过；Flutter 全量在 UTC runner 下有 1 项失败，原因是 `test/async_ai_jobs_test.dart` 将带 `+08:00` 的输入与固定本地 10:30 比较。使用 `TZ=UTC` 在本机复现同样的 8 小时差后，测试改成比较 UTC 的同一时刻，业务解析与已交付 APK 不变。失败原始日志为 `docs/evidence/handoff/ci-utc-test-before.log`；UTC 与 Asia/Shanghai 的定向 3 项各通过，随后 UTC 全量 68 项通过，修正后日志见同目录 `ci-*-after.log`。
 
+## 本次云构建最终结果
+
+[GitHub Actions run 49049188827](https://github.com/yanjie233/jide/actions/runs/49049188827) 已全部成功，构建提交 `f60ac26b8e9ce0d1d43efbcbba336e3b6e8e1cda`；随后提交只补交接文档和证据。backend、android-web、ios-unsigned 三个 job 均成功，云端 Flutter 68 项、后端 36 项通过，Dart analyze 无问题；Android 原生测试、assembleRelease 和 lintRelease 成功（11m 30s），Web 与 iOS 未签名构建成功。原始执行日志及产物摘要见 `docs/evidence/handoff/ci-build-success.*`。
+
+`jide-ci-android-web-0.2.5.zip` 保存完整 CI Android/Web artifact；其中 APK 为 `0.2.5+7`、11,258,381 bytes、仅 arm64，SHA-256 `44afb0634119b799e432c28408efaf842bd4d1ec7128377c1244c01373c3b245`。v1（强制 min API23）、v2、v3 验签通过，CI 证书 `ddd4acf9f3ed9b0b8929b27db143504bdac2f00ea94e2e8dc0cf68e9cc62eb6a` **不同于上方已交付 APK，不能覆盖安装旧包**。该 CI APK 未做设备安装或启动验收；原交付 APK 保留，四项业务缺陷仍未修复。
+
 ## 模拟器已验证
 
 Google `sdk_gphone64_x86_64`、Android 15 / SDK35 userdebug（具有运行 arm64 包的环境），对应的安装路径 APK 与交付文件 SHA-256 一致。

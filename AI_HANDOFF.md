@@ -90,6 +90,8 @@ Git 默认分支用于交接完整状态。旧 `feat/cloud-sync-ai` 分支和 PR
 
 `0.2.5+7` 历史构建记录：67 项 Flutter 全量回归通过；随后补充 SDK26 页面边界，岛模块定向 5 项通过；原生 9 项通过；lint 0 errors / 18 warnings。交接时新增执行的全量结果以 `docs/evidence/handoff/` 为准。
 
+本次 GitHub 云构建 [run 49049188827](https://github.com/yanjie233/jide/actions/runs/49049188827) 的 backend、android-web、ios-unsigned 已全部成功，实际构建提交与日志见 `docs/evidence/handoff/ci-build-success.*`。后续只补交接文档与证据；CI APK 使用不同 debug 证书，未做安装或启动验收，不能覆盖此前交付 APK。四项业务缺陷仍未修复。
+
 Android 15 模拟器安装路径 APK 哈希与交付包一致；普通 / 特权入口通知在后台于 60.91s / 61.34s 后消失。Android 7 真机、HyperOS 可见超级岛、Magisk / KernelSU 授权和长时间后台行为均没有因此得到验证。
 
 真实公网云端与 AI 往返的历史验收在 `artifacts/jide-cloud-acceptance.json`，对应客户端 0.2.3 / 服务端 0.2.2。本次交接不重新修改或写入生产服务器。当前源码测试默认使用隔离临时数据或 mock transport，不能将此结果写成真实上游验收。
