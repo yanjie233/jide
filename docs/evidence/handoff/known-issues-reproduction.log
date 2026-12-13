@@ -1,0 +1,10 @@
+00:00 +0: loading /root/projects/jide/tool/diagnostics/known_issues_test.dart
+00:00 +0: JIDE-H001 observe cursor restored after explicit sync reset
+{"issue":"JIDE-H001","expected_after_reset":{},"observed_after_reset":{"cursor":17,"records":{"old":{"rev":17}},"lastSync":"before"}}
+00:00 +1: JIDE-H002 observe empty poll callbacks and drifting reminder
+{"issue":"JIDE-H002","empty_polls":3,"synced_callbacks":3,"first_reminder_offsets_seconds":[5,7,9],"device_notification_observed":false}
+00:00 +2: JIDE-H003 observe stale task action not applied to current task
+{"issue":"JIDE-H003","stale_object":"done","current_object":"pending","persisted":"pending"}
+00:00 +3: JIDE-H004 observe deleted task log reintroduced by merge
+{"issue":"JIDE-H004","task_removed":true,"old_task_title_remains_in_logs":true}
+00:00 +4: All tests passed!

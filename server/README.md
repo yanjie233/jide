@@ -1,6 +1,6 @@
 # 记得云端服务
 
-FastAPI + SQLite，同步协议 1。管理网页与 API 共用 HTTPS 来源。
+FastAPI + SQLite，服务端健康版本 `0.2.2`、同步协议 `1`。管理网页与 API 共用 HTTPS 来源。完整项目交接见 [AI_HANDOFF.md](../AI_HANDOFF.md)，架构见 [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)。
 
 ## 目录
 
@@ -50,4 +50,14 @@ journalctl -u jide-cloud -n 80 --no-pager
 curl --cacert /path/to/public-cert.pem https://HOST:44111/api/health
 ```
 
-健康响应包含 `ok: true`、`service: jide-cloud`、`version: 0.2.0`、`protocol: 1`。本轮真实公网验收覆盖配对、上传下载、完成传播、删除传播、重复请求、撤销访问和管理页登录退出；真实模型仍需填写上游配置后验收。
+健康响应包含 `ok: true`、`service: jide-cloud`、`version: 0.2.2`、`protocol: 1`。历史客户端 0.2.3 的真实公网验收覆盖配对、上传下载、完成 / 删除传播、重复请求、撤销访问、登录退出，以及已配置上游的真实异步 AI 结果，记录见 `../artifacts/jide-cloud-acceptance.json`。它不代表当前服务器状态；交接时默认仅运行隔离测试，详见 `../SELF-BUILD.md`。
+
+## 异步 AI 作业
+
+- `POST /api/ai/jobs` 以 202 返回作业编号；请求的 `request_id` 为 16–96 位 ASCII 字母、数字、下划线或连字符。设备应持久化此编号并重复使用，网络重试不创建新作业。
+- `GET /api/ai/jobs/{id}` 返回 `queued / running / completed / failed` 和经过严格校验的结果。只能读取提交设备的作业；同 ID 的其他设备提交返回 409。
+- 请求和结果存 SQLite，保留 7 天；终态清除原始请求数据。启动迁移旧表并恢复待执行作业；设备与 generation 共同约束最终写回，过期作业的迟到结果不会串入复用 ID。
+- 全局并发上限为 3，排队不占用上游超时；实际请求的时限取服务器配置与设备请求中较短值。SQLite 锁有限重试，持续失败保留请求，在后续 GET / 同 ID POST 时恢复。
+- 当前调度只支持单个 uvicorn worker；不要增加 `--workers` 或多实例共享同库，执行状态的内存索引用于识别无人执行的作业。
+- App 前台快速检查，Android WorkManager 联网时按最短 15 分钟周期检查；系统可继续延迟。用户编辑、完成、删除后本地拒绝迟到覆盖。
+- 运行目录备份必须使用 SQLite backup API，包含 `ai_jobs`。不要将数据库、AI Key、管理员密码或会话放进下载目录或 Git。

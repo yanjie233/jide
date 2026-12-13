@@ -6,11 +6,13 @@ import hashlib
 import hmac
 import ipaddress
 import json
+import logging
 import os
 from pathlib import Path
 import secrets
 import sqlite3
 import time
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Any, Literal
 from urllib.parse import urlparse
@@ -138,6 +140,7 @@ class AIInput(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
     now: str = Field(max_length=80)
     timeout_seconds: int = Field(default=20, ge=1, le=120)
+    request_id: str | None = Field(default=None, min_length=16, max_length=96, pattern=r"^[A-Za-z0-9_-]+$")
 
     @field_validator("now")
     @classmethod
@@ -202,10 +205,30 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
         CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,csrf TEXT NOT NULL,expires REAL NOT NULL);
         CREATE TABLE IF NOT EXISTS config(key TEXT PRIMARY KEY,value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS logs(id INTEGER PRIMARY KEY AUTOINCREMENT,at TEXT NOT NULL,event TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS ai_jobs(job_id TEXT PRIMARY KEY,device_id TEXT NOT NULL,status TEXT NOT NULL,result TEXT,error TEXT,request_data TEXT,generation TEXT,created REAL NOT NULL,expires REAL NOT NULL);
         """)
+        job_columns = {row["name"] for row in con.execute("PRAGMA table_info(ai_jobs)")}
+        if "request_data" not in job_columns:
+            con.execute("ALTER TABLE ai_jobs ADD COLUMN request_data TEXT")
+        if "generation" not in job_columns:
+            con.execute("ALTER TABLE ai_jobs ADD COLUMN generation TEXT")
+        for row in con.execute("SELECT job_id FROM ai_jobs WHERE generation IS NULL").fetchall():
+            con.execute("UPDATE ai_jobs SET generation=? WHERE job_id=?", (secrets.token_hex(16), row["job_id"]))
     os.chmod(db_path, 0o600)
-    app = FastAPI(title="记得云端", docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        await resume_ai_jobs()
+        try:
+            yield
+        finally:
+            tasks = list(application.state.ai_job_tasks)
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+    app = FastAPI(title="记得云端", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.ai_transport = None
+    app.state.ai_job_tasks = set()
     attempts: dict[str, list[float]] = {}
     ai_semaphore = asyncio.Semaphore(3)
 
@@ -266,7 +289,7 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "service": "jide-cloud", "version": "0.2.0", "protocol": 1}
+        return {"ok": True, "service": "jide-cloud", "version": "0.2.2", "protocol": 1}
 
     @app.post("/api/admin/login")
     def login(body: Login, request: Request, response: Response):
@@ -408,7 +431,7 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
             event(con, "AI 配置已更新")
         return {"ok": True}
 
-    async def parse_ai(body: AIInput):
+    async def request_ai(body: AIInput):
         config = get_ai()
         if not config["enabled"] or not config["base_url"] or not config["model"]:
             raise HTTPException(503, "服务器尚未启用 AI，请在管理页配置；本机将使用本地解析")
@@ -422,18 +445,17 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
         timeout = min(body.timeout_seconds, config["timeout_seconds"])
         try:
             async with asyncio.timeout(timeout):
-                async with ai_semaphore:
-                    async with httpx.AsyncClient(timeout=timeout, transport=app.state.ai_transport, follow_redirects=False, trust_env=False) as client:
-                        async with client.stream("POST", completion_url(config["base_url"]), headers=headers, json=payload) as result:
-                            if result.status_code != 200:
-                                raise HTTPException(502, f"AI 上游返回 HTTP {result.status_code}")
-                            chunks, size = [], 0
-                            async for chunk in result.aiter_bytes():
-                                size += len(chunk)
-                                if size > 256_000:
-                                    raise ValueError("upstream response too large")
-                                chunks.append(chunk)
-                        raw = json.loads(b"".join(chunks))
+                async with httpx.AsyncClient(timeout=timeout, transport=app.state.ai_transport, follow_redirects=False, trust_env=False) as client:
+                    async with client.stream("POST", completion_url(config["base_url"]), headers=headers, json=payload) as result:
+                        if result.status_code != 200:
+                            raise HTTPException(502, f"AI 上游返回 HTTP {result.status_code}")
+                        chunks, size = [], 0
+                        async for chunk in result.aiter_bytes():
+                            size += len(chunk)
+                            if size > 256_000:
+                                raise ValueError("upstream response too large")
+                            chunks.append(chunk)
+                    raw = json.loads(b"".join(chunks))
             content = raw["choices"][0]["message"]["content"]
             if not isinstance(content, str):
                 raise ValueError("not text")
@@ -447,10 +469,175 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
         except (httpx.HTTPError, ValueError, KeyError, TypeError, IndexError, ValidationError):
             raise HTTPException(502, "AI 返回内容不符合任务格式，本机将使用本地解析")
 
+    async def parse_ai(body: AIInput):
+        config = get_ai()
+        if not config["enabled"] or not config["base_url"] or not config["model"]:
+            raise HTTPException(503, "服务器尚未启用 AI，请在管理页配置；本机将使用本地解析")
+        try:
+            async with asyncio.timeout(min(body.timeout_seconds, config["timeout_seconds"])):
+                async with ai_semaphore:
+                    return await request_ai(body)
+        except TimeoutError:
+            raise HTTPException(504, "AI 响应超时，本机将使用本地解析")
+
     @app.post("/api/ai/parse")
     async def ai(body: AIInput, request: Request, device=Depends(authorized_device)):
         rate(request, "ai:" + device["id"], 60)
         return await parse_ai(body)
+
+    async def update_ai_job(sql: str, parameters: tuple):
+        for attempt in range(4):
+            try:
+                with db() as con:
+                    return con.execute(sql, parameters).rowcount
+            except sqlite3.OperationalError as exc:
+                if not any(word in str(exc).lower() for word in ("locked", "busy")) or attempt == 3:
+                    raise
+                await asyncio.sleep(0.05 * 2**attempt)
+
+    async def finish_ai_job(job_id: str, device_id: str, generation: str, body: AIInput):
+        try:
+            async with ai_semaphore:
+                claimed = await update_ai_job(
+                    "UPDATE ai_jobs SET status='running' WHERE job_id=? AND device_id=? AND generation=? AND status='queued' AND expires>?",
+                    (job_id, device_id, generation, time.time()),
+                )
+                if not claimed:
+                    return
+                parsed = await request_ai(body)
+                result, error, status = json.dumps(parsed, ensure_ascii=False), None, "completed"
+        except asyncio.CancelledError:
+            await update_ai_job(
+                "UPDATE ai_jobs SET status='queued',generation=? WHERE job_id=? AND device_id=? AND generation=? AND status='running'",
+                (secrets.token_hex(16), job_id, device_id, generation),
+            )
+            raise
+        except HTTPException as exc:
+            result, error, status = None, str(exc.detail)[:240], "failed"
+        except sqlite3.OperationalError:
+            raise
+        except Exception:
+            result, error, status = None, "AI 请求失败，本机可回退本地解析", "failed"
+        await update_ai_job(
+            "UPDATE ai_jobs SET status=?,result=?,error=?,request_data=NULL WHERE job_id=? AND device_id=? AND generation=? AND status='running' AND expires>?",
+            (status, result, error, job_id, device_id, generation, time.time()),
+        )
+
+    active_ai_jobs = {}
+
+    def schedule_ai_job(job_id: str, device_id: str, generation: str, body: AIInput):
+        key = (job_id, device_id, generation)
+        active = active_ai_jobs.get(key)
+        if active is not None and not active.done():
+            return
+        task = asyncio.create_task(finish_ai_job(job_id, device_id, generation, body))
+        active_ai_jobs[key] = task
+        app.state.ai_job_tasks.add(task)
+
+        def finished(completed):
+            app.state.ai_job_tasks.discard(completed)
+            if active_ai_jobs.get(key) is completed:
+                active_ai_jobs.pop(key, None)
+            if not completed.cancelled() and completed.exception() is not None:
+                logging.getLogger(__name__).warning("AI job persistence failed; durable request retained for retry")
+
+        task.add_done_callback(finished)
+
+    def recover_ai_job(con, row):
+        key = (row["job_id"], row["device_id"], row["generation"])
+        active = active_ai_jobs.get(key)
+        if row["status"] not in ("queued", "running") or (active is not None and not active.done()):
+            return None
+        generation = secrets.token_hex(16)
+        con.execute(
+            "UPDATE ai_jobs SET status='queued',generation=? WHERE job_id=? AND device_id=? AND generation=?",
+            (generation, *key),
+        )
+        row["status"], row["generation"] = "queued", generation
+        try:
+            body = AIInput.model_validate_json(row["request_data"])
+        except (ValueError, TypeError, ValidationError):
+            con.execute(
+                "UPDATE ai_jobs SET status='failed',result=NULL,error='任务恢复失败，可在本机重试',request_data=NULL WHERE job_id=? AND device_id=? AND generation=?",
+                (*key[:2], generation),
+            )
+            row["status"], row["result"], row["error"] = "failed", None, "任务恢复失败，可在本机重试"
+            return None
+        return row["job_id"], row["device_id"], generation, body
+
+    async def resume_ai_jobs():
+        with db() as con:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("DELETE FROM ai_jobs WHERE expires<=?", (time.time(),))
+            rows = [dict(row) for row in con.execute("SELECT job_id,device_id,generation,request_data FROM ai_jobs WHERE status IN ('queued','running')")]
+            for row in rows:
+                generation = secrets.token_hex(16)
+                con.execute(
+                    "UPDATE ai_jobs SET status='queued',generation=? WHERE job_id=? AND device_id=? AND generation IS ?",
+                    (generation, row["job_id"], row["device_id"], row["generation"]),
+                )
+                row["generation"] = generation
+        for row in rows:
+            try:
+                body = AIInput.model_validate_json(row["request_data"])
+            except (ValueError, TypeError, ValidationError):
+                with db() as con:
+                    con.execute(
+                        "UPDATE ai_jobs SET status='failed',result=NULL,error='任务恢复失败，可在本机重试',request_data=NULL WHERE job_id=? AND device_id=? AND generation=? AND status='queued'",
+                        (row["job_id"], row["device_id"], row["generation"]),
+                    )
+                continue
+            schedule_ai_job(row["job_id"], row["device_id"], row["generation"], body)
+
+    @app.post("/api/ai/jobs", status_code=202)
+    async def start_ai_job(body: AIInput, request: Request, device=Depends(authorized_device)):
+        rate(request, "ai:" + device["id"], 60)
+        job_id = body.request_id or secrets.token_urlsafe(24)
+        now = time.time()
+        with db() as con:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("DELETE FROM ai_jobs WHERE expires<=?", (now,))
+            saved = con.execute("SELECT * FROM ai_jobs WHERE job_id=?", (job_id,)).fetchone()
+            existing = dict(saved) if saved else None
+            if existing and existing["device_id"] != device["id"]:
+                raise HTTPException(409, "AI 请求标识冲突")
+            recovery = recover_ai_job(con, existing) if existing else None
+            if existing:
+                status, expires = existing["status"], existing["expires"]
+            else:
+                status, expires = "queued", now + 7 * 86400
+                generation = secrets.token_hex(16)
+                con.execute(
+                    "INSERT INTO ai_jobs(job_id,device_id,status,request_data,generation,created,expires) VALUES(?,?,?,?,?,?,?)",
+                    (job_id, device["id"], status, body.model_dump_json(), generation, now, expires),
+                )
+        if recovery:
+            schedule_ai_job(*recovery)
+        elif not existing:
+            schedule_ai_job(job_id, device["id"], generation, body)
+        return {"job_id": job_id, "status": status, "expires_in": max(0, int(expires - now))}
+
+    @app.get("/api/ai/jobs/{job_id}")
+    async def get_ai_job(job_id: str, device=Depends(authorized_device)):
+        with db() as con:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("DELETE FROM ai_jobs WHERE expires<=?", (time.time(),))
+            saved = con.execute(
+                "SELECT * FROM ai_jobs WHERE job_id=? AND device_id=?",
+                (job_id, device["id"]),
+            ).fetchone()
+            if saved is None:
+                raise HTTPException(404, "AI 任务不存在或已过期")
+            row = dict(saved)
+            recovery = recover_ai_job(con, row)
+        if recovery:
+            schedule_ai_job(*recovery)
+        return {
+            "job_id": job_id,
+            "status": row["status"],
+            "result": json.loads(row["result"]) if row["result"] else None,
+            "error": row["error"],
+        }
 
     @app.post("/api/admin/ai/test")
     async def test_ai(current=Depends(admin)):

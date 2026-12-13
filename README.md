@@ -1,35 +1,72 @@
-# 记得
+# 记得 · Jide
 
-@ Yanjie233 · 0.2.1+3
+**本地优先的中文任务与催办 App，支持个人自托管同步、AI 录入和 Android 系统集成。**
 
-Flutter Android / iOS 客户端，本地优先记录任务，可连接自托管云端同步和 OpenAI 兼容 AI 接口。
+@ Yanjie233 · 客户端 `0.2.5+7` · 服务端 `0.2.2` · 同步协议 `1`
 
-## 本轮可使用
+这是一个持续开发中的个人项目。Android 是目前主要的交付平台；iOS 保留工程与未签名构建流程，Web 可用于界面预览。**系统通知、后台调度、小组件和小米超级岛的实际效果需要分别验收。**
 
-- 中文一句话录入；标题、行动锚点、备注、四级优先级、置顶、截止及单任务提醒间隔。
-- 首页搜索左侧显示「已同步 / 同步中 / 同步失败」，点击手动同步。默认自动同步；本地变更后约 700ms 上传，App 运行时每 30 秒下载更新，恢复前台时再检查一次。
-- 设置中使用 HTTPS 地址与一次性配对码连接服务器。任务、完成状态、删除和撤销可跨设备同步。冲突保留云端版本并创建本地副本；离线失败保留本地任务。
-- AI 可使用服务器配置或在 App 内配置 OpenAI 兼容地址、模型和 Key。也可关闭 AI。AI 返回经过任务字段校验后先保存到本地，再进入同步；错误、无效格式、未配置或超时都会提示并回退本地。
-- App AI 超时范围 1–120 秒，默认 20 秒；服务器 AI 有独立上限，采用两者较短的时间。超时后的迟到结果不会创建第二条任务。
-- 后端管理页：管理员登录、设备配对 / 撤销、任务统计、服务记录、AI 配置 / 测试、修改管理员密码。
-- 每天、工作日、每周、每月、自定义天数重复；右滑完成及 3 秒撤销；取消确认；稍后提醒保留原截止，改期才改变截止。
-- 搜索及筛选、复盘、完成历史、JSON 备份导入导出、诊断日志、浅色 / 深色主题。
-- Android / iOS 本机通知调度接口已接入。通知权限、实际触发和后台表现仍需设备验证，声音时长和强度偏好尚未逐项映射到系统通知。
+## 给接手的开发者或 AI
 
-## 连接云端
+请先阅读 [AI_HANDOFF.md](AI_HANDOFF.md)：其中包含项目目标、模块入口、数据流、已知问题、建议的深入处理顺序和验收边界。
 
-1. 打开部署后的管理页，用管理员密码登录，点击「生成配对码」。
-2. App「设置 → 云端同步与 AI」填写服务器地址、设备名称、一次性配对码，点击「连接并配对」。
-3. 录入任务后可查看首页同步状态；失败原因在连接页和诊断日志中显示。
-4. 在管理页配置 AI，或在 App 中选择「App 内配置 OpenAI 兼容接口」，填写以 `/v1` 等 API 前缀结尾的 HTTPS 地址、模型和 Key。完整 `/chat/completions` 地址也支持。
+**当前有四项已复现、尚未修复的缺陷**：同步游标重置被撤销、空 AI 轮询可能推迟提醒、reload 后旧任务引用操作未生效、彻底删除后日志回流。详情与复现脚本见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。现有自动测试通过不代表覆盖了这些情形。
 
-管理页使用独立管理员会话，设备使用可撤销令牌。管理员密码用 scrypt 哈希；设备令牌和本机 AI Key 使用平台安全存储，备份不包含这些凭据。云端数据库包含任务及服务器 AI Key，应按私密数据管理。
+- [AGENTS.md](AGENTS.md)：代码修改约定与必须保留的行为。
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：客户端、原生插件及服务端架构。
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)：工具链、构建、测试、源码打包和签名说明。
+- [docs/AI_REVIEW_PROMPT.md](docs/AI_REVIEW_PROMPT.md)：可以直接复制给其他 AI 的深度审查任务。
+- [docs/PRIVACY.md](docs/PRIVACY.md)：源码交接与私有材料边界。
+- [SELF-BUILD.md](SELF-BUILD.md)：当前交付与验收状态；[docs/evidence/](docs/evidence/) 保存可随源码取得的原始证据。
+- [server/README.md](server/README.md)：服务端配置、部署、接口及数据管理。
+- [IOS-BUILD.md](IOS-BUILD.md)：iOS 构建与签名限制。
 
-初始 IPv6 地址和公开自签名证书位于 `lib/cloud_defaults.dart`。App 在保留系统根证书的同时信任该公开证书，不关闭证书校验；浏览器会提示自签名证书。绑定域名后应换成可信 HTTPS 证书，并在 App 中改为域名重新配对。Web 构建使用浏览器的证书策略；跨来源连接还需单独配置反向代理策略。
+仓库保持私有。未获仓库访问权限的 AI 应使用完整源码 ZIP；下载入口见仓库的 [Releases](https://github.com/yanjie233/jide/releases)。源码包包含客户端、后端、原生插件、资源、测试、文档和 CI 配置。
 
-## 后端
+## 已实现的功能
 
-FastAPI + SQLite，运行文件与配置模板见 [server/README.md](server/README.md)。默认不启用上游 AI，未配置时本地解析仍可用。
+### 任务与本地数据
+
+- 中文一句话录入，详细编辑标题、行动锚点、备注、四级优先级、置顶和截止时间。
+- 单任务催办间隔、稍后提醒、改期、熔断、重复任务；支持每天、工作日、每周、每月和自定义天数。
+- 搜索筛选、历史记录、复盘、右滑完成与撤销、取消确认、深浅色主题。
+- JSON 备份导入导出。凭据不进入备份；Android 任务状态和待处理 AI 作业通过 SQLite 保存。
+
+### 个人云端同步与 AI
+
+- HTTPS 一次性配对，每台设备独立令牌；管理页可撤销设备。
+- 离线先保存，联网后同步任务、状态和删除；以 revision 检查冲突并保留冲突副本。
+- 前台本地变更约 700ms 后上传，约 30 秒检查远端；恢复前台时重新读取与同步。
+- AI 可使用服务器配置或 App 内 OpenAI 兼容接口，也可关闭。失败、超时或结果不合规则保留本地解析任务。
+- 云端 AI 使用持久化异步作业：先保存一条本地任务，再将结果更新至原 ID。用户编辑、完成或删除后，迟到结果不覆盖当前状态。
+- 后端提供管理员登录、配对与撤销、统计、服务记录、AI 设置与测试、修改管理员密码。
+
+所有配对设备属于**同一份个人任务空间**；当前没有多人账号或租户隔离模型。
+
+### Android 系统集成
+
+- 首次启动申请通知权限，设置页展示系统授权状态与诊断入口。
+- WorkManager 在联网条件下定期处理 AI 作业与同步，系统允许的最短周期为 15 分钟，实际执行可能继续延迟。
+- 原生桌面小组件展示待办数、前三条任务及更新时间，支持点击打开与手动刷新。
+- 「设置 → 小米超级岛与 Root 测试」提供能力检测、普通焦点通知、手动 Root 检测与发送、清除和复制诊断日志。
+- 普通及 Root **测试通知要求 Android 8.0+**；Android 7 显示限制原因并保留 Root 检测。测试通知设置约 60 秒系统超时。
+
+Root 是用户点击后触发的本地诊断入口。`uid=0`、通知服务接受提交、HyperOS 实际显示超级岛是三个不同的结果，不能互相替代。
+
+## 本地开发
+
+当前已用工具链：Flutter `3.50.1`、Dart `3.14.0`、Java `21`、AGP `9.3.2`、Gradle `9.5.0`。Android 交付包 `minSdk 24 / targetSdk 36`，仅 `arm64-v8a`。
+
+```sh
+git clone https://github.com/yanjie233/jide.git
+cd jide
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+服务端测试使用 Python 3.13，和 Flutter 测试相互独立：
 
 ```sh
 python3 -m venv .venv
@@ -37,34 +74,30 @@ python3 -m venv .venv
 .venv/bin/python -m pytest server/tests -q
 ```
 
-## 开发与验证
+Android 原生测试、Release 和 lint 的完整命令，以及 Web / iOS 构建，见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。GitHub Actions 配置见 [.github/workflows/build.yml](.github/workflows/build.yml)。
 
-工具链：Flutter 3.50.1 / Dart 3.14.0 / Java 21，AGP 9.3.2 / Gradle 9.5.0。
+## 自托管连接
 
-```sh
-flutter pub get
-flutter analyze
-flutter test
-flutter run
-flutter build web --release
-cd android
-./gradlew :app:assembleRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon
-```
+1. 按 [服务端说明](server/README.md) 准备配置、SQLite 目录和 HTTPS。
+2. 登录管理页，生成一次性配对码。
+3. App「设置 → 云端同步与 AI」填写 HTTPS 地址、设备名称与配对码，点击连接。
+4. 按需配置服务器 AI 或 App 内 AI；未配置时本地录入仍可使用。
 
-Android SDK 需 NDK 28.2.13676358、CMake 3.22.1、Android 35 和 36 平台。Gradle 直接从 pubspec.yaml 读取版本，避免旧 local.properties 产生错误版号。当前 release 用本机 debug 签名，仅供体验；GitHub Actions 的临时 debug 证书可能不同，不能据此保证覆盖本机签名的安装包。
+代码保留既有 IPv6 bootstrap 地址和公开信任证书，入口在 [lib/cloud_defaults.dart](lib/cloud_defaults.dart)。该地址属于历史部署，**不代表当前服务可用**；新部署应填写自己的 HTTPS 地址。TLS 客户端保留系统根、证书链和主机名校验。
 
-`tool/capture_test.dart` 为隔离测试任务生成页面截图，字体路径针对本机 Linux。`tool/live_cloud_test.dart` 是可选真实服务验收，需通过 `JIDE_LIVE_PAIR` 指向仓库外的私密 JSON 文件（server / code / name），默认测试不会访问服务器。
+管理员密码、设备令牌、AI Key、数据库、TLS 私钥及 Android/iOS 签名材料均不属于源码。接手者需另行配置自己的测试环境。
 
-## 验证范围与限制
+## 验证范围与当前限制
 
-本轮已完成 37 项 Flutter 测试、4 项后端测试、静态检查、真实 IPv6 HTTPS 双设备同步验收、App 网络客户端真实配对 / 上传 / 下载 / 删除，以及管理页手机和桌面浏览器检查。真实 AI 上游尚未填写；兼容协议及格式 / 超时错误路径使用受控测试验证，不能视为真实模型质量验收。
+`0.2.5+7` 的已交付 APK 已在 Android 15 userdebug 模拟器覆盖安装并核对安装文件哈希；普通与特权入口测试通知在后台分别于 `60.91s` 和 `61.34s` 后消失。普通通知的焦点参数、应用内 stock su 拒绝提示、特权通知提交、清除和诊断复制已验证。详细记录见 [SELF-BUILD.md](SELF-BUILD.md)。
 
-自动同步在 App 可运行时执行，系统杀进程后不会持续联网。当前不提供 APNs / 小米云推送、系统组件、ActivityKit 或小米超级岛；App 内预览不等于系统组件。本地任务持久化仍用 shared_preferences，后续大量数据可迁移事务数据库。
+以下仍需继续处理或验证：
 
-周期任务在打开、恢复前台及前台每 30 秒检查时生成；长期离线只生成最近一期。备份按 ID 和修改时间合并任务，不覆盖设备设置。
+- HyperOS 真机上的超级岛呈现、Magisk / KernelSU 的应用授权、Android 7 真机行为。
+- 厂商后台限制、长时间 WorkManager 调度、通知声音与震动偏好、小组件 Launcher 适配。
+- 正式 Android 固定签名：当前 Release 沿用 debug signing；不同机器或 Actions 生成的证书可能无法覆盖安装已交付 APK。
+- iOS 真机签名、权限与功能覆盖；当前没有 iOS Widget、ActivityKit、APNs 或小米云推送。
+- Web 的浏览器 TLS / CORS / 存储与原生能力限制，不能按 Android 能力承诺。
+- 后端当前只支持单个 uvicorn worker；AI 调度、扩容与运维需进一步审查。
 
-## iOS 与云编译
-
-Runner 包名 `top.yanjie233.jide`。macOS / Xcode 可执行 `flutter build ios --release --no-codesign`，仓库包含 Keychain 配置，不包含用户私钥、描述文件或推送凭据。安装必须使用匹配包名的签名。
-
-GitHub Actions 提供 Android APK、Web、后端测试和未签名 iOS `.app`。旧版本 iOS 云构建已成功；新版结果以 Actions 实际状态为准。未签名 `.app` 不能直接安装，本轮没有手机安装实测。
+截图是历史界面参考，部分文案可能早于当前版本。深度处理建议与可重复的验收步骤见 [AI_HANDOFF.md](AI_HANDOFF.md)。

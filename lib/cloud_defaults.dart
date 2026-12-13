@@ -1,5 +1,10 @@
-const defaultCloudServer =
+const previousCloudServer =
     'https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111';
+const defaultCloudServer =
+    'https://[2409:8a55:867:1671:3e15:c2ff:fec2:ba]:44111';
+
+String resolveCloudServer(String value) =>
+    value == previousCloudServer ? defaultCloudServer : value;
 const bootstrapCertificate = r'''-----BEGIN CERTIFICATE-----
 MIIELjCCApagAwIBAgIUSuOr5BZGdhRBDDT7WOWc2vvhN80wDQYJKoZIhvcNAQEL
 BQAwFTETMBEGA1UEAwwKamlkZS1jbG91ZDAeFw0yNjEyMTAxNTU3MjFaFw0yNzEy

@@ -10,6 +10,7 @@ import 'task_effects.dart';
 import 'local_reminders.dart';
 import 'cloud_controller.dart';
 import 'connection_page.dart';
+import 'android_background.dart';
 
 const blue = Color(0xFF2854D8);
 const priorityColors = [
@@ -27,6 +28,7 @@ Future<void> main() async {
   final cloud = CloudController(store);
   await cloud.initialize();
   runApp(JideApp(store: store, cloud: cloud));
+  unawaited(initializeBackgroundPolling());
 }
 
 class JideApp extends StatelessWidget {
@@ -97,13 +99,23 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final cancelTimers = <String, Timer>{};
   final cancelCommits = <String, VoidCallback>{};
   final quick = TextEditingController(), search = TextEditingController();
-  Timer? timer;
+  Timer? timer, deviceRefresh;
   TaskStore get store => widget.store;
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.cloud?.addListener(cloudChanged);
+    store.addListener(storeChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final granted = await LocalReminderService.instance
+          .ensureStartupPermission();
+      if (!mounted) return;
+      if (!granted && LocalReminderService.instance.supported) {
+        message('通知未开启，无法收到任务提醒；可在设置中授权');
+      }
+      await refreshDeviceState();
+    });
     timer = Timer.periodic(const Duration(seconds: 30), (_) {
       store.tickRecurrences(DateTime.now());
       LocalReminderService.instance.synchronize(store.tasks, store.settings);
@@ -113,18 +125,45 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      store.tickRecurrences(DateTime.now());
-      LocalReminderService.instance.synchronize(store.tasks, store.settings);
-      if (store.settings.autoSync) widget.cloud?.sync();
-      setState(() {});
-    }
+    widget.cloud?.setForeground(state == AppLifecycleState.resumed);
+    if (state == AppLifecycleState.resumed) unawaited(refreshDeviceState());
+  }
+
+  Future<void> refreshDeviceState() async {
+    await store.reload();
+    if (!mounted) return;
+    store.tickRecurrences(DateTime.now());
+    await LocalReminderService.instance.refreshPermissionStatus();
+    await widget.cloud?.pollAiJobs();
+    if (store.settings.autoSync) await widget.cloud?.sync();
+    if (!mounted) return;
+    await LocalReminderService.instance.synchronize(
+      store.tasks,
+      store.settings,
+    );
+    await updateHomeWidget(store);
+    if (mounted) setState(() {});
+  }
+
+  void storeChanged() {
+    deviceRefresh?.cancel();
+    deviceRefresh = Timer(const Duration(milliseconds: 350), () async {
+      if (!mounted) return;
+      await store.flush();
+      await LocalReminderService.instance.synchronize(
+        store.tasks,
+        store.settings,
+      );
+      await updateHomeWidget(store);
+    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.cloud?.removeListener(cloudChanged);
+    store.removeListener(storeChanged);
+    deviceRefresh?.cancel();
     timer?.cancel();
     for (final timer in cancelTimers.values) {
       timer.cancel();
@@ -656,7 +695,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final t = result.task;
       message(
         result.fallback ??
-            (t.due == null
+            (result.pendingAI
+                ? '已保存，云端 AI 正在识别，完成后会自动更新'
+                : t.due == null
                 ? '已保存，尚未设置截止时间'
                 : '${result.usedAI ? 'AI 已识别并保存' : '已保存'}，截止${dateText(t.due)}'),
       );

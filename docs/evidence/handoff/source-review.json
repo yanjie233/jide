@@ -1,0 +1,51 @@
+{
+  "passed": false,
+  "security_concerns": [],
+  "logic_errors": [
+    {
+      "id": "JIDE-H001",
+      "severity": "P1",
+      "location": "lib/state_repository.dart:189",
+      "reason": "较大游标优先会撤销清空 syncMeta，换服务器或断开连接后恢复旧 cursor / records / lastSync。",
+      "evidence": "当前 mergeState 内存复现旧 cursor=17，切换新地址并清空 syncMeta 后仍为 17。"
+    },
+    {
+      "id": "JIDE-H002",
+      "severity": "P1",
+      "location": "lib/cloud_controller.dart:582",
+      "reason": "空队列轮询 finally 仍通知 synced 监听者，主页重建并取消提醒，逾期计划 now+5s 在每2s轮询下持续后移。",
+      "evidence": "三次空队列调用触发三次主页 synced 条件；第0/2/4s重建后首条计划为第5/7/9s，尚未作真机通知实测。"
+    },
+    {
+      "id": "JIDE-H003",
+      "severity": "P2",
+      "location": "lib/domain.dart:415",
+      "reason": "reload 会替换后台已修改的 Task 对象，settle/snooze 等仍修改旧引用，操作未作用于当前 tasks 或持久化。",
+      "evidence": "后台修改后 reload，再 settle 先前捕获对象，旧对象 done，当前与持久化仍 pending。"
+    },
+    {
+      "id": "JIDE-H004",
+      "severity": "P2",
+      "location": "lib/state_repository.dart:198",
+      "reason": "日志合并忽略删除，彻底删除任务时已过滤日志被 current 重新加入。",
+      "evidence": "tasks 删除后为空，旧创建日志仍在 merged logs。"
+    }
+  ],
+  "suggestions": [
+    {
+      "location": "server/app.py:546",
+      "reason": "当前单 worker 可用；多worker恢复依赖进程内活动索引，需跨进程执行租约后才支持扩容。"
+    },
+    {
+      "location": "android/app/build.gradle.kts:44",
+      "reason": "固定排除非arm64 JNI而目标映射仍接受其他ABI；需要显式限制或根据目标生成过滤。"
+    }
+  ],
+  "summary": "独立静态与内存逻辑复审发现四处未修复问题；无有证据的密钥或shell注入阻塞。用于如实交接当前源码，不代表生产可发布验收通过。",
+  "provenance": {
+    "delegation_id": "deleg_4471f9f7",
+    "reviewed_head": "73d8d0a",
+    "review_date": "2026-12-13",
+    "scope": "Current working-tree business changes; no write/commit/production calls; default full tests not run by reviewer."
+  }
+}

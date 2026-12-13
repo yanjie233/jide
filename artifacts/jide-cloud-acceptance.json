@@ -1,21 +1,65 @@
 {
-  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.1.apk",
-  "bytes": 21133580,
-  "sha256": "e3d6dd51ce24a47721bb4f8dcd3ef16da3b1df85b6017523a889bd2f85a0e0ea",
-  "metadata": "package: name='top.yanjie233.jide' versionCode='3' versionName='0.2.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
-  "signing_certificate": "Signer #1 certificate SHA-256 digest: 0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
-  "notification_resource_present": true,
+  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.3.apk",
+  "bytes": 22404863,
+  "sha256": "b94bf53dbb0765a7109c9b766b8df5755a377c90ab512df2ffefdc16983bccc1",
+  "metadata": "package: name='top.yanjie233.jide' versionCode='5' versionName='0.2.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+  "signing_certificate_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
+  "same_certificate_as_0_2_1": true,
+  "same_certificate_as_0_2_2": true,
+  "signing_schemes": {
+    "v1_min_api_23": true,
+    "v2": true,
+    "v3": true
+  },
   "aot_libraries": [
     "lib/arm64-v8a/libapp.so"
   ],
-  "signing_schemes": [
-    "Verified using v1 scheme (JAR signing): false",
-    "Verified using v2 scheme (APK Signature Scheme v2): true",
-    "Verified using v3 scheme (APK Signature Scheme v3): true",
-    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
-    "Verified using v4 scheme (APK Signature Scheme v4): false"
-  ],
-  "download_url": "https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.1.apk",
-  "remote_sha256_matches": true,
-  "https_full_download_sha256_matches": true
+  "embedded_strings": {
+    "2409:8a55:867:1671:3e15:c2ff:fec2:ba": true,
+    "jide.ai.jobs.poll": true,
+    "@ Yanjie233": true
+  },
+  "flutter_tests_passed": 63,
+  "backend_tests_passed": 36,
+  "dart_analyze": "No issues found!",
+  "android_assemble_and_lint": "BUILD SUCCESSFUL in 3m 12s",
+  "android_lint_errors": 0,
+  "android_lint_warnings": 18,
+  "device_testing": false,
+  "download_url": "https://[2409:8a55:867:1671:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.3.apk",
+  "download_verification": "HTTPS full and range downloads verified against local SHA-256; TLS hostname and chain verified",
+  "downloaded_bytes": 22404863,
+  "download_seconds": 9.48,
+  "source_sha256_matches_deployed_server": "a7bd991904213c4c2cf8097785c96bec91ae7819cccd8a9a820fd38bac23b0f3",
+  "real_api_acceptance": {
+    "health": {
+      "ok": true,
+      "service": "jide-cloud",
+      "version": "0.2.2",
+      "protocol": 1
+    },
+    "admin_login_secure_cookie": true,
+    "ai_configured": true,
+    "pair_once_upload_download_idempotent": true,
+    "completion_propagated": true,
+    "deletion_propagated": true,
+    "async_post_202_seconds": 0.322,
+    "ai_terminal_status": "completed",
+    "real_upstream_ai_result_validated": true,
+    "ai_title": "取快递",
+    "durable_ai_terminal_idempotent_device_isolation": true,
+    "durable_job_id": "acceptance-a00fad1cf9a942bfaa725b0c4cdf60e2",
+    "retention_seconds": 604790,
+    "test_devices_revoked_read_back": true,
+    "logout_verified": true
+  },
+  "app_tls_async_ai_roundtrip": "passed; AI result applied to original task",
+  "additional_regression": "jobs from a previous server do not block AI results on the current server",
+  "security_scan": {
+    "added_lines_scanned": 3549,
+    "private_key_matches": 0,
+    "provider_token_matches": 0,
+    "dangerous_shell_matches": 0,
+    "hardcoded_secret_matches": 0
+  }
 }

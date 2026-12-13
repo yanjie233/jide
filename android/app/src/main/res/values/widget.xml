@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">记得 · 优先待办</string>
+    <string name="widget_description">显示待办总数和前三条优先任务，点击打开记得</string>
+    <string name="widget_brand">记得</string>
+    <string name="widget_count">%1$d 件待办</string>
+    <string name="widget_count_preview">待办清单</string>
+    <string name="widget_empty">没有待办，今天轻松一点</string>
+    <string name="widget_open_tasks">打开记得查看待办任务</string>
+    <string name="widget_open_to_update">点击打开记得，更新任务</string>
+    <string name="widget_updated">数据更新 %1$s · 点击打开</string>
+    <string name="widget_no_due">未设截止</string>
+    <string name="widget_urgent">紧急</string>
+    <string name="widget_important">重要</string>
+    <string name="widget_normal">普通</string>
+    <string name="widget_low">低优先</string>
+    <color name="widget_background">#FFFCFDFF</color>
+    <color name="widget_border">#FFE1E7F3</color>
+    <color name="widget_text">#FF19243C</color>
+    <color name="widget_secondary">#FF52627C</color>
+    <color name="widget_brand_color">#FF2854D8</color>
+    <color name="widget_pill_background">#FFF0F3FA</color>
+    <color name="widget_urgent">#FFB3261E</color>
+    <color name="widget_important">#FF8D4D00</color>
+    <color name="widget_normal">#FF2854D8</color>
+    <color name="widget_low">#FF52627C</color>
+</resources>

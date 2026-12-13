@@ -6,12 +6,19 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import 'ai_parser.dart';
+import 'async_ai_jobs.dart';
 import 'cloud_defaults.dart';
 import 'domain.dart';
 import 'network_client.dart';
 import 'sync_engine.dart';
 
 enum CloudStatus { synced, syncing, failed }
+
+class CloudRequestException extends FormatException {
+  final int statusCode;
+  const CloudRequestException(this.statusCode, String message) : super(message);
+  bool get retryable => statusCode == 429 || statusCode >= 500;
+}
 
 abstract class SecretVault {
   Future<String?> read(String key);
@@ -32,7 +39,13 @@ class QuickSaveResult {
   final Task task;
   final String? fallback;
   final bool usedAI;
-  const QuickSaveResult(this.task, {this.fallback, this.usedAI = false});
+  final bool pendingAI;
+  const QuickSaveResult(
+    this.task, {
+    this.fallback,
+    this.usedAI = false,
+    this.pendingAI = false,
+  });
 }
 
 class CloudController extends ChangeNotifier {
@@ -57,13 +70,15 @@ class CloudController extends ChangeNotifier {
       _busy = false;
   int _epoch = 0;
   bool _pairing = false;
-  Timer? _debounce, _poll;
+  bool _pollingAi = false;
+  bool _foreground = true;
+  Timer? _debounce, _poll, _aiPoll;
   String _observed = '';
   bool get paired => _token?.isNotEmpty == true;
   bool get hasAIKey => _aiKey?.isNotEmpty == true;
   String get server => store.settings.server.isEmpty
       ? defaultCloudServer
-      : store.settings.server;
+      : resolveCloudServer(store.settings.server);
   String get label => status == CloudStatus.synced
       ? '已同步'
       : status == CloudStatus.syncing
@@ -71,14 +86,14 @@ class CloudController extends ChangeNotifier {
       : '同步失败';
   String? get lastSync => store.syncMeta['lastSync'] as String?;
 
-  Future<void> initialize() async {
+  Future<void> initialize({bool startTimers = true}) async {
     if (_initialized) return;
     _initialized = true;
     try {
       final saved = await vault.read('cloud');
       if (saved != null) {
         final data = jsonDecode(saved) as Map;
-        if (data['server'] == server) {
+        if (resolveCloudServer(data['server'] as String? ?? '') == server) {
           _token = data['token'] as String?;
           deviceName = data['name'] as String?;
         }
@@ -90,11 +105,42 @@ class CloudController extends ChangeNotifier {
     }
     store.addListener(_changed);
     _observed = _signature();
-    _poll = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (store.settings.autoSync && paired && !_busy) unawaited(sync());
-    });
-    if (store.settings.autoSync && paired) unawaited(sync());
+    if (startTimers) {
+      _poll = Timer.periodic(const Duration(seconds: 30), (_) {
+        if (_foreground && store.settings.autoSync && paired && !_busy) {
+          unawaited(sync());
+        }
+      });
+      _aiPoll = Timer.periodic(const Duration(seconds: 2), (_) {
+        if (_foreground && paired) unawaited(pollAiJobs());
+      });
+      if (store.settings.autoSync && paired) unawaited(sync());
+    }
     if (!_disposed) notifyListeners();
+  }
+
+  Future<void> _refreshCredentials() async {
+    final saved = await vault.read('cloud');
+    final data = saved == null ? null : jsonDecode(saved) as Map;
+    final next =
+        data != null &&
+            resolveCloudServer(data['server'] as String? ?? '') == server
+        ? data['token'] as String?
+        : null;
+    _token = next;
+    deviceName = next == null ? null : data!['name'] as String?;
+  }
+
+  Future<bool> _credentialsStillMatch(String target, String? token) async {
+    if (_disposed || _pairing) return false;
+    await store.reload();
+    final saved = await vault.read('cloud');
+    final data = saved == null ? null : jsonDecode(saved) as Map;
+    return !_disposed &&
+        !_pairing &&
+        server == target &&
+        resolveCloudServer(data?['server'] as String? ?? '') == target &&
+        data?['token'] == token;
   }
 
   String _signature() => canonicalJson({
@@ -107,7 +153,7 @@ class CloudController extends ChangeNotifier {
     if (signature == _observed) return;
     _observed = signature;
     _debounce?.cancel();
-    if (paired && store.settings.autoSync) {
+    if (_foreground && paired && store.settings.autoSync) {
       status = CloudStatus.syncing;
       notifyListeners();
       _debounce = Timer(
@@ -127,30 +173,34 @@ class CloudController extends ChangeNotifier {
     String? token,
     String? baseUrl,
     Duration timeout = const Duration(seconds: 20),
+    bool get = false,
   }) async {
     final client = clientFactory();
     try {
-      final response = await client
-          .post(
-            apiEndpoint(baseUrl ?? server, path),
-            headers: {
-              'Content-Type': 'application/json',
-              if (token != null) 'Authorization': 'Bearer $token',
-            },
-            body: jsonEncode(body),
-          )
-          .timeout(timeout);
-      if (response.statusCode != 200) {
+      final uri = apiEndpoint(baseUrl ?? server, path);
+      final headers = {
+        'Content-Type': 'application/json',
+        if (token != null) 'Authorization': 'Bearer $token',
+      };
+      final response =
+          await (get
+                  ? client.get(uri, headers: headers)
+                  : client.post(uri, headers: headers, body: jsonEncode(body)))
+              .timeout(timeout);
+      if (response.statusCode != 200 && response.statusCode != 202) {
         if (response.statusCode == 401) {
-          throw const FormatException('设备未配对或凭据已失效，请重新配对');
+          throw const CloudRequestException(401, '设备未配对或凭据已失效，请重新配对');
         }
         if (response.statusCode == 409) {
-          throw const FormatException('云端版本已重置，请断开后重新配对');
+          throw const CloudRequestException(409, '云端版本已重置，请断开后重新配对');
         }
         if (response.statusCode == 429) {
-          throw const FormatException('请求过于频繁，请稍后重试');
+          throw const CloudRequestException(429, '请求过于频繁，请稍后重试');
         }
-        throw FormatException('服务器返回 HTTP ${response.statusCode}');
+        throw CloudRequestException(
+          response.statusCode,
+          '服务器返回 HTTP ${response.statusCode}',
+        );
       }
       if (response.bodyBytes.length > 24000000) {
         throw const FormatException('服务器响应过大');
@@ -173,7 +223,9 @@ class CloudController extends ChangeNotifier {
     final epoch = ++_epoch;
     _debounce?.cancel();
     final previous = server;
-    final target = baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
+    final target = resolveCloudServer(
+      baseUrl.trim().replaceFirst(RegExp(r'/+$'), ''),
+    );
     try {
       final result = await _post('/api/pair', {
         'code': code.trim(),
@@ -234,13 +286,24 @@ class CloudController extends ChangeNotifier {
       return;
     }
     _busy = true;
+    final lease = uid();
+    var locked = false;
     final epoch = _epoch;
-    final syncServer = server;
-    final syncToken = _token;
+    var syncServer = server;
+    String? syncToken;
     status = CloudStatus.syncing;
     error = null;
     notifyListeners();
     try {
+      if (store.repository.supported) {
+        locked = await store.repository.acquireLease('sync', lease);
+        if (!locked) return;
+        await store.reload();
+      }
+      await _refreshCredentials();
+      if (_disposed || _pairing || epoch != _epoch || !paired) return;
+      syncServer = server;
+      syncToken = _token;
       await store.persist();
       if (store.storageError != null) {
         throw const FormatException('本地保存失败，已暂停上传，请先导出备份');
@@ -254,7 +317,11 @@ class CloudController extends ChangeNotifier {
         token: syncToken,
         baseUrl: syncServer,
       );
-      if (_disposed || epoch != _epoch) return;
+      if (_disposed ||
+          epoch != _epoch ||
+          !await _credentialsStillMatch(syncServer, syncToken)) {
+        return;
+      }
       _applying = true;
       final copies = await engine.accept(response, sent);
       if (copies > 0) notice = '同步遇到冲突，已保留 $copies 个本地副本';
@@ -286,6 +353,7 @@ class CloudController extends ChangeNotifier {
         store.log('云端同步失败：$error');
       }
     } finally {
+      if (locked) await store.repository.releaseLease('sync', lease);
       _busy = false;
       _applying = false;
       if (!_disposed) notifyListeners();
@@ -305,6 +373,28 @@ class CloudController extends ChangeNotifier {
         task,
         fallback: mode == 'server' ? '云端尚未配对，已回退本地解析' : null,
       );
+    }
+    if (mode == 'server') {
+      final task = store.addQuick(text);
+      final jobId = 'ai-${uid()}';
+      final body = {
+        'request_id': jobId,
+        'text': text,
+        'now': localTimeIso(DateTime.now()),
+        'timeout_seconds': s.aiTimeoutSeconds,
+      };
+      await store.persist();
+      if (store.storageError != null) throw StateError('本地保存失败');
+      await store.putAiJob({
+        'job_id': jobId,
+        'task_id': task.id,
+        'fingerprint': taskFingerprint(task),
+        'server': server,
+        'created': DateTime.now().toIso8601String(),
+        'submitted': false,
+        'body': body,
+      });
+      return QuickSaveResult(task, pendingAI: true);
     }
     final now = DateTime.now();
     final client = clientFactory();
@@ -357,6 +447,150 @@ class CloudController extends ChangeNotifier {
     return QuickSaveResult(task, fallback: fallback, usedAI: result != null);
   }
 
+  void setForeground(bool value) {
+    _foreground = value;
+    if (!value) _debounce?.cancel();
+  }
+
+  Future<void> pollAiJobs() async {
+    if (_pollingAi || _pairing || _disposed || !paired) return;
+    _pollingAi = true;
+    final epoch = _epoch, lease = uid();
+    var target = server;
+    String? token;
+    var locked = false;
+    var applied = 0;
+    try {
+      if (store.repository.supported) {
+        locked = await store.repository.acquireLease('ai-poll', lease);
+        if (!locked) return;
+      }
+      await store.reload();
+      await _refreshCredentials();
+      if (_disposed || _pairing || epoch != _epoch || !paired) return;
+      target = server;
+      token = _token;
+      final jobs = (await store.readAiJobs())
+          .where(
+            (job) =>
+                resolveCloudServer(job['server'] as String? ?? '') == target,
+          )
+          .take(6)
+          .toList();
+      if (jobs.isEmpty) return;
+      for (var job in jobs) {
+        if (_disposed ||
+            _pairing ||
+            epoch != _epoch ||
+            !await _credentialsStillMatch(target, token)) {
+          return;
+        }
+        if (resolveCloudServer(job['server'] as String? ?? '') != target) {
+          continue;
+        }
+        final id = job['job_id'] as String;
+        final index = store.tasks.indexWhere((t) => t.id == job['task_id']);
+        if (index < 0 ||
+            taskFingerprint(store.tasks[index]) != job['fingerprint']) {
+          await store.removeAiJob(id);
+          continue;
+        }
+        final created = DateTime.tryParse(job['created'] as String? ?? '');
+        if (created == null || DateTime.now().difference(created).inDays >= 7) {
+          await _finishJob(job, 'AI 结果已过期，保留本地解析');
+          continue;
+        }
+        try {
+          if (job['submitted'] != true) {
+            final submitted = await _post(
+              '/api/ai/jobs',
+              Map<String, dynamic>.from(job['body'] as Map),
+              baseUrl: target,
+              token: token,
+              timeout: const Duration(seconds: 12),
+            );
+            if (_disposed ||
+                epoch != _epoch ||
+                !await _credentialsStillMatch(target, token)) {
+              return;
+            }
+            if (submitted['job_id'] != id) {
+              throw const FormatException('AI 作业标识无效');
+            }
+            job = {...job, 'submitted': true};
+            await store.putAiJob(job);
+          }
+          final response = await _post(
+            '/api/ai/jobs/${Uri.encodeComponent(id)}',
+            {},
+            get: true,
+            baseUrl: target,
+            token: token,
+            timeout: const Duration(seconds: 12),
+          );
+          if (_disposed ||
+              epoch != _epoch ||
+              !await _credentialsStillMatch(target, token)) {
+            return;
+          }
+          if (response['job_id'] != id) {
+            throw const FormatException('AI 作业标识无效');
+          }
+          await store.reload();
+          if (response['status'] == 'completed') {
+            final updated = applyAiJobResult(
+              store,
+              job['task_id'] as String,
+              job['fingerprint'] as String,
+              Map<String, dynamic>.from(response['result'] as Map),
+            );
+            if (updated) {
+              await store.persist();
+              if (store.storageError != null) throw StateError('AI 结果本地保存失败');
+              applied++;
+            }
+            await store.removeAiJob(id);
+          } else if (response['status'] == 'failed') {
+            final raw = response['error'];
+            final detail = raw is String
+                ? raw.substring(0, raw.length.clamp(0, 240))
+                : '服务器请求失败';
+            await _finishJob(job, 'AI 不可用（$detail），已保留本地解析');
+          } else if (response['status'] != 'running' &&
+              response['status'] != 'queued') {
+            throw const FormatException('AI 作业状态无效');
+          }
+        } on FormatException catch (e) {
+          if (epoch != _epoch ||
+              _disposed ||
+              !await _credentialsStillMatch(target, token)) {
+            return;
+          }
+          if (e is CloudRequestException && e.retryable) continue;
+          await _finishJob(job, 'AI 不可用（${e.message}），已保留本地解析');
+        } catch (_) {
+          // Offline/network failures leave the durable job ready for retry.
+        }
+      }
+      store.syncMeta['lastAiPoll'] = DateTime.now().toIso8601String();
+      await store.persist();
+      if (applied > 0) notice = 'AI 已识别并更新 $applied 条任务';
+      if (applied > 0 && store.settings.autoSync) await sync();
+    } finally {
+      if (locked) await store.repository.releaseLease('ai-poll', lease);
+      _pollingAi = false;
+      if (!_disposed) notifyListeners();
+    }
+  }
+
+  Future<void> _finishJob(Map<String, dynamic> job, String reason) async {
+    store.log(reason);
+    await store.persist();
+    if (store.storageError != null) return;
+    await store.removeAiJob(job['job_id'] as String);
+    notice = reason;
+  }
+
   @override
   void dispose() {
     _disposed = true;
@@ -364,6 +598,7 @@ class CloudController extends ChangeNotifier {
     store.removeListener(_changed);
     _debounce?.cancel();
     _poll?.cancel();
+    _aiPoll?.cancel();
     super.dispose();
   }
 }

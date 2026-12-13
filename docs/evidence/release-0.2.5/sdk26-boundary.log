@@ -1,0 +1,7 @@
+00:00 +0: loading /root/projects/jide/test/island_test.dart
+00:00 +0: snapshot carries current tasks and rules without completed tasks
+00:00 +1: Android 24 blocks test notifications and keeps root detection available
+00:06 +2: Android 25 blocks test notifications and keeps root detection available
+00:06 +3: Android 26 enables and routes ordinary and root test notification buttons
+00:08 +4: root is requested only from its explicit button and rejection stays visible
+00:09 +5: All tests passed!

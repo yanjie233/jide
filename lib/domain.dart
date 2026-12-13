@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'state_repository.dart';
+
 const priorities = ['紧急', '重要', '一般', '普通'];
 const defaultIntervals = [5, 10, 15, 30];
 const defaultSounds = [6, 4, 2, 2];
@@ -386,27 +388,70 @@ class TaskStore extends ChangeNotifier {
   List<String> logs = [];
   Map<String, dynamic> syncMeta = {};
   SharedPreferences? _prefs;
+  final StateRepository repository;
+  TaskStore({StateRepository? repository})
+    : repository = repository ?? StateRepository();
+  Map<String, dynamic> _base = {};
+  Map<String, dynamic> _scheduled = {};
+  Map<String, dynamic>? _failedBase;
   String? storageError;
   Future<void> _writes = Future.value();
+
+  Map<String, dynamic> _snapshot() => decodeState(
+    jsonEncode({
+      'schema': 1,
+      'tasks': tasks.map((t) => t.toJson()).toList(),
+      'settings': settings.toJson(),
+      'logs': logs,
+      'syncMeta': syncMeta,
+    }),
+  );
+
+  void _apply(Map<String, dynamic> data) {
+    final existing = {for (final task in tasks) task.id: task};
+    tasks = (data['tasks'] as List? ?? []).map((e) {
+      final raw = Map<String, dynamic>.from(e as Map);
+      final previous = existing[raw['id']];
+      return previous != null && sameState(previous.toJson(), raw)
+          ? previous
+          : Task.fromJson(raw);
+    }).toList();
+    settings = Settings.fromJson(
+      Map<String, dynamic>.from(data['settings'] as Map? ?? {}),
+    );
+    logs = (data['logs'] as List? ?? []).cast<String>();
+    syncMeta = Map<String, dynamic>.from(data['syncMeta'] as Map? ?? {});
+  }
+
   Future<void> load() async {
     try {
       _prefs = await SharedPreferences.getInstance();
       final raw = _prefs!.getString(storageKey);
-      if (raw != null) {
-        final data = jsonDecode(raw) as Map<String, dynamic>;
-        tasks = (data['tasks'] as List)
-            .map((e) => Task.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList();
-        settings = Settings.fromJson(
-          Map<String, dynamic>.from(data['settings'] as Map),
-        );
-        logs = (data['logs'] as List? ?? []).cast<String>();
-        syncMeta = Map<String, dynamic>.from(data['syncMeta'] as Map? ?? {});
+      var data = repository.supported ? await repository.read() : null;
+      if (data == null && raw != null) {
+        data = decodeState(raw);
+        if (repository.supported) data = await repository.save({}, data);
       }
+      if (data != null) _apply(data);
+      _base = _snapshot();
+      _scheduled = _base;
       tickRecurrences(DateTime.now());
     } catch (e) {
       storageError = '本地数据读取失败：$e';
     }
+    notifyListeners();
+  }
+
+  Future<void> reload() async {
+    if (!repository.supported) return;
+    await _writes;
+    final atRead = _failedBase ?? _base;
+    final data = await repository.read();
+    if (data == null || sameState(data, _base)) return;
+    final current = _snapshot();
+    _apply(mergeState(atRead, current, data));
+    _base = data;
+    _scheduled = _snapshot();
     notifyListeners();
   }
 
@@ -416,27 +461,70 @@ class TaskStore extends ChangeNotifier {
   }
 
   Future<void> persist() {
-    final snapshot = jsonEncode({
-      'schema': 1,
-      'tasks': tasks.map((t) => t.toJson()).toList(),
-      'settings': settings.toJson(),
-      'logs': logs,
-      'syncMeta': syncMeta,
-    });
+    final snapshot = _snapshot();
+    final previous = _scheduled;
+    _scheduled = snapshot;
     _writes = _writes.then((_) async {
+      final baseline = _failedBase ?? previous;
       try {
-        _prefs ??= await SharedPreferences.getInstance();
-        if (!await _prefs!.setString(storageKey, snapshot)) {
-          throw StateError('写入未完成');
+        if (repository.supported) {
+          final saved = await repository.save(baseline, snapshot);
+          final current = _snapshot();
+          if (!sameState(saved, snapshot)) {
+            _apply(mergeState(snapshot, current, saved));
+            if (sameState(_scheduled, snapshot)) _scheduled = _snapshot();
+            notifyListeners();
+          }
+          _base = saved;
+        } else {
+          _prefs ??= await SharedPreferences.getInstance();
+          if (!await _prefs!.setString(storageKey, jsonEncode(snapshot))) {
+            throw StateError('写入未完成');
+          }
+          _base = snapshot;
         }
+        _failedBase = null;
         storageError = null;
       } catch (e) {
+        _failedBase ??= baseline;
         storageError = '保存失败，请导出备份：$e';
         notifyListeners();
       }
     });
     notifyListeners();
     return _writes;
+  }
+
+  Future<void> flush() => _writes;
+
+  Future<List<Map<String, dynamic>>> readAiJobs() async {
+    if (repository.supported) return repository.readAiJobs();
+    _prefs ??= await SharedPreferences.getInstance();
+    final raw = _prefs!.getString('jide.ai.jobs.v1');
+    return raw == null
+        ? []
+        : (jsonDecode(raw) as List)
+              .map((e) => Map<String, dynamic>.from(e as Map))
+              .toList();
+  }
+
+  Future<void> putAiJob(Map<String, dynamic> job) async {
+    if (repository.supported) return repository.putAiJob(job);
+    final jobs = await readAiJobs();
+    jobs.removeWhere((e) => e['job_id'] == job['job_id']);
+    jobs.add(job);
+    if (!await _prefs!.setString('jide.ai.jobs.v1', jsonEncode(jobs))) {
+      throw StateError('AI 作业保存失败');
+    }
+  }
+
+  Future<void> removeAiJob(String id) async {
+    if (repository.supported) return repository.removeAiJob(id);
+    final jobs = await readAiJobs();
+    jobs.removeWhere((e) => e['job_id'] == id);
+    if (!await _prefs!.setString('jide.ai.jobs.v1', jsonEncode(jobs))) {
+      throw StateError('AI 作业更新失败');
+    }
   }
 
   List<Task> get pending {

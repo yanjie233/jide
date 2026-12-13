@@ -1,0 +1,2 @@
+# Preserve raw command output, including original progress-line whitespace.
+docs/evidence/**/*.log -whitespace

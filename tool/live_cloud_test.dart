@@ -24,7 +24,7 @@ class _LiveVault implements SecretVault {
 
 void main() {
   test(
-    'deployed HTTPS pairing, AI fallback, task roundtrip and deletion',
+    'deployed HTTPS pairing, asynchronous AI, task roundtrip and deletion',
     () async {
       final path = Platform.environment['JIDE_LIVE_PAIR'];
       if (path == null) return;
@@ -36,7 +36,7 @@ void main() {
       await store.load();
       store.settings.autoSync = false;
       final cloud = CloudController(store, vault: _LiveVault());
-      await cloud.initialize();
+      await cloud.initialize(startTimers: false);
       try {
         await cloud.pair(
           config['server'] as String,
@@ -45,8 +45,29 @@ void main() {
         );
         expect(cloud.paired, true);
         final result = await cloud.addQuick('明天9点取快递');
-        expect(result.fallback, contains('服务器尚未配置 AI'));
+        expect(result.pendingAI, isTrue);
         expect(result.task.title, '取快递');
+        for (
+          var attempt = 0;
+          attempt < 60 && (await store.readAiJobs()).isNotEmpty;
+          attempt++
+        ) {
+          await cloud.pollAiJobs();
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+        }
+        expect(await store.readAiJobs(), isEmpty);
+        final parsed = store.tasks.where((t) => t.id == result.task.id).single;
+        expect(parsed.title, isNotEmpty);
+        expect(store.tasks.where((t) => t.id == result.task.id), hasLength(1));
+        expect(cloud.notice, isNotNull);
+        final expectedTitle = parsed.title;
+        final recognized = parsed.events.any(
+          (event) => event['type'] == 'AI 识别完成',
+        );
+        // ignore: avoid_print
+        print(
+          'Deployed async AI result applied: $recognized; notice: ${cloud.notice}',
+        );
         await cloud.sync();
         expect(cloud.status, CloudStatus.synced, reason: cloud.error);
         final id = result.task.id;
@@ -55,15 +76,15 @@ void main() {
         await store.persist();
         await cloud.sync();
         expect(cloud.status, CloudStatus.synced, reason: cloud.error);
-        expect(store.tasks.single.id, id);
-        expect(store.tasks.single.title, '取快递');
-        store.deleteTask(store.tasks.single);
+        final restored = store.tasks.where((task) => task.id == id).single;
+        expect(restored.title, expectedTitle);
+        store.deleteTask(restored);
         await cloud.sync();
         expect(cloud.status, CloudStatus.synced, reason: cloud.error);
-        expect(store.tasks, isEmpty);
+        expect(store.tasks.where((task) => task.id == id), isEmpty);
         // ignore: avoid_print
         print(
-          'Verified actual App TLS client, pairing, local AI fallback, upload/download/deletion.',
+          'Verified actual App TLS client, pairing, asynchronous AI, upload/download/deletion.',
         );
       } finally {
         await cloud.disconnect();

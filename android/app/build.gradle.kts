@@ -23,6 +23,32 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = appVersion[1].toInt()
         versionName = appVersion[0]
+        ndk {
+            // Match dependency JNI libraries to the Flutter AOT targets.
+            val targetAbis = mapOf(
+                "android-arm" to "armeabi-v7a",
+                "android-arm64" to "arm64-v8a",
+                "android-x64" to "x86_64",
+            )
+            abiFilters.clear()
+            abiFilters.addAll(
+                providers.gradleProperty("target-platform").orElse("android-arm64")
+                    .get().split(",").map { targetAbis.getValue(it.trim()) },
+            )
+        }
+    }
+    packaging {
+        jniLibs {
+            // This delivery is for arm64 phones. Exclude transitive x86/32-bit JNI
+            // libraries too; Flutter's target-platform flag alone does not filter them.
+            excludes += setOf(
+                "**/armeabi-v7a/**",
+                "**/x86/**",
+                "**/x86_64/**",
+            )
+            // Android extracts native libs at install time.
+            useLegacyPackaging = true
+        }
     }
     signingConfigs.getByName("debug") {
         enableV1Signing = true

@@ -1,0 +1,204 @@
+{
+  "errors": 0,
+  "warnings": 18,
+  "issues": [
+    {
+      "id": "UnusedAttribute",
+      "severity": "Warning",
+      "message": "Attribute `targetCellWidth` is only used in API level 31 and higher (current min is 24)",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/xml/jide_widget_info.xml",
+          "line": "7"
+        }
+      ]
+    },
+    {
+      "id": "UnusedAttribute",
+      "severity": "Warning",
+      "message": "Attribute `targetCellHeight` is only used in API level 31 and higher (current min is 24)",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/xml/jide_widget_info.xml",
+          "line": "8"
+        }
+      ]
+    },
+    {
+      "id": "UnusedAttribute",
+      "severity": "Warning",
+      "message": "Attribute `previewLayout` is only used in API level 31 and higher (current min is 24)",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/xml/jide_widget_info.xml",
+          "line": "11"
+        }
+      ]
+    },
+    {
+      "id": "AndroidGradlePluginVersion",
+      "severity": "Warning",
+      "message": "A newer version of Gradle than 9.5.0 is available: 9.9.4",
+      "locations": [
+        {
+          "file": "android/gradle/wrapper/gradle-wrapper.properties",
+          "line": "5"
+        }
+      ]
+    },
+    {
+      "id": "DataExtractionRules",
+      "severity": "Warning",
+      "message": "The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher.",
+      "locations": [
+        {
+          "file": "android/app/src/main/AndroidManifest.xml",
+          "line": "8"
+        }
+      ]
+    },
+    {
+      "id": "ObsoleteSdkInt",
+      "severity": "Warning",
+      "message": "This folder configuration (`v21`) is unnecessary; `minSdkVersion` is 24. Merge all the resources in this folder into `drawable`.",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/drawable-v21",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "NestedWeights",
+      "severity": "Warning",
+      "message": "Nested weights are bad for performance",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/layout/jide_widget.xml",
+          "line": "51"
+        }
+      ]
+    },
+    {
+      "id": "UnusedResources",
+      "severity": "Warning",
+      "message": "The resource `R.color.notification_icon_bg_color` appears to be unused",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/values/colors.xml",
+          "line": "2"
+        }
+      ]
+    },
+    {
+      "id": "IconLauncherShape",
+      "severity": "Warning",
+      "message": "Launcher icons should not fill every pixel of their square region; see the design guide for details",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "IconLauncherShape",
+      "severity": "Warning",
+      "message": "Launcher icons should not fill every pixel of their square region; see the design guide for details",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "IconLauncherShape",
+      "severity": "Warning",
+      "message": "Launcher icons should not fill every pixel of their square region; see the design guide for details",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "IconLauncherShape",
+      "severity": "Warning",
+      "message": "Launcher icons should not fill every pixel of their square region; see the design guide for details",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "IconLauncherShape",
+      "severity": "Warning",
+      "message": "Launcher icons should not fill every pixel of their square region; see the design guide for details",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "line": null
+        }
+      ]
+    },
+    {
+      "id": "SmallSp",
+      "severity": "Warning",
+      "message": "Avoid using sizes smaller than `11sp`: `10sp`",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/layout/jide_widget.xml",
+          "line": "78"
+        }
+      ]
+    },
+    {
+      "id": "SmallSp",
+      "severity": "Warning",
+      "message": "Avoid using sizes smaller than `11sp`: `10sp`",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/layout/jide_widget.xml",
+          "line": "123"
+        }
+      ]
+    },
+    {
+      "id": "SmallSp",
+      "severity": "Warning",
+      "message": "Avoid using sizes smaller than `11sp`: `10sp`",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/layout/jide_widget.xml",
+          "line": "168"
+        }
+      ]
+    },
+    {
+      "id": "SmallSp",
+      "severity": "Warning",
+      "message": "Avoid using sizes smaller than `11sp`: `10sp`",
+      "locations": [
+        {
+          "file": "android/app/src/main/res/layout/jide_widget.xml",
+          "line": "191"
+        }
+      ]
+    },
+    {
+      "id": "UseKtx",
+      "severity": "Warning",
+      "message": "Use the KTX extension function `String.toUri` instead?",
+      "locations": [
+        {
+          "file": "android/app/src/main/kotlin/top/yanjie233/jide/MainActivity.kt",
+          "line": "52"
+        }
+      ]
+    }
+  ]
+}

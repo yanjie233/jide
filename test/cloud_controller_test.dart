@@ -98,6 +98,75 @@ void main() {
     cloud.dispose();
   });
 
+  test('服务器 AI 异步返回立即保存，重启后拉取同一任务且不重复创建', () async {
+    final store = TaskStore();
+    await store.load();
+    store.settings.server = 'https://cloud.example';
+    store.settings.autoSync = false;
+    final vault = MemoryVault();
+    vault.values['cloud'] = jsonEncode({
+      'server': store.settings.server,
+      'token': 'device-secret-1234567890',
+    });
+    var completed = false;
+    var submits = 0;
+    String? jobId;
+    http.Client client() => MockClient((r) async {
+      if (r.method == 'POST' && r.url.path == '/api/ai/jobs') {
+        submits++;
+        jobId = (jsonDecode(r.body) as Map)['request_id'] as String;
+        return http.Response(
+          jsonEncode({'job_id': jobId, 'status': 'queued'}),
+          202,
+        );
+      }
+      return http.Response(
+        jsonEncode({
+          'job_id': jobId,
+          'status': completed ? 'completed' : 'running',
+          'result': completed
+              ? {
+                  'title': '识别后的任务',
+                  'priority': 1,
+                  'due': null,
+                  'anchor': '超市',
+                  'note': '',
+                  'repeat': '不重复',
+                }
+              : null,
+          'error': null,
+        }),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+    final cloud = CloudController(store, vault: vault, clientFactory: client);
+    await cloud.initialize();
+    final result = await cloud.addQuick('去超市买牛奶');
+    expect(result.pendingAI, true);
+    expect(store.tasks, hasLength(1));
+    final id = result.task.id;
+    await cloud.pollAiJobs();
+    cloud.dispose();
+    final restored = TaskStore();
+    await restored.load();
+    final restarted = CloudController(
+      restored,
+      vault: vault,
+      clientFactory: client,
+    );
+    completed = true;
+    await restarted.initialize(startTimers: false);
+    await restarted.pollAiJobs();
+    await restarted.pollAiJobs();
+    expect(restored.tasks, hasLength(1));
+    expect(restored.tasks.single.id, id);
+    expect(restored.tasks.single.title, '识别后的任务');
+    expect(await restored.readAiJobs(), isEmpty);
+    expect(submits, 1);
+    restarted.dispose();
+  });
+
   test('配对凭据写入安全存储，AI先本地落盘再同步，失败后手动重试', () async {
     final s = TaskStore();
     await s.load();
@@ -105,6 +174,7 @@ void main() {
     s.settings.autoSync = false;
     final vault = MemoryVault();
     var fail = false;
+    String? jobId;
     var syncCalls = 0;
     final cloud = CloudController(
       s,
@@ -116,15 +186,27 @@ void main() {
             200,
           );
         }
-        if (r.url.path == '/api/ai/parse') {
+        if (r.url.path == '/api/ai/jobs') {
+          jobId = (jsonDecode(r.body) as Map)['request_id'] as String;
+          return http.Response(
+            jsonEncode({'job_id': jobId, 'status': 'queued'}),
+            202,
+          );
+        }
+        if (r.url.path.startsWith('/api/ai/jobs/')) {
           return http.Response(
             jsonEncode({
-              'title': 'AI task',
-              'priority': 1,
-              'due': null,
-              'anchor': '',
-              'note': '',
-              'repeat': '不重复',
+              'job_id': jobId,
+              'status': 'completed',
+              'error': null,
+              'result': {
+                'title': 'AI task',
+                'priority': 1,
+                'due': null,
+                'anchor': '',
+                'note': '',
+                'repeat': '不重复',
+              },
             }),
             200,
             headers: {'content-type': 'application/json; charset=utf-8'},
@@ -161,7 +243,10 @@ void main() {
     expect(vault.values['cloud'], contains('device-secret'));
     expect(s.exportData(), isNot(contains('device-secret')));
     final result = await cloud.addQuick('some task');
-    expect(result.usedAI, true);
+    expect(result.pendingAI, true);
+    expect(s.tasks.single.title, 'some task');
+    await cloud.pollAiJobs();
+    expect(s.tasks.single.title, 'AI task');
     expect(syncCalls, 0);
     fail = true;
     await cloud.sync();
