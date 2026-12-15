@@ -1,5 +1,5 @@
 {
-  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.4.apk",
+  "apk": "/workspace/jide/artifacts/jide-cloud-0.2.4.apk",
   "bytes": 43024343,
   "sha256": "a39d1e406a168c4918a9d65d6e11509e652861ce411f57f0ec1de192fed143c2",
   "package": "top.yanjie233.jide",
@@ -30,7 +30,7 @@
   "lint_errors": 0,
   "lint_warnings": 18,
   "device": {
-    "apk": "/root/projects/jide/build/app/outputs/apk/release/app-release.apk",
+    "apk": "/workspace/jide/build/app/outputs/apk/release/app-release.apk",
     "sha256": "a39d1e406a168c4918a9d65d6e11509e652861ce411f57f0ec1de192fed143c2",
     "installed_sha256": "a39d1e406a168c4918a9d65d6e11509e652861ce411f57f0ec1de192fed143c2",
     "installed_apk_matches_delivery": true,
@@ -55,7 +55,7 @@
     "xiaomi_systemui_visual_island": "not tested: emulator is not Xiaomi",
     "magisk_kernelsu_grant_and_app_root_success": "not tested: emulator stock su only permits shell/root",
     "guest_security_policy_modified": false,
-    "evidence_directory": "/root/.hermes/cache/scratch/jide-island-device"
+    "evidence_directory": "/workspace/evidence-scratch/jide-island-device"
   },
   "manifest": {
     "plugin_components": [

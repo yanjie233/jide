@@ -15,6 +15,14 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "jide/glass")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "supported") {
+                    result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                } else {
+                    result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "jide/device")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

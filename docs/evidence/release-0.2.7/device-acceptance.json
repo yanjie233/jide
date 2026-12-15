@@ -1,0 +1,15 @@
+{
+  "package": "top.yanjie233.jide",
+  "version": "0.2.7+9",
+  "device": "sdk_gphone64_x86_64",
+  "android": "15",
+  "installed_sha256": "bbbfefd8a59f755e8a4c34d9aa282c4209fa0a3ce006e768db2bcede35bb1039",
+  "previous_version": "0.2.6+8",
+  "previous_release_sha256_matched": true,
+  "install_replace": "Performing Streamed Install\nSuccess",
+  "launch_status_ok": true,
+  "visible_test_tasks_before": 3,
+  "visible_test_tasks_after": 3,
+  "alive": true,
+  "crash_entries_since_upgrade": 0
+}

@@ -6,7 +6,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:jide/cloud_controller.dart';
 import 'package:jide/domain.dart';
-import 'package:jide/cloud_defaults.dart';
 import 'package:jide/state_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -260,14 +259,14 @@ void main() {
     },
   );
 
-  test('existing bootstrap pairing survives the observed IPv6 move', () async {
+  test('custom server pairing keeps its configured origin', () async {
     final store = TaskStore();
     await store.load();
-    store.settings.server = previousCloudServer;
+    store.settings.server = 'https://[2001:db8::1]:44111';
     store.settings.autoSync = false;
     final vault = Vault();
     vault.values['cloud'] = jsonEncode({
-      'server': previousCloudServer,
+      'server': store.settings.server,
       'token': 'original-device-token-12345',
     });
     final requests = <http.Request>[];
@@ -283,7 +282,7 @@ void main() {
     expect(cloud.paired, isTrue);
     await cloud.sync();
     expect(cloud.status, CloudStatus.synced);
-    expect(requests.single.url.host, Uri.parse(defaultCloudServer).host);
+    expect(requests.single.url.host, Uri.parse(store.settings.server).host);
     expect(
       requests.single.headers['Authorization'],
       'Bearer original-device-token-12345',

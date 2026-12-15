@@ -2,7 +2,15 @@ package top.yanjie233.jide.island
 
 import android.app.Activity
 import android.content.SharedPreferences
+import android.content.res.Configuration
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import android.os.Handler
 import android.os.Looper
 import android.view.ViewGroup
@@ -56,32 +64,65 @@ class IslandDetailsActivity : Activity() {
         if (rendered && renderedSignature == model?.signature) return
         rendered = true
         renderedSignature = model?.signature
-        val padding = (20 * resources.displayMetrics.density).toInt()
+        val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        fun tone(day: String, dark: String) = Color.parseColor(if (night) dark else day)
+        fun dp(n: Int) = (n * resources.displayMetrics.density + 0.5f).toInt()
+        val backgroundInk = tone("#F3F6FB", "#101623")
+        val paper = tone("#FFFFFF", "#1B2435")
+        val ink = tone("#16243C", "#F1F5FF")
+        val muted = tone("#53647D", "#B1BFD6")
+        val accent = tone("#2854D8", "#A9C3FF")
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(padding, padding, padding, padding)
+            setPadding(dp(16), dp(18), dp(16), dp(24))
         }
-        fun label(value: String, size: Float, selectable: Boolean = false) = TextView(this).apply {
+        fun label(value: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
             text = value
             textSize = size
-            setPadding(0, padding / 3, 0, padding / 3)
-            setTextIsSelectable(selectable)
+            setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+            setLineSpacing(dp(2).toFloat(), 1f)
+            setPadding(0, dp(3), 0, dp(3))
         }
+        fun block(gap: Int) = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(gap) }
         content.addView(label(model?.let { getString(R.string.island_details_count, it.tasks.size) }
-            ?: getString(R.string.island_details_title), 24f))
+            ?: getString(R.string.island_details_title), 26f, ink, true))
         if (model == null) {
-            content.addView(label(getString(R.string.island_details_empty), 16f))
+            content.addView(label(getString(R.string.island_details_empty), 16f, muted))
         } else {
-            content.addView(label(model.detail, 14f))
-            model.lines.forEach { content.addView(label(it, 18f, selectable = true)) }
+            content.addView(label(model.detail, 14f, muted))
+            val time = SimpleDateFormat("MM-dd HH:mm", Locale.CHINA)
+            model.tasks.forEach { task ->
+                val card = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(16), dp(10), dp(16), dp(10))
+                    background = GradientDrawable().apply {
+                        setColor(paper)
+                        cornerRadius = dp(16).toFloat()
+                    }
+                }
+                val dueInk = if (task.due <= System.currentTimeMillis()) tone("#B62D45", "#FF9CAB") else accent
+                card.addView(label(time.format(Date(task.due)), 14f, dueInk, true))
+                card.addView(label(task.title, 18f, ink).apply { setTextIsSelectable(true) })
+                content.addView(card, block(10))
+            }
         }
         content.addView(Button(this).apply {
             text = getString(R.string.island_open_app)
+            textSize = 16f
+            minHeight = dp(48)
+            backgroundTintList = ColorStateList.valueOf(accent)
+            setTextColor(tone("#FFFFFF", "#082460"))
             setOnClickListener {
                 packageManager.getLaunchIntentForPackage(packageName)?.let { startActivity(it) }
             }
-        })
+        }, block(16))
         setContentView(ScrollView(this).apply {
+            setBackgroundColor(backgroundInk)
+            fitsSystemWindows = true
+            isFillViewport = true
             addView(content, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         })
     }

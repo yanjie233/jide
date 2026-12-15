@@ -1,6 +1,6 @@
 {
   "version": "0.2.5+7",
-  "apk": "/root/projects/jide/artifacts/jide-cloud-0.2.5-arm64.apk",
+  "apk": "/workspace/jide/artifacts/jide-cloud-0.2.5-arm64.apk",
   "sha256": "a75744679c00558ff996827da6b71063f881fe448a25368f3cd54b50d12c0e89",
   "installed_sha256": "a75744679c00558ff996827da6b71063f881fe448a25368f3cd54b50d12c0e89",
   "installed_apk_matches_delivery": true,
@@ -29,5 +29,5 @@
   "xiaomi_systemui_visual_island": "not tested: emulator is not Xiaomi",
   "magisk_kernelsu_grant_and_app_root_success": "not tested: emulator stock su only permits shell/root",
   "guest_security_policy_modified": false,
-  "evidence_directory": "/root/.hermes/cache/scratch/jide-island-device-025"
+  "evidence_directory": "/workspace/evidence-scratch/jide-island-device-025"
 }

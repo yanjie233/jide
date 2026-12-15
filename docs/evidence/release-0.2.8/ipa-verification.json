@@ -1,0 +1,80 @@
+{
+  "path": "jide-ios-0.2.8-unsigned.ipa",
+  "size": 8587966,
+  "sha256": "3bac469b8d0cfdb51de48220f7cf4f7dd4becf173e1fa3b4357fa73931eca03e",
+  "file_type": "IOS/iPadOS IPA file containing Runner.app/UT\\011 Zip archive data, at least v1.0 to extract, compression method=store",
+  "zip_ok": true,
+  "entry_count": 96,
+  "apps": [
+    "Runner.app"
+  ],
+  "has_embedded_profile": false,
+  "extensions": [],
+  "frameworks": [
+    "Payload/Runner.app/Frameworks/App.framework/",
+    "Payload/Runner.app/Frameworks/Flutter.framework/",
+    "Payload/Runner.app/Frameworks/objective_c.framework/"
+  ],
+  "dylibs": [],
+  "bundles": [
+    "flutter_local_notifications_flutter_local_notifications.bundle",
+    "flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle",
+    "flutter_timezone_flutter_timezone.bundle",
+    "shared_preferences_foundation_shared_preferences_foundation.bundle",
+    "sqflite_darwin_sqflite_darwin.bundle",
+    "workmanager_apple_workmanager_apple.bundle"
+  ],
+  "bundle_id": "top.yanjie233.jide",
+  "executable": "Runner",
+  "short_version": "0.2.8",
+  "build_version": "10",
+  "min_os": "15.0",
+  "device_family": [
+    1,
+    2
+  ],
+  "sdk": "iphoneos26.5",
+  "platform": "iphoneos",
+  "signature_entitlements": null,
+  "signature_note": "no LC_CODE_SIGNATURE found",
+  "groups_in_signature": null,
+  "has_application_identifier": false,
+  "extension_details": {},
+  "display_name": "记得",
+  "binaries": [
+    {
+      "file": "Runner",
+      "arch": "arm64",
+      "platform": "iphoneos",
+      "mode": "0o755"
+    },
+    {
+      "file": "Frameworks/objective_c.framework/objective_c",
+      "arch": "arm64",
+      "platform": "iphoneos",
+      "mode": "0o755"
+    },
+    {
+      "file": "Frameworks/Flutter.framework/Flutter",
+      "arch": "arm64",
+      "platform": "iphoneos",
+      "mode": "0o755"
+    },
+    {
+      "file": "Frameworks/App.framework/App",
+      "arch": "arm64",
+      "platform": "iphoneos",
+      "mode": "0o755"
+    }
+  ],
+  "aot_labels": [
+    "清空搜索",
+    "查看全部待办",
+    "云端未配对",
+    "按优先级催办",
+    "截止与提醒",
+    "记得 0.2.8+10"
+  ],
+  "icon_verified": true,
+  "matches_macos_build_sha256": true
+}

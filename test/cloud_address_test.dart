@@ -2,39 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jide/cloud_defaults.dart';
 
 void main() {
-  test('内置服务地址跟随本次IPv6变化且不改自定义站点', () {
-    expect(
-      defaultCloudServer,
-      'https://[2409:8a55:860:4f11:3e15:c2ff:fec2:ba]:44111',
-    );
-    expect(
-      resolveCloudServer(
-        'https://[2409:8a55:867:1671:3e15:c2ff:fec2:ba]:44111',
-      ),
-      defaultCloudServer,
-    );
-    expect(
-      resolveCloudServer('https://custom.example:44111'),
-      'https://custom.example:44111',
-    );
+  test('公开发行版不预设云端服务', () {
+    expect(defaultCloudServer, isEmpty);
+    expect(resolveCloudServer(''), isEmpty);
   });
 
-  test('only the known bootstrap service address follows its IPv6 change', () {
-    expect(
-      resolveCloudServer(
-        'https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111',
-      ),
-      defaultCloudServer,
-    );
-    expect(
-      resolveCloudServer('https://custom.example:44111'),
-      'https://custom.example:44111',
-    );
-    expect(
-      resolveCloudServer(
-        'https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44112',
-      ),
-      'https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44112',
-    );
+  test('保留用户配置的 HTTPS 站点，不自动改写目标', () {
+    for (final address in [
+      'https://cloud.example.com',
+      'https://cloud.example.com:44111',
+      'https://[2001:db8::1]:44111',
+    ]) {
+      expect(resolveCloudServer(address), address);
+    }
   });
 }

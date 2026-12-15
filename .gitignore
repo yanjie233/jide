@@ -76,6 +76,11 @@ artifacts/cloud-admin-*.png
 __pycache__/
 .pytest_cache/
 .venv/
+.local/
+artifacts/*.tar.gz
+artifacts/SHA256SUMS.txt
+artifacts/release-manifest.json
+artifacts/SERVER_DEPLOYMENT.md
 *.sqlite3*
 *.sqlite
 *.sqlite-*

@@ -1,0 +1,15 @@
+04:16 +179: All tests passed!
+Analyzing jide...                                               
+No issues found! (ran in 5.6s)
+00:00 +0: loading test/glass_navigation_test.dart
+00:00 +0: Android 玻璃导航支持点击和拖动，快录始终在键盘上方
+00:09 +1: TargetPlatform.iOS 深色大字下长列表末项可滚到浮栏上方并点开
+00:13 +2: TargetPlatform.android 深色大字下长列表末项可滚到浮栏上方并点开
+00:17 +3: 老系统保留原导航和快录
+00:18 +4: 原生玻璃覆盖操作栏且不拦截快录、搜索和详细录入
+00:21 +5: iOS 26 用系统标签栏，切换后保留待办草稿，拒绝越界索引
+00:22 +6: All tests passed!
+> Task :jide_island:testDebugUnitTest UP-TO-DATE
+> Task :app:lintRelease
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 17m 47s

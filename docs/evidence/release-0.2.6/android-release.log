@@ -48,8 +48,8 @@ Add android.sync.suppressAgpWarnings=DEPRECATED_DSL to the gradle.properties fil
 Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
 Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
 
-Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/root/projects/jide/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
-If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/root/projects/jide/android/build.gradle) by the ext.kotlin_version property.
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/workspace/jide/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/workspace/jide/android/build.gradle) by the ext.kotlin_version property.
 
 w: ⚠️ Deprecated 'org.jetbrains.kotlin.android' plugin usage
 The 'org.jetbrains.kotlin.android' plugin in project ':app' is no longer required for Kotlin support since AGP 9.0.
@@ -135,7 +135,7 @@ The 'org.jetbrains.kotlin.android' plugin in project ':workmanager_android' is n
 Solution: Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.
 See https://kotl.in/gradle/agp-built-in-kotlin for more details.
 
-WARNING: Your Android app project: app located at: /root/projects/jide/android/app/build.gradle.kts
+WARNING: Your Android app project: app located at: /workspace/jide/android/app/build.gradle.kts
 applies the Kotlin Gradle Plugin, which will cause build failures in future versions of Flutter.
 Please migrate your app to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers
 
@@ -678,8 +678,8 @@ Caught exception: Already watching path: /opt/flutter/packages/flutter_tools/gra
 > Task :app:lintAnalyzeRelease
 
 > Task :app:lintReportRelease
-Wrote HTML report to file:///root/projects/jide/build/app/reports/lint-results-release.html
-Wrote SARIF report to file:///root/projects/jide/build/app/reports/lint-results-release.sarif
+Wrote HTML report to file:///workspace/jide/build/app/reports/lint-results-release.html
+Wrote SARIF report to file:///workspace/jide/build/app/reports/lint-results-release.sarif
 
 > Task :app:lintRelease
 > Task :app:convertShrunkResourcesToBinaryRelease UP-TO-DATE
@@ -691,7 +691,7 @@ Wrote SARIF report to file:///root/projects/jide/build/app/reports/lint-results-
 > Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleRelease
 
-[Incubating] Problems report is available at: file:///root/projects/jide/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///workspace/jide/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 

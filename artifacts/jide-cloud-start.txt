@@ -1,7 +1,7 @@
 记得 0.2.1+3 云同步版
 
-后台：https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111
-APK直链：https://[2409:8a55:864:d9d1:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.1.apk
+后台：https://[2001:db8::1]:44111
+APK直链：https://[2001:db8::1]:44111/downloads/jide-cloud-0.2.1.apk
 已校验直链全量下载与本地包的 SHA-256 一致。
 管理员密码：使用你指定的密码（不在文件中记录）。
 

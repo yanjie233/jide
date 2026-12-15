@@ -1,0 +1,4 @@
+360 360 {'width': 360, 'mode': 'light', 'body': 'rgb(243, 246, 251)', 'hidden': True, 'buttons': 0} page_errors 0
+1280 1280 {'width': 1280, 'mode': 'light', 'body': 'rgb(243, 246, 251)', 'hidden': True, 'buttons': 0} page_errors 0
+320 320 {'width': 320, 'mode': 'dark', 'body': 'rgb(16, 22, 35)', 'hidden': True, 'buttons': 0} page_errors 0
+1024 1024 {'width': 1024, 'mode': 'dark', 'body': 'rgb(16, 22, 35)', 'hidden': True, 'buttons': 0} page_errors 0

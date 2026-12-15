@@ -1,7 +1,4 @@
-"""Build complete, versioned source archives from Git's tracked working tree.
-
-Run after staging new files. No network calls or production data are required.
-"""
+"""Build complete and server-only source archives from a reviewed index."""
 from __future__ import annotations
 
 import argparse
@@ -30,6 +27,8 @@ BLOCKED_SUFFIXES = {
 }
 REQUIRED = {
     'README.md', 'AI_HANDOFF.md', 'AGENTS.md', 'pubspec.yaml', 'pubspec.lock',
+    'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'docs/SERVER_DEPLOYMENT.md',
+    'server/manage.py', 'server/requirements.lock.txt', 'assets/licenses/Glasmio.txt',
     'lib/main.dart', 'server/app.py', 'server/requirements.txt',
     'server/tests/test_api.py', 'assets/branding/jide-mark.png',
     'packages/jide_island/lib/jide_island.dart',
@@ -37,6 +36,15 @@ REQUIRED = {
     'android/gradlew', 'android/gradle/wrapper/gradle-wrapper.jar',
     'ios/Runner/Info.plist', 'web/index.html', '.github/workflows/build.yml',
     'docs/ARCHITECTURE.md', 'docs/DEVELOPMENT.md', 'test/island_test.dart',
+}
+RELEASE_NAMES = {
+    'jide-android-0.2.9-beta.1-arm64.apk',
+    'jide-ios-0.2.9-beta.1-unsigned.ipa',
+    'jide-source-0.2.9-beta.1.zip',
+    'jide-server-0.2.9-beta.1.zip',
+    'jide-source-0.2.9-beta.1.manifest.json',
+    'jide-server-0.2.9-beta.1.manifest.json',
+    'SHA256SUMS.txt', 'release-manifest.json', 'SERVER_DEPLOYMENT.md',
 }
 
 
@@ -70,7 +78,7 @@ def tracked_files() -> list[Path]:
     return paths
 
 
-def zip_entry(name: str, data: bytes, executable: bool = False) -> zipfile.ZipInfo:
+def zip_entry(name: str, executable: bool = False) -> zipfile.ZipInfo:
     entry = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
     entry.create_system = 3
     entry.compress_type = zipfile.ZIP_DEFLATED
@@ -78,64 +86,119 @@ def zip_entry(name: str, data: bytes, executable: bool = False) -> zipfile.ZipIn
     return entry
 
 
+def record_for(path: Path, display_name: str | None = None) -> dict:
+    data = path.read_bytes()
+    return {'name': display_name or path.name, 'bytes': len(data), 'sha256': sha256(data)}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--web', action='store_true', help='Also archive an existing build/web')
     parser.add_argument('--out', type=Path, default=ROOT / 'artifacts')
+    parser.add_argument('--apk', type=Path, help='Verified ARM64 APK for the final release bundle')
+    parser.add_argument('--ipa', type=Path, help='Verified unsigned device IPA for the final release bundle')
     args = parser.parse_args()
-    match = re.search(r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+(\d+)\s*$',
+    match = re.search(r'^version:\s*([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)\+(\d+)\s*$',
                       (ROOT / 'pubspec.yaml').read_text(), re.MULTILINE)
     if not match:
         raise ValueError('pubspec.yaml must define a numeric version name+code')
     version, code = match.groups()
+    if version != '0.2.9-beta.1' or code != '11':
+        raise ValueError('This release bundle targets exactly 0.2.9-beta.1+11')
     paths = tracked_files()
+    indexed = {p.relative_to(ROOT).as_posix(): p for p in paths}
     args.out.mkdir(parents=True, exist_ok=True)
-    package = args.out / f'jide-source-{version}.zip'
-    manifest = {
-        'version': version + '+' + code,
-        'selection': 'git ls-files; working tree bytes, including staged new files',
-        'files': [],
-    }
-    with zipfile.ZipFile(package, 'w') as archive:
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    client_manifest = {'version': version + '+' + code, 'commit': commit,
+                       'selection': 'Git indexed paths; packaged bytes are from working tree', 'files': []}
+    source_package = args.out / f'jide-source-{version}.zip'
+    with zipfile.ZipFile(source_package, 'w') as archive:
         for path in paths:
             name = path.relative_to(ROOT).as_posix()
             data = path.read_bytes()
-            archive.writestr(zip_entry('jide/' + name, data, bool(path.stat().st_mode & 0o111)), data)
-            manifest['files'].append({'path': name, 'bytes': len(data), 'sha256': sha256(data)})
-        encoded = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
-        archive.writestr(zip_entry('jide/SOURCE_MANIFEST.json', encoded), encoded)
-    with zipfile.ZipFile(package) as archive:
+            archive.writestr(zip_entry('jide/' + name, bool(path.stat().st_mode & 0o111)), data)
+            client_manifest['files'].append({'path': name, 'bytes': len(data), 'sha256': sha256(data)})
+        encoded = (json.dumps(client_manifest, ensure_ascii=False, indent=2) + '\n').encode()
+        archive.writestr(zip_entry('jide/SOURCE_MANIFEST.json'), encoded)
+    verify_archive(source_package, client_manifest, 'jide/')
+    (args.out / f'jide-source-{version}.manifest.json').write_bytes(encoded)
+
+    server_common = {
+        'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
+        'CONTRIBUTING.md', 'CHANGELOG.md', 'docs/RELEASING.md', 'docs/USER_GUIDE.md',
+        'docs/SERVER_DEPLOYMENT.md', 'docs/PRIVACY.md', 'docs/KNOWN_ISSUES.md',
+        'assets/licenses/Glasmio.txt',
+    }
+    server_paths = [p for p in paths if p.relative_to(ROOT).as_posix().startswith('server/')
+                    or p.relative_to(ROOT).as_posix() in server_common]
+    server_manifest = {'version': version, 'commit': commit,
+                       'selection': 'server/ plus required open-source legal and deployment documents',
+                       'files': []}
+    server_package = args.out / f'jide-server-{version}.zip'
+    with zipfile.ZipFile(server_package, 'w') as archive:
+        for path in server_paths:
+            name = path.relative_to(ROOT).as_posix()
+            data = path.read_bytes()
+            archive.writestr(zip_entry('jide-server/' + name, bool(path.stat().st_mode & 0o111)), data)
+            server_manifest['files'].append({'path': name, 'bytes': len(data), 'sha256': sha256(data)})
+        server_encoded = (json.dumps(server_manifest, ensure_ascii=False, indent=2) + '\n').encode()
+        archive.writestr(zip_entry('jide-server/SOURCE_MANIFEST.json'), server_encoded)
+    verify_archive(server_package, server_manifest, 'jide-server/')
+    (args.out / f'jide-server-{version}.manifest.json').write_bytes(server_encoded)
+
+    package_inputs = []
+    for source, expected, validate in [
+        (args.apk, 'jide-android-' + version + '-arm64.apk',
+         lambda p: p.suffix == '.apk' and p.is_file()),
+        (args.ipa, 'jide-ios-' + version + '-unsigned.ipa',
+         lambda p: p.suffix == '.ipa' and p.is_file()),
+    ]:
+        if source:
+            if not validate(source):
+                raise ValueError(f'Invalid release binary path: {source}')
+            package_inputs.append((expected, source.read_bytes()))
+    release_manifest = {
+        'version': version, 'client_build': int(code), 'server_version': version,
+        'protocol': 1, 'source_commit': commit,
+        'android_signing': 'local Android debug key; verify certificate before distribution',
+        'ios_signing': 'unsigned; signing is required before installation',
+        'files': [],
+    }
+    deliverables = [
+        (f'jide-source-{version}.zip', source_package.read_bytes()),
+        (f'jide-server-{version}.zip', server_package.read_bytes()),
+        (f'jide-source-{version}.manifest.json', (args.out / f'jide-source-{version}.manifest.json').read_bytes()),
+        (f'jide-server-{version}.manifest.json', (args.out / f'jide-server-{version}.manifest.json').read_bytes()),
+        ('SERVER_DEPLOYMENT.md', indexed['docs/SERVER_DEPLOYMENT.md'].read_bytes()),
+        *package_inputs,
+    ]
+    actual_names = {name for name, _ in deliverables}
+    if actual_names != RELEASE_NAMES - {'SHA256SUMS.txt', 'release-manifest.json'}:
+        raise ValueError(f'Release deliverables missing or unexpected: expected {sorted(RELEASE_NAMES - {"SHA256SUMS.txt", "release-manifest.json"})}, got {sorted(actual_names)}')
+    for name, data in deliverables:
+        (args.out / name).write_bytes(data)
+        release_manifest['files'].append({'name': name, 'bytes': len(data), 'sha256': sha256(data)})
+    (args.out / 'release-manifest.json').write_text(
+        json.dumps(release_manifest, ensure_ascii=False, indent=2) + '\n')
+    checksum_files = sorted([args.out / name for name in actual_names] + [args.out / 'release-manifest.json'])
+    (args.out / 'SHA256SUMS.txt').write_text(
+        ''.join(f'{sha256(path.read_bytes())}  {path.name}\n' for path in checksum_files))
+    for path in checksum_files + [args.out / 'SHA256SUMS.txt']:
+        print(json.dumps({'file': path.name, **record_for(path)}, ensure_ascii=False))
+    print(json.dumps({'source_files_verified': len(paths), 'server_files_verified': len(server_paths),
+                      'source_zip_integrity': 'passed', 'server_zip_integrity': 'passed'}, ensure_ascii=False))
+
+
+def verify_archive(path: Path, manifest: dict, prefix: str) -> None:
+    with zipfile.ZipFile(path) as archive:
         if archive.testzip() is not None:
-            raise ValueError('Source ZIP failed integrity verification')
-        for record in manifest['files']:
-            data = archive.read('jide/' + record['path'])
-            if len(data) != record['bytes'] or sha256(data) != record['sha256']:
-                raise ValueError('Archive bytes differ: ' + record['path'])
-    manifest_path = args.out / f'jide-source-{version}.manifest.json'
-    manifest_path.write_bytes(encoded)
-    outputs = [package, manifest_path]
-    if args.web:
-        web = ROOT / 'build/web'
-        if not (web / 'index.html').is_file():
-            raise ValueError('Build Web release before using --web')
-        web_package = args.out / f'jide-web-{version}.zip'
-        with zipfile.ZipFile(web_package, 'w') as archive:
-            for path in sorted(web.rglob('*')):
-                if path.is_symlink():
-                    raise ValueError('Symlink in Web output')
-                if path.is_file():
-                    data = path.read_bytes()
-                    archive.writestr(zip_entry(path.relative_to(web).as_posix(), data), data)
-        with zipfile.ZipFile(web_package) as archive:
-            if archive.testzip() is not None:
-                raise ValueError('Web ZIP failed integrity verification')
-        outputs.append(web_package)
-    checksum_path = args.out / f'jide-source-{version}.SHA256SUMS.txt'
-    checksum_path.write_text(''.join(f'{sha256(p.read_bytes())}  {p.name}\n' for p in outputs))
-    for path in outputs + [checksum_path]:
-        print(json.dumps({'file': str(path), 'bytes': path.stat().st_size,
-                          'sha256': sha256(path.read_bytes())}, ensure_ascii=False))
-    print(json.dumps({'source_files_verified': len(paths), 'zip_integrity': 'passed'}))
+            raise ValueError(f'ZIP integrity check failed: {path}')
+        expected = {prefix + item['path'] for item in manifest['files']} | {prefix + 'SOURCE_MANIFEST.json'}
+        if set(archive.namelist()) != expected:
+            raise ValueError(f'ZIP content differs from manifest: {path}')
+        for item in manifest['files']:
+            data = archive.read(prefix + item['path'])
+            if len(data) != item['bytes'] or sha256(data) != item['sha256']:
+                raise ValueError(f'Archive bytes differ: {item["path"]}')
 
 
 if __name__ == '__main__':

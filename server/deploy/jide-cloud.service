@@ -9,7 +9,7 @@ Group=jide-cloud
 WorkingDirectory=/opt/jide-cloud
 Environment=JIDE_CONFIG=/etc/jide-cloud/secrets.json
 Environment=JIDE_DB=/var/lib/jide-cloud/state.sqlite3
-ExecStart=/opt/jide-cloud-venv/bin/uvicorn server.app:production_app --factory --host 127.0.0.1 --port 44112 --proxy-headers --forwarded-allow-ips 127.0.0.1
+ExecStart=/opt/jide-cloud-venv/bin/uvicorn server.app:production_app --factory --host 127.0.0.1 --port 44112 --proxy-headers --forwarded-allow-ips 127.0.0.1 --workers 1
 Restart=always
 RestartSec=3
 NoNewPrivileges=true

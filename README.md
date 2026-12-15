@@ -1,109 +1,83 @@
 # 记得 · Jide
 
-**本地优先的中文任务与催办 App，支持个人自托管同步、AI 录入和 Android 系统集成。**
+**本地优先的中文待办与催办工具。** 先记下任务，再按需启用自托管同步和 AI 解析。
 
-@ Yanjie233 · 客户端 `0.2.6+8` · 服务端 `0.2.3` · 同步协议 `1`
+@ Yanjie233 · [GPL-3.0-only](LICENSE) · 测试版本 **0.2.9-beta.1**
 
-这是一个持续开发中的个人项目。Android 是目前主要的交付平台；iOS 保留工程与未签名构建流程，Web 可用于界面预览。**系统通知、后台调度、小组件和小米超级岛的实际效果需要分别验收。**
+项目仍在测试阶段。仓库目前保持私有，已按开源项目方式整理源码、许可证、贡献流程和发布资料；下载需要仓库访问权限。
 
-## 给接手的开发者或 AI
+## 下载与开始使用
 
-请先阅读 [AI_HANDOFF.md](AI_HANDOFF.md)：其中包含项目目标、模块入口、数据流、已知问题、建议的深入处理顺序和验收边界。
+前往 [Releases](https://github.com/yanjie233/jide/releases/tag/v0.2.9-beta.1) 获取同一版本的客户端和服务端：
 
-**0.2.6 新增**：小米超级岛单任务显示标题、多任务显示数量；展开卡片提供任务时间与标题及查看全部入口。快录输入框随键盘上移。本地解析支持中文、半小时、小数和组合相对时间，清理“提醒我”等指令词。云端可编辑解析提示词、恢复内置默认，兼容 GLM 的可选空字段及合法分钟精度时间，并提供具体脱敏错误。默认查看未来两小时内全部待办，范围可在设置中调整。
+- **Android**：`jide-android-0.2.9-beta.1-arm64.apk`，Android 7.0 / API 24 起，仅 ARM64。测试签名；升级前导出备份。
+- **iOS**：`jide-ios-0.2.9-beta.1-unsigned.ipa`，iOS 15 起，ARM64 设备包。**未签名，需要自行签名；尚未在真实 iPhone / iPad 安装验证。**
+- **服务端**：`jide-server-0.2.9-beta.1.zip`，包含 Python 服务、管理页面、部署模板和独立部署指南。
+- **完整源码**：`jide-source-0.2.9-beta.1.zip`，包含客户端、原生插件、服务端、测试、资源与构建脚本。包内清单可逐文件校验。
+- **校验**：`SHA256SUMS.txt` 及 `release-manifest.json` 记录附件大小、哈希和构建来源；源码包还内置 `SOURCE_MANIFEST.json`。
 
-0.2.5 交接时有四项复现缺陷；本版修复了空 AI 轮询触发提醒重建的 JIDE-H002。同步游标重置、reload 后旧任务引用、彻底删除后日志回流仍待处理，见 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+首次启动即可离线录入任务。发行版**没有预设公共服务器**，未配置云端时使用本地解析。需要多设备同步时，请先阅读 [服务端部署指南](docs/SERVER_DEPLOYMENT.md)，再在「设置 → 云端同步与 AI」填写自己的 HTTPS 地址和一次性配对码。
 
-- [AGENTS.md](AGENTS.md)：代码修改约定与必须保留的行为。
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：客户端、原生插件及服务端架构。
-- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)：工具链、构建、测试、源码打包和签名说明。
-- [docs/AI_REVIEW_PROMPT.md](docs/AI_REVIEW_PROMPT.md)：可以直接复制给其他 AI 的深度审查任务。
-- [docs/PRIVACY.md](docs/PRIVACY.md)：源码交接与私有材料边界。
-- [SELF-BUILD.md](SELF-BUILD.md)：当前交付与验收状态；[docs/evidence/](docs/evidence/) 保存可随源码取得的原始证据。
-- [server/README.md](server/README.md)：服务端配置、部署、接口及数据管理。
-- [IOS-BUILD.md](IOS-BUILD.md)：iOS 构建与签名限制。
+## 可以做什么
 
-仓库保持私有。未获仓库访问权限的 AI 应使用完整源码 ZIP；下载入口见仓库的 [Releases](https://github.com/yanjie233/jide/releases)。源码包包含客户端、后端、原生插件、资源、测试、文档和 CI 配置。
+- 用中文一句话记录任务，编辑截止时间、优先级、行动地点、备注和重复规则。
+- 本地提醒、稍后提醒、催办、右滑完成与撤销、搜索筛选和复盘。
+- 浅深色主题、键盘避让和浮动快录；JSON 导入导出不包含连接凭据。
+- 可选自托管同步：离线先保存，按 revision 同步变更、冲突副本和删除记录。
+- 可选 AI：使用服务端或手机内的 OpenAI 兼容配置。任务先落盘，合法结果更新同一任务；失败时保留本地内容。
+- Android 桌面组件、WorkManager 后台检查和小米焦点通知诊断。
+- 服务端管理页面：登录、生成配对码、撤销设备、AI 配置与测试、服务记录。
 
-## 已实现的功能
+所有配对设备共享**同一份个人任务空间**。服务端适合本人多设备使用，尚无多人账号或租户隔离。
 
-### 任务与本地数据
+## 平台能力
 
-- 中文一句话录入，详细编辑标题、行动锚点、备注、四级优先级、置顶和截止时间。
-- 单任务催办间隔、稍后提醒、改期、熔断、重复任务；支持每天、工作日、每周、每月和自定义天数。
-- 搜索筛选、历史记录、复盘、右滑完成与撤销、取消确认、深浅色主题。
-- JSON 备份导入导出。凭据不进入备份；Android 任务状态和待处理 AI 作业通过 SQLite 保存。
+**Android** 最低 API 24；测试 APK 仅 `arm64-v8a`。Android 12 起尝试 Glasmio 折射玻璃，渲染器不支持 Shader Filter 时使用模糊和高光；旧系统使用兼容界面。算法来源及修改说明见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-### 个人云端同步与 AI
+Android 的桌面组件、WorkManager、小米焦点通知与手动 Root 诊断为平台专用功能。普通和 Root 测试通知要求 API 26 起。Root 成功、通知提交成功、HyperOS 实际显示是不同结果；后者仍需要真机验证。
 
-- HTTPS 一次性配对，每台设备独立令牌；管理页可撤销设备。
-- 离线先保存，联网后同步任务、状态和删除；以 revision 检查冲突并保留冲突副本。
-- 前台本地变更约 700ms 后上传，约 30 秒检查远端；恢复前台时重新读取与同步。
-- AI 可使用服务器配置或 App 内 OpenAI 兼容接口，也可关闭。失败、超时或结果不合规则保留本地解析任务。
-- 云端 AI 使用持久化异步作业：先保存一条本地任务，再将结果更新至原 ID。用户编辑、完成或删除后，迟到结果不覆盖当前状态。
-- 后端提供管理员登录、配对与撤销、统计、服务记录、AI 设置与测试、可编辑中文任务提示词及恢复默认、修改管理员密码。
+**iOS** 最低 iOS 15，iOS 26 使用原生 `UIGlassEffect` 和 `UITabBar`，旧系统保留兼容路径。当前没有 iOS Widget、ActivityKit、APNs 或等同 Android 的后台调度；构建及签名见 [IOS-BUILD.md](IOS-BUILD.md)。
 
-所有配对设备属于**同一份个人任务空间**；当前没有多人账号或租户隔离模型。
+**Web** 可构建为界面预览；存储、TLS / CORS 和原生功能受浏览器限制。本次 Release 不提供 Web 安装包。
 
-### Android 系统集成
+## 文档导航
 
-- 首次启动申请通知权限，设置页展示系统授权状态与诊断入口。
-- WorkManager 在联网条件下定期处理 AI 作业与同步，系统允许的最短周期为 15 分钟，实际执行可能继续延迟。
-- 原生桌面小组件展示待办数、前三条任务及更新时间，支持点击打开与手动刷新。
-- 「设置 → 小米超级岛与 Root 测试」提供能力检测、普通焦点通知、手动 Root 检测与发送、清除和复制诊断日志。
-- 普通及 Root **测试通知要求 Android 8.0+**；Android 7 显示限制原因并保留 Root 检测。测试通知设置约 60 秒系统超时。
+- [使用指南](docs/USER_GUIDE.md)：本地任务、备份、配对和 AI 配置。
+- [服务端部署](docs/SERVER_DEPLOYMENT.md)：安装、HTTPS、启动、配对、备份、升级、回滚和排障。
+- [开发与构建](docs/DEVELOPMENT.md)：工具链、测试、Android / Web 构建、源码打包。
+- [架构](docs/ARCHITECTURE.md)：模块、持久化、同步协议和 AI 作业。
+- [iOS 构建](IOS-BUILD.md)：macOS 云编译、未签名 IPA 和自行签名。
+- [验证记录](SELF-BUILD.md) / [已知问题](docs/KNOWN_ISSUES.md)：实际证据与适用边界。
+- [贡献](CONTRIBUTING.md)、[安全反馈](SECURITY.md)、[隐私](docs/PRIVACY.md)、[更新记录](CHANGELOG.md)。
+- [AI 接手说明](AI_HANDOFF.md) 和 [协作约定](AGENTS.md)。
 
-Root 是用户点击后触发的本地诊断入口。`uid=0`、通知服务接受提交、HyperOS 实际显示超级岛是三个不同的结果，不能互相替代。
+## 开发快速开始
 
-## 本地开发
-
-当前已用工具链：Flutter `3.50.1`、Dart `3.14.0`、Java `21`、AGP `9.3.2`、Gradle `9.5.0`。Android 交付包 `minSdk 24 / targetSdk 36`，仅 `arm64-v8a`。
+需要 Flutter 3.50.1 / Dart 3.14.0。Android 还需 Java 21 和 Android SDK；服务端使用 Python 3.13。
 
 ```sh
 git clone https://github.com/yanjie233/jide.git
 cd jide
-flutter pub get
-flutter analyze
-flutter test
-flutter run
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub
+flutter test --no-pub
 ```
-
-服务端测试使用 Python 3.13，和 Flutter 测试相互独立：
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -r server/requirements.txt pytest
+.venv/bin/pip install -r server/requirements.lock.txt -r server/requirements-dev.txt
 .venv/bin/python -m pytest server/tests -q
+python3 tool/check_repository.py
 ```
 
-Android 原生测试、Release 和 lint 的完整命令，以及 Web / iOS 构建，见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。GitHub Actions 配置见 [.github/workflows/build.yml](.github/workflows/build.yml)。
+实际打包命令见 [开发文档](docs/DEVELOPMENT.md)。[GitHub Actions](.github/workflows/build.yml) 提供服务端检查、Android / Web 和 iOS 未签名设备构建，不自动部署服务器。
 
-## 自托管连接
+## 测试版边界
 
-1. 按 [服务端说明](server/README.md) 准备配置、SQLite 目录和 HTTPS。
-2. 登录管理页，生成一次性配对码。
-3. App「设置 → 云端同步与 AI」填写 HTTPS 地址、设备名称与配对码，点击连接。
-4. 按需配置服务器 AI 或 App 内 AI；未配置时本地录入仍可使用。
+当前仍有同步游标重置、后台更新后的旧任务引用、删除后日志回流问题，详见 [已知问题](docs/KNOWN_ISSUES.md)。测试通过不代表这些已知问题已修复。使用重要任务前请导出备份。
 
-代码保留 IPv6 bootstrap 地址和公开信任证书，入口在 [lib/cloud_defaults.dart](lib/cloud_defaults.dart)。0.2.6 已核验默认地址的 TLS 链、主机名和真实异步 AI 调用，证据仅代表当时状态；新部署应填写自己的 HTTPS 地址。TLS 客户端保留系统根、证书链和主机名校验。
+Android 0.2.8 已在 Android 15 模拟器完成覆盖升级、数据保留、底栏操作、输入保存和冷启动；该历史结果不替代本版验证。各版本的真实结果和未验证范围见 [SELF-BUILD.md](SELF-BUILD.md)。iOS 的编译、模拟器预览与真实设备安装分别记录。
 
-管理员密码、设备令牌、AI Key、数据库、TLS 私钥及 Android/iOS 签名材料均不属于源码。接手者需另行配置自己的测试环境。
+## 许可证
 
-## 验证范围与当前限制
-
-0.2.6 当前验证为 Flutter 167 项、后端 89 项、原生 30 项通过，analyze 无问题；Release lint 结果和交付包信息见 [SELF-BUILD.md](SELF-BUILD.md)。真实 App TLS 客户端与 GLM 异步解析已核验，本轮证据位于 `docs/evidence/release-0.2.6/`。
-
-0.2.5 交接的 [GitHub 云构建](https://github.com/yanjie233/jide/actions/runs/49049188827) 已全部通过：后端、Android/Web、iOS 未签名三个任务成功。实际构建提交、输出和产物哈希见 `docs/evidence/handoff/ci-build-success.json`。云端 APK 的 debug 签名与此前交付不同，保存在单独 CI 存档中，不能覆盖旧安装。
-
-`0.2.5+7` 的已交付 APK 已在 Android 15 userdebug 模拟器覆盖安装并核对安装文件哈希；普通与特权入口测试通知在后台分别于 `60.91s` 和 `61.34s` 后消失。普通通知的焦点参数、应用内 stock su 拒绝提示、特权通知提交、清除和诊断复制已验证。详细记录见 [SELF-BUILD.md](SELF-BUILD.md)。
-
-以下仍需继续处理或验证：
-
-- HyperOS 真机上的超级岛呈现、Magisk / KernelSU 的应用授权、Android 7 真机行为。
-- 厂商后台限制、长时间 WorkManager 调度、通知声音与震动偏好、小组件 Launcher 适配。
-- 正式 Android 固定签名：当前 Release 沿用 debug signing；不同机器或 Actions 生成的证书可能无法覆盖安装已交付 APK。
-- iOS 真机签名、权限与功能覆盖；当前没有 iOS Widget、ActivityKit、APNs 或小米云推送。
-- Web 的浏览器 TLS / CORS / 存储与原生能力限制，不能按 Android 能力承诺。
-- 后端当前只支持单个 uvicorn worker；AI 调度、扩容与运维需进一步审查。
-
-截图是历史界面参考，部分文案可能早于当前版本。深度处理建议与可重复的验收步骤见 [AI_HANDOFF.md](AI_HANDOFF.md)。
+自有源码使用 **GPL-3.0-only**，见 [LICENSE](LICENSE)。分发修改版本或二进制时，应向接收者提供完整对应源码和构建方法，并保留 [NOTICE](NOTICE) 与第三方许可证。项目不包含管理员配置、设备令牌、AI 密钥、个人数据库或签名私钥。

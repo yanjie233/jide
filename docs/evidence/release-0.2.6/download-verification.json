@@ -1,5 +1,5 @@
 {
-  "url": "https://[2409:8a55:860:4f11:3e15:c2ff:fec2:ba]:44111/downloads/jide-cloud-0.2.6-arm64.apk",
+  "url": "https://[2001:db8::1]:44111/downloads/jide-cloud-0.2.6-arm64.apk",
   "bytes": 11270457,
   "sha256": "fc6b9ca83c7bed04f9ca931f1c4efa5c6e452529cc67989a00a351eccdb0646d",
   "full_https_download_hash_matches": true,

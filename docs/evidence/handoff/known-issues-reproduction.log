@@ -1,4 +1,4 @@
-00:00 +0: loading /root/projects/jide/tool/diagnostics/known_issues_test.dart
+00:00 +0: loading /workspace/jide/tool/diagnostics/known_issues_test.dart
 00:00 +0: JIDE-H001 observe cursor restored after explicit sync reset
 {"issue":"JIDE-H001","expected_after_reset":{},"observed_after_reset":{"cursor":17,"records":{"old":{"rev":17}},"lastSync":"before"}}
 00:00 +1: JIDE-H002 observe empty poll callbacks and drifting reminder

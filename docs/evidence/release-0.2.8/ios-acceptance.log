@@ -1,0 +1,12 @@
+00:00 +0: loading test/glass_navigation_test.dart
+00:00 +0: test/glass_navigation_test.dart: 老系统保留原导航和快录
+00:14 +1: test/glass_navigation_test.dart: 原生玻璃覆盖操作栏且不拦截快录、搜索和详细录入
+00:21 +2: test/glass_navigation_test.dart: iOS 26 用系统标签栏，切换后保留待办草稿，拒绝越界索引
+00:24 +3: loading .dart_tool/jide_ios_dock_test.dart
+00:29 +3: .dart_tool/jide_ios_dock_test.dart: iOS 26 dock, last task and keyboard, dark and enlarged = false
+Last card bottom 682.0. Quick entry panel top 707.0.
+Save button bottom 562.0. Keyboard top 574.0.
+00:51 +4: .dart_tool/jide_ios_dock_test.dart: iOS 26 dock, last task and keyboard, dark and enlarged = true
+Last card bottom 565.0. Quick entry panel top 590.0.
+Save button bottom 456.0. Keyboard top 468.0.
+01:01 +5: All tests passed!

@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 from urllib.parse import urlparse
 
+from server import __version__
+
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
@@ -369,7 +371,7 @@ def create_app(db_path: str | Path, secret: dict) -> FastAPI:
 
     @app.get("/api/health")
     def health():
-        return {"ok": True, "service": "jide-cloud", "version": "0.2.3", "protocol": 1}
+        return {"ok": True, "service": "jide-cloud", "version": __version__, "protocol": 1}
 
     @app.post("/api/admin/login")
     def login(body: Login, request: Request, response: Response):

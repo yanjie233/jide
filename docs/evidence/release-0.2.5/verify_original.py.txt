@@ -8,11 +8,11 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-ADB = '/root/android/sdk/platform-tools/adb'
+ADB = '/opt/android-sdk/platform-tools/adb'
 SERIAL = 'emulator-5580'
 PACKAGE = 'top.yanjie233.jide'
 APK = Path(sys.argv[1])
-OUT = Path('/root/.hermes/cache/scratch/jide-island-device-025')
+OUT = Path('/workspace/evidence-scratch/jide-island-device-025')
 OUT.mkdir(parents=True, exist_ok=True)
 
 

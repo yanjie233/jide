@@ -1,7 +1,7 @@
 {
   "version": "0.2.5+7",
   "package": "top.yanjie233.jide",
-  "artifact": "/root/projects/jide/artifacts/jide-cloud-0.2.5-arm64.apk",
+  "artifact": "/workspace/jide/artifacts/jide-cloud-0.2.5-arm64.apk",
   "bytes": 11258518,
   "sha256": "a75744679c00558ff996827da6b71063f881fe448a25368f3cd54b50d12c0e89",
   "min_sdk": 24,
@@ -10,7 +10,7 @@
   ],
   "zip_integrity": "passed",
   "gradle_build": "passed",
-  "gradle_command": "CI=true ANDROID_HOME=/root/android/sdk ANDROID_SDK_ROOT=/root/android/sdk ./gradlew :jide_island:testDebugUnitTest :app:assembleRelease :app:lintRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon",
+  "gradle_command": "CI=true ANDROID_HOME=/opt/android-sdk ANDROID_SDK_ROOT=/opt/android-sdk ./gradlew :jide_island:testDebugUnitTest :app:assembleRelease :app:lintRelease -Ptarget-platform=android-arm64 -Pflutter.internal.agpVersion=9.3.2 -I ../tool/build-network.init.gradle --no-daemon",
   "full_flutter_regression_tests": 67,
   "island_module_tests_with_added_sdk26_boundary": 5,
   "native_tests": [
@@ -47,9 +47,9 @@
   ],
   "same_signing_certificate_as_previous_release": true,
   "evidence_logs": [
-    "/root/.hermes/cache/scratch/jide-island-api24-release.log",
-    "/root/.hermes/cache/scratch/jide-island-api24-regression.log",
-    "/root/.hermes/cache/scratch/jide-island-api26-boundary.log",
-    "/root/.hermes/cache/scratch/jide-island-api24-analyze.log"
+    "/workspace/evidence-scratch/jide-island-api24-release.log",
+    "/workspace/evidence-scratch/jide-island-api24-regression.log",
+    "/workspace/evidence-scratch/jide-island-api26-boundary.log",
+    "/workspace/evidence-scratch/jide-island-api24-analyze.log"
   ]
 }

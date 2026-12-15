@@ -4,7 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="11dp"
+    android:paddingBottom="10dp"
     android:background="@drawable/widget_background">
 
     <LinearLayout
@@ -12,20 +15,25 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="10dp">
+        android:layout_marginBottom="5dp">
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="@string/widget_brand"
             android:textStyle="bold"
-            android:textSize="20sp"
+            android:textSize="19sp"
             android:textColor="@color/widget_brand_color" />
         <TextView
             android:id="@+id/widget_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/widget_count_preview"
+            android:background="@drawable/widget_priority_background"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
             android:textSize="13sp"
             android:textColor="@color/widget_secondary" />
     </LinearLayout>
@@ -58,6 +66,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
                 android:textSize="15sp"
                 android:textColor="@color/widget_text" />
             <LinearLayout
@@ -75,7 +84,7 @@
                     android:paddingEnd="5dp"
                     android:paddingTop="1dp"
                     android:paddingBottom="1dp"
-                    android:textSize="10sp" />
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/widget_due_1"
                     android:layout_width="0dp"
@@ -103,6 +112,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
                 android:textSize="15sp"
                 android:textColor="@color/widget_text" />
             <LinearLayout
@@ -120,7 +130,7 @@
                     android:paddingEnd="5dp"
                     android:paddingTop="1dp"
                     android:paddingBottom="1dp"
-                    android:textSize="10sp" />
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/widget_due_2"
                     android:layout_width="0dp"
@@ -148,6 +158,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
                 android:textSize="15sp"
                 android:textColor="@color/widget_text" />
             <LinearLayout
@@ -165,7 +176,7 @@
                     android:paddingEnd="5dp"
                     android:paddingTop="1dp"
                     android:paddingBottom="1dp"
-                    android:textSize="10sp" />
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/widget_due_3"
                     android:layout_width="0dp"
@@ -184,10 +195,10 @@
         android:id="@+id/widget_updated"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:maxLines="1"
         android:ellipsize="end"
         android:text="@string/widget_open_to_update"
-        android:textSize="10sp"
+        android:textSize="11sp"
         android:textColor="@color/widget_secondary" />
 </LinearLayout>

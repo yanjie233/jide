@@ -1,4 +1,4 @@
-00:00 +0: loading /root/.hermes/cache/scratch/jide-live-async-026_test.dart
+00:00 +0: loading /workspace/evidence-scratch/jide-live-async-026_test.dart
 00:00 +0: 真实 App TLS 客户端核验 GLM 异步任务与中文相对时间
 {"actual_app_tls_verified":true,"async_ai_completed":true,"synthetic_text":"一个小时后提醒我买早餐","title":"买早餐","due_matches_now_plus_one_hour":true,"elapsed_ms":6212}
 00:06 +1: All tests passed!

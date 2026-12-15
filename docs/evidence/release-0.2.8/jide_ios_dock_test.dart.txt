@@ -1,0 +1,75 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jide/domain.dart';
+import 'package:jide/main.dart';
+import 'package:material_ui/material_ui.dart';
+import '../test/ios_glass_preview.dart' as preview;
+
+void main() {
+  for (final dark in [false, true]) {
+    testWidgets('iOS 26 dock, last task and keyboard, dark and enlarged = $dark', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = dark ? const Size(360, 768) : const Size(402, 874);
+      tester.view.padding = const FakeViewPadding(top: 59, bottom: 34);
+      tester.platformDispatcher.textScaleFactorTestValue = dark ? 1.45 : 1.0;
+      tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewInsets);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      const channel = MethodChannel('jide/glass');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async => true);
+      messenger.setMockMethodCallHandler(SystemChannels.platform_views, (call) async => null);
+      addTearDown(() {
+        messenger.setMockMethodCallHandler(channel, null);
+        messenger.setMockMethodCallHandler(SystemChannels.platform_views, null);
+      });
+      await preview.main();
+      await tester.pumpAndSettle();
+      final TaskStore store = tester.widget<JideApp>(find.byType(JideApp)).store;
+      final input = find.byKey(const Key('quickInput'));
+      final tabs = find.byWidgetPredicate((w) => w is UiKitView && w.viewType == 'jide/glass/tabs');
+      expect(tabs, findsOneWidget);
+      expect(store.pending, hasLength(8));
+      final scroll = find.byType(ListView).first;
+      await tester.fling(scroll, const Offset(0, -2600), 3600);
+      await tester.pumpAndSettle();
+      final last = find.byType(Dismissible).last;
+      expect(find.descendant(of: last, matching: find.text(store.pending.last.title)), findsOneWidget);
+      final glass = find.byWidgetPredicate((w) => w is UiKitView && w.viewType == 'jide/glass/pane').last;
+      final lastY = tester.getBottomLeft(last).dy;
+      final paneY = tester.getTopLeft(glass).dy;
+      debugPrint('Last card bottom $lastY. Quick entry panel top $paneY.');
+      expect(lastY, lessThan(paneY));
+      expect(Theme.of(tester.element(input)).brightness, dark ? Brightness.dark : Brightness.light);
+      await tester.tap(last.hitTestable());
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('关闭详情'), findsOneWidget);
+      await tester.tap(find.byTooltip('关闭详情'));
+      await tester.pumpAndSettle();
+      await tester.enterText(input, '核对行程');
+      tester.view.padding = const FakeViewPadding(top: 59);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await tester.pumpAndSettle();
+      expect(tabs, findsNothing);
+      final save = find.byKey(const Key('quickSave'));
+      final keyboardY = tester.view.physicalSize.height - tester.view.viewInsets.bottom;
+      debugPrint('Save button bottom ${tester.getBottomLeft(save).dy}. Keyboard top $keyboardY.');
+      expect(tester.getBottomLeft(save).dy, lessThan(keyboardY));
+      await tester.tap(save.hitTestable());
+      await tester.pumpAndSettle();
+      expect(store.pending.where((t) => t.title == '核对行程'), hasLength(1));
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
+      expect(tabs, findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+}

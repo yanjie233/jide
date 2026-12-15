@@ -157,8 +157,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(calls.where((c) => c.method.startsWith('root')), isEmpty);
       final root = find.byKey(const Key('islandRootCheck'));
-      await tester.scrollUntilVisible(root, 250);
-      await tester.tap(root);
+      await tester.scrollUntilVisible(root.hitTestable(), 200);
+      await tester.pumpAndSettle();
+      await tester.tap(root.hitTestable());
       await tester.pumpAndSettle();
       expect(calls.where((c) => c.method == 'rootCheck').length, 1);
       expect(find.text('root 未授权'), findsOneWidget);

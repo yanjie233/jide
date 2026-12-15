@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let csrf='',noticeTimer,defaultSystemPrompt='';
-function notice(text){$('notice').textContent=text;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,7000);}
+function notice(text,duration=7000){$('notice').textContent=text;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,duration);}
 async function api(path,method='GET',body){const headers={'Content-Type':'application/json'};if(csrf)headers['X-CSRF-Token']=csrf;const res=await fetch(path,{method,headers,credentials:'same-origin',body:body===undefined?undefined:JSON.stringify(body)});let data;try{data=await res.json();}catch{throw Error('服务器响应无效');}if(!res.ok){if(res.status===401)showLogin();let detail=data.detail;if(Array.isArray(detail))detail='请检查地址、模型、超时时间和提示词（最多 12000 字）';throw Error(typeof detail==='string'?detail:'请求失败，请重试');}return data;}
 function showLogin(){csrf='';$('login-view').hidden=false;$('dashboard').hidden=true;$('logout').hidden=true;$('connection').textContent='管理台';}
 function showDashboard(){$('login-view').hidden=true;$('dashboard').hidden=false;$('logout').hidden=false;$('connection').textContent='服务正常';}
@@ -11,7 +11,7 @@ async function refresh(){const data=await api('/api/admin/overview');for(const k
 async function loadAI(){const data=await api('/api/admin/ai');$('ai-enabled').checked=data.enabled;$('base-url').value=data.base_url;$('model').value=data.model;$('timeout').value=data.timeout_seconds;defaultSystemPrompt=data.default_system_prompt;$('system-prompt').value=data.system_prompt;$('api-key').value='';$('clear-key').checked=false;$('key-state').textContent=data.has_key?'已有密钥，留空保留':'尚未配置';$('ai-status').textContent=data.enabled?'已启用':'未启用';}
 $('login-form').addEventListener('submit',async event=>{event.preventDefault();$('login-error').textContent='';const button=event.submitter;button.disabled=true;try{const data=await api('/api/admin/login','POST',{password:$('password').value});csrf=data.csrf;$('password').value='';showDashboard();await Promise.all([refresh(),loadAI()]);}catch(e){$('login-error').textContent=e.message;}finally{button.disabled=false;}});
 $('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout','POST',{});showLogin();}catch(e){notice(e.message);}});
-$('refresh').addEventListener('click',()=>refresh().then(()=>notice('状态已刷新')).catch(e=>notice(e.message)));
+$('refresh').addEventListener('click',()=>refresh().then(()=>notice('状态已刷新',2000)).catch(e=>notice(e.message)));
 $('pair').addEventListener('click',async()=>{try{const data=await api('/api/admin/pairing','POST',{expires_hours:24});$('pair-code').textContent=data.code;$('pair-expiry').textContent='有效至 '+date(data.expires_at);$('pair-result').hidden=false;}catch(e){notice(e.message);}});
 $('copy-code').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('pair-code').textContent);notice('配对码已复制');}catch{notice('请长按配对码复制');}});
 $('reset-prompt').addEventListener('click',()=>{$('system-prompt').value=defaultSystemPrompt;notice('已恢复默认提示词，请保存 AI 配置');});

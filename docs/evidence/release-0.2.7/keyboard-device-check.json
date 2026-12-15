@@ -1,0 +1,19 @@
+{
+  "sha256": "bbbfefd8a59f755e8a4c34d9aa282c4209fa0a3ce006e768db2bcede35bb1039",
+  "keyboard_visible": true,
+  "input_bottom_px": 1493,
+  "save_bottom_px": 1493,
+  "keyboard_top_px": 1507,
+  "gap_px": 14,
+  "save_confirmed": true,
+  "cold_launch_ok": true,
+  "saved_task_survived_restart": true,
+  "priority_labels": [
+    "紧急",
+    "重要",
+    "一般",
+    "普通"
+  ],
+  "alive": true,
+  "crash_entries_since_upgrade": 0
+}

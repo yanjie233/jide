@@ -1,0 +1,15 @@
+{
+  "package": "top.yanjie233.jide",
+  "version": "0.2.8+10",
+  "previous_version": "0.2.7+9",
+  "previous_sha256": "bbbfefd8a59f755e8a4c34d9aa282c4209fa0a3ce006e768db2bcede35bb1039",
+  "device": "sdk_gphone64_x86_64",
+  "android": "15",
+  "installed_sha256": "1ebc2002d0791ce9f4e67bb9ea59b71311b9c7cd778a3f67c9e92720761385de",
+  "old_records_visible": 4,
+  "new_records_visible": 4,
+  "retained": true,
+  "launch_ok": true,
+  "alive": true,
+  "crashes": 0
+}

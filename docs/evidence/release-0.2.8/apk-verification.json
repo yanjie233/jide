@@ -1,0 +1,38 @@
+{
+  "file": "jide-cloud-0.2.8-arm64.apk",
+  "package": "top.yanjie233.jide",
+  "version": "0.2.8+10",
+  "bytes": 11331102,
+  "sha256": "1ebc2002d0791ce9f4e67bb9ea59b71311b9c7cd778a3f67c9e92720761385de",
+  "certificate_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
+  "matches_027": true,
+  "schemes": {
+    "1": true,
+    "2": true,
+    "3": true
+  },
+  "abis": [
+    "arm64-v8a"
+  ],
+  "source_files_checked": 86,
+  "aot_labels": [
+    "清空搜索",
+    "退出搜索",
+    "查看全部待办",
+    "按优先级催办",
+    "云端未配对",
+    "截止与提醒",
+    "记得 0.2.8+10"
+  ],
+  "glasmio_license": true,
+  "shader_bytes": 7528,
+  "native": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "flutter": 179,
+  "lint_warnings": 15,
+  "lint_errors": 0
+}

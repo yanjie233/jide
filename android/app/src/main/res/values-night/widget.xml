@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="widget_background">#FF172033</color>
-    <color name="widget_border">#FF33415D</color>
-    <color name="widget_text">#FFF2F5FC</color>
-    <color name="widget_secondary">#FFB7C3DA</color>
-    <color name="widget_brand_color">#FFAEC2FF</color>
-    <color name="widget_pill_background">#FF25324A</color>
-    <color name="widget_urgent">#FFFFB4AB</color>
-    <color name="widget_important">#FFFFC58F</color>
-    <color name="widget_normal">#FFAEC2FF</color>
-    <color name="widget_low">#FFB7C3DA</color>
+    <color name="jide_launch">#FF101623</color>
+    <color name="widget_background">#FF1B2435</color>
+    <color name="widget_border">#FF344158</color>
+    <color name="widget_text">#FFF1F5FF</color>
+    <color name="widget_secondary">#FFB1BFD6</color>
+    <color name="widget_brand_color">#FFA9C3FF</color>
+    <color name="widget_pill_background">#FF252F44</color>
+    <color name="widget_urgent">#FFFF9CAB</color>
+    <color name="widget_important">#FFFFC588</color>
+    <color name="widget_normal">#FF7BDBCA</color>
+    <color name="widget_low">#FFB8C8E1</color>
 </resources>

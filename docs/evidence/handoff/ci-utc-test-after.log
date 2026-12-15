@@ -11,7 +11,7 @@ Downloading packages...
 Got dependencies!
 8 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
-00:00 +0: loading /root/projects/jide/test/async_ai_jobs_test.dart
+00:00 +0: loading /workspace/jide/test/async_ai_jobs_test.dart
 00:00 +0: 后台 AI 结果只覆盖未被用户改动的占位任务
 00:00 +1: 后台 AI 返回迟到时不覆盖用户已编辑的任务
 00:00 +2: 桌面小组件只输出排序后的待办摘要，不带同步凭据

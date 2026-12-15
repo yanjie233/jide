@@ -7,7 +7,7 @@ android-web	Run flutter test	2026-12-13T00:58:10.3871402Z   JAVA_HOME_21_X64: /o
 android-web	Run flutter test	2026-12-13T00:58:10.3871736Z   ANDROID_HOME: /usr/local/lib/android/sdk
 android-web	Run flutter test	2026-12-13T00:58:10.3872044Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 android-web	Run flutter test	2026-12-13T00:58:10.3872358Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter
-android-web	Run flutter test	2026-12-13T00:58:10.3872669Z   PUB_CACHE: /home/runner/.pub-cache
+android-web	Run flutter test	2026-12-13T00:58:10.3872669Z   PUB_CACHE: /workspace/ci-user/.pub-cache
 android-web	Run flutter test	2026-12-13T00:58:10.3872908Z ##[endgroup]
 android-web	Run flutter test	2026-12-13T00:58:10.5717985Z Resolving dependencies...
 android-web	Run flutter test	2026-12-13T00:58:10.6447823Z Downloading packages...
@@ -31,7 +31,7 @@ android-web	Run flutter test	2026-12-13T00:58:10.6551427Z Got dependencies!
 android-web	Run flutter test	2026-12-13T00:58:10.6551929Z 16 packages have newer versions incompatible with dependency constraints.
 android-web	Run flutter test	2026-12-13T00:58:10.6552506Z Try `flutter pub outdated` for more information.
 android-web	Run flutter test	2026-12-13T00:58:13.4160234Z 
-android-web	Run flutter test	2026-12-13T00:58:19.8082582Z ##[group]❌ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 后台 AI 结果只覆盖未被用户改动的占位任务 (failed)
+android-web	Run flutter test	2026-12-13T00:58:19.8082582Z ##[group]❌ /workspace/jide/test/async_ai_jobs_test.dart: 后台 AI 结果只覆盖未被用户改动的占位任务 (failed)
 android-web	Run flutter test	2026-12-13T00:58:19.8087457Z Expected: DateTime:<2027-02-02 10:30:00.000>
 android-web	Run flutter test	2026-12-13T00:58:19.8087903Z   Actual: DateTime:<2027-02-02 02:30:00.000>
 android-web	Run flutter test	2026-12-13T00:58:19.8088161Z 
@@ -40,73 +40,73 @@ android-web	Run flutter test	2026-12-13T00:58:19.8090044Z package:flutter_test/s
 android-web	Run flutter test	2026-12-13T00:58:19.8090533Z test/async_ai_jobs_test.dart 32:5                   main.<fn>
 android-web	Run flutter test	2026-12-13T00:58:19.8091067Z ##[endgroup]
 android-web	Run flutter test	2026-12-13T00:58:19.8135194Z ##[group]✅ Passing tests
-android-web	Run flutter test	2026-12-13T00:58:19.8137488Z ✅ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 后台 AI 返回迟到时不覆盖用户已编辑的任务
-android-web	Run flutter test	2026-12-13T00:58:19.8164807Z ✅ /home/runner/work/jide/jide/test/async_ai_jobs_test.dart: 桌面小组件只输出排序后的待办摘要，不带同步凭据
-android-web	Run flutter test	2026-12-13T00:58:20.8606343Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 按截止时间和单任务间隔计划通知，并受单任务催办上限约束
-android-web	Run flutter test	2026-12-13T00:58:20.8623721Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 跳过已取消、已完成、熔断及已删除任务
-android-web	Run flutter test	2026-12-13T00:58:20.8658662Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 不在免打扰时段发送并把提醒推迟到静默结束
-android-web	Run flutter test	2026-12-13T00:58:20.8688825Z ✅ /home/runner/work/jide/jide/test/reminder_planner_test.dart: 总数不超过 iOS 本机通知中心保守上限并按时间优先
-android-web	Run flutter test	2026-12-13T00:58:21.9603598Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: HTTP 429 preserves the durable AI job for a later successful retry
-android-web	Run flutter test	2026-12-13T00:58:21.9699016Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: HTTP 503 preserves the durable AI job for a later successful retry
-android-web	Run flutter test	2026-12-13T00:58:22.0824318Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: another engine pairing a new server never reuses a cached old token
-android-web	Run flutter test	2026-12-13T00:58:22.0883395Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: saving again after disk failure retains the previously unsaved task
-android-web	Run flutter test	2026-12-13T00:58:22.1141347Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: jobs from a previous server do not block AI results on the current server
-android-web	Run flutter test	2026-12-13T00:58:22.1199831Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: existing bootstrap pairing survives the observed IPv6 move
-android-web	Run flutter test	2026-12-13T00:58:22.1440349Z ✅ /home/runner/work/jide/jide/test/cloud_reliability_test.dart: reload of metadata preserves unchanged task references used by open actions
-android-web	Run flutter test	2026-12-13T00:58:30.5076457Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 快录、编辑、顺延保留截止、滑动完成与撤销
-android-web	Run flutter test	2026-12-13T00:58:31.0521498Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 编辑器校验、复盘和设置在小屏正常，隐藏未接入入口
-android-web	Run flutter test	2026-12-13T00:58:31.1447301Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 实时展示按规则筛选、稍后提醒、完成与撤销
-android-web	Run flutter test	2026-12-13T00:58:31.2075943Z ✅ /home/runner/work/jide/jide/test/widget_test.dart: 深色大字体布局不溢出
-android-web	Run flutter test	2026-12-13T00:58:31.8305600Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: two engines save independent edits and durable jobs without dropping data
-android-web	Run flutter test	2026-12-13T00:58:31.8509775Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: transaction rejects AI result when user deleted original in another engine
-android-web	Run flutter test	2026-12-13T00:58:31.8897985Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: rapid UI writes retain the latest task state through transaction merging
-android-web	Run flutter test	2026-12-13T00:58:31.9015284Z ✅ /home/runner/work/jide/jide/test/state_repository_sqlite_test.dart: network lease is exclusive across engines and released only by owner
-android-web	Run flutter test	2026-12-13T00:58:32.3688812Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: independent foreground and background task edits merge without dropping either
-android-web	Run flutter test	2026-12-13T00:58:32.3707823Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: stale background AI result cannot resurrect a foreground deletion
-android-web	Run flutter test	2026-12-13T00:58:32.3737798Z ✅ /home/runner/work/jide/jide/test/state_repository_test.dart: stale sync response preserves a concurrent user edit and a remote copy
-android-web	Run flutter test	2026-12-13T00:58:32.8668838Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 同步后不重复上传，完成、删除、撤销都会成为后续变更
-android-web	Run flutter test	2026-12-13T00:58:32.8717602Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 网络请求期间的本地编辑保留，并在下一轮上传
-android-web	Run flutter test	2026-12-13T00:58:32.8756626Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 同步冲突期间继续编辑也保留云端与本地两个版本
-android-web	Run flutter test	2026-12-13T00:58:32.8845906Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 空轮询期间两端并发修改保留云端原任务和最新本地副本
-android-web	Run flutter test	2026-12-13T00:58:32.8896453Z ✅ /home/runner/work/jide/jide/test/sync_engine_test.dart: 云端冲突保留服务器版本并生成本地副本，无效响应不部分写入
-android-web	Run flutter test	2026-12-13T00:58:34.9022408Z ✅ /home/runner/work/jide/jide/test/device_settings_test.dart: settings show permission changes and launcher fallback on a small screen
-android-web	Run flutter test	2026-12-13T00:58:35.8961439Z ✅ /home/runner/work/jide/jide/test/island_test.dart: snapshot carries current tasks and rules without completed tasks
-android-web	Run flutter test	2026-12-13T00:58:36.5454773Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 24 blocks test notifications and keeps root detection available
-android-web	Run flutter test	2026-12-13T00:58:36.6374974Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 25 blocks test notifications and keeps root detection available
-android-web	Run flutter test	2026-12-13T00:58:36.8260893Z ✅ /home/runner/work/jide/jide/test/island_test.dart: Android 26 enables and routes ordinary and root test notification buttons
-android-web	Run flutter test	2026-12-13T00:58:36.9368520Z ✅ /home/runner/work/jide/jide/test/island_test.dart: root is requested only from its explicit button and rejection stays visible
-android-web	Run flutter test	2026-12-13T00:58:39.4686624Z ✅ /home/runner/work/jide/jide/test/cloud_ui_test.dart: 首页三态图标在搜索左侧，未配对可打开配置
-android-web	Run flutter test	2026-12-13T00:58:39.9729402Z ✅ /home/runner/work/jide/jide/test/cloud_ui_test.dart: 小屏配置AI与超时可保存并重载，不出现布局溢出
-android-web	Run flutter test	2026-12-13T00:58:40.6522853Z ✅ /home/runner/work/jide/jide/test/cloud_address_test.dart: only the known bootstrap service address follows its IPv6 change
-android-web	Run flutter test	2026-12-13T00:58:42.8087184Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 快录提示精简，加号打开录入，卡片无完成对勾且右滑完成可撤销
-android-web	Run flutter test	2026-12-13T00:58:43.1486298Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 无时间收进右侧筛选菜单，选择和返回全部可更新任务列表
-android-web	Run flutter test	2026-12-13T00:58:43.5223317Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 取消须确认，默认保留历史，先划去再移除
-android-web	Run flutter test	2026-12-13T00:58:43.9940120Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 取消不保留记录会彻底删除任务，重载也不出现
-android-web	Run flutter test	2026-12-13T00:58:44.3144830Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 首次有任务才展示右滑教程，关闭后持久化且不重复显示
-android-web	Run flutter test	2026-12-13T00:58:44.3255681Z ✅ /home/runner/work/jide/jide/test/task_actions_test.dart: 彻底删除周期实例不再从该实例生成，恢复快照可撤销删除
-android-web	Run flutter test	2026-12-13T00:58:45.0366823Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: OpenAI兼容接口返回严格任务格式并转换时区
-android-web	Run flutter test	2026-12-13T00:58:45.0387548Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: 不存在的AI日期和越界时间必须拒绝，闰日正常解析
-android-web	Run flutter test	2026-12-13T00:58:45.0706082Z ✅ /home/runner/work/jide/jide/test/ai_parser_test.dart: AI格式错误、HTTP失败、超时均返回错误供本地回退
-android-web	Run flutter test	2026-12-13T00:58:46.3593363Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: a missing request result cannot claim that blocked notifications are granted
-android-web	Run flutter test	2026-12-13T00:58:46.3628255Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: startup asks once after denial, including concurrent callers
-android-web	Run flutter test	2026-12-13T00:58:46.3647669Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: an existing system grant skips the startup permission dialog
-android-web	Run flutter test	2026-12-13T00:58:46.3664349Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: refresh reads changes made in the system settings without prompting
-android-web	Run flutter test	2026-12-13T00:58:46.3682128Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: system notification settings can be opened without requesting a grant
-android-web	Run flutter test	2026-12-13T00:58:46.3731617Z ✅ /home/runner/work/jide/jide/test/device_permissions_test.dart: AI completion notices respect the current system permission
-android-web	Run flutter test	2026-12-13T00:58:46.8777066Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 配对新服务器期间不会把旧设备令牌发给新地址
-android-web	Run flutter test	2026-12-13T00:58:46.8873010Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 服务器 AI 未配对时提示回退并保存本地
-android-web	Run flutter test	2026-12-13T00:58:46.9498558Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: AI失败/超时各保存一条本地任务，迟到响应不重复创建
-android-web	Run flutter test	2026-12-13T00:58:46.9708782Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 服务器 AI 异步返回立即保存，重启后拉取同一任务且不重复创建
-android-web	Run flutter test	2026-12-13T00:58:46.9901005Z ✅ /home/runner/work/jide/jide/test/cloud_controller_test.dart: 配对凭据写入安全存储，AI先本地落盘再同步，失败后手动重试
-android-web	Run flutter test	2026-12-13T00:58:47.4944684Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 中文时间、优先级、锚点和无时间输入
-android-web	Run flutter test	2026-12-13T00:58:47.5096198Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 顺延保留截止、改期更新提醒、保存后重载不丢任务
-android-web	Run flutter test	2026-12-13T00:58:47.5119945Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 排序为置顶、优先级、截止；空时间排在同级最后
-android-web	Run flutter test	2026-12-13T00:58:47.5140714Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 跨午夜静默区间
-android-web	Run flutter test	2026-12-13T00:58:47.5177672Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 工作日和月末重复计算
-android-web	Run flutter test	2026-12-13T00:58:47.5224065Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 周期生成不堆积历史且重复执行幂等
-android-web	Run flutter test	2026-12-13T00:58:47.5260890Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 未完成阻止下期，完成后生成，取消后终止重复
-android-web	Run flutter test	2026-12-13T00:58:47.5292378Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 无效备份不会部分修改现有数据
-android-web	Run flutter test	2026-12-13T00:58:47.5379193Z ✅ /home/runner/work/jide/jide/test/domain_test.dart: 备份重复导入不生成重复任务
+android-web	Run flutter test	2026-12-13T00:58:19.8137488Z ✅ /workspace/jide/test/async_ai_jobs_test.dart: 后台 AI 返回迟到时不覆盖用户已编辑的任务
+android-web	Run flutter test	2026-12-13T00:58:19.8164807Z ✅ /workspace/jide/test/async_ai_jobs_test.dart: 桌面小组件只输出排序后的待办摘要，不带同步凭据
+android-web	Run flutter test	2026-12-13T00:58:20.8606343Z ✅ /workspace/jide/test/reminder_planner_test.dart: 按截止时间和单任务间隔计划通知，并受单任务催办上限约束
+android-web	Run flutter test	2026-12-13T00:58:20.8623721Z ✅ /workspace/jide/test/reminder_planner_test.dart: 跳过已取消、已完成、熔断及已删除任务
+android-web	Run flutter test	2026-12-13T00:58:20.8658662Z ✅ /workspace/jide/test/reminder_planner_test.dart: 不在免打扰时段发送并把提醒推迟到静默结束
+android-web	Run flutter test	2026-12-13T00:58:20.8688825Z ✅ /workspace/jide/test/reminder_planner_test.dart: 总数不超过 iOS 本机通知中心保守上限并按时间优先
+android-web	Run flutter test	2026-12-13T00:58:21.9603598Z ✅ /workspace/jide/test/cloud_reliability_test.dart: HTTP 429 preserves the durable AI job for a later successful retry
+android-web	Run flutter test	2026-12-13T00:58:21.9699016Z ✅ /workspace/jide/test/cloud_reliability_test.dart: HTTP 503 preserves the durable AI job for a later successful retry
+android-web	Run flutter test	2026-12-13T00:58:22.0824318Z ✅ /workspace/jide/test/cloud_reliability_test.dart: another engine pairing a new server never reuses a cached old token
+android-web	Run flutter test	2026-12-13T00:58:22.0883395Z ✅ /workspace/jide/test/cloud_reliability_test.dart: saving again after disk failure retains the previously unsaved task
+android-web	Run flutter test	2026-12-13T00:58:22.1141347Z ✅ /workspace/jide/test/cloud_reliability_test.dart: jobs from a previous server do not block AI results on the current server
+android-web	Run flutter test	2026-12-13T00:58:22.1199831Z ✅ /workspace/jide/test/cloud_reliability_test.dart: existing bootstrap pairing survives the observed IPv6 move
+android-web	Run flutter test	2026-12-13T00:58:22.1440349Z ✅ /workspace/jide/test/cloud_reliability_test.dart: reload of metadata preserves unchanged task references used by open actions
+android-web	Run flutter test	2026-12-13T00:58:30.5076457Z ✅ /workspace/jide/test/widget_test.dart: 快录、编辑、顺延保留截止、滑动完成与撤销
+android-web	Run flutter test	2026-12-13T00:58:31.0521498Z ✅ /workspace/jide/test/widget_test.dart: 编辑器校验、复盘和设置在小屏正常，隐藏未接入入口
+android-web	Run flutter test	2026-12-13T00:58:31.1447301Z ✅ /workspace/jide/test/widget_test.dart: 实时展示按规则筛选、稍后提醒、完成与撤销
+android-web	Run flutter test	2026-12-13T00:58:31.2075943Z ✅ /workspace/jide/test/widget_test.dart: 深色大字体布局不溢出
+android-web	Run flutter test	2026-12-13T00:58:31.8305600Z ✅ /workspace/jide/test/state_repository_sqlite_test.dart: two engines save independent edits and durable jobs without dropping data
+android-web	Run flutter test	2026-12-13T00:58:31.8509775Z ✅ /workspace/jide/test/state_repository_sqlite_test.dart: transaction rejects AI result when user deleted original in another engine
+android-web	Run flutter test	2026-12-13T00:58:31.8897985Z ✅ /workspace/jide/test/state_repository_sqlite_test.dart: rapid UI writes retain the latest task state through transaction merging
+android-web	Run flutter test	2026-12-13T00:58:31.9015284Z ✅ /workspace/jide/test/state_repository_sqlite_test.dart: network lease is exclusive across engines and released only by owner
+android-web	Run flutter test	2026-12-13T00:58:32.3688812Z ✅ /workspace/jide/test/state_repository_test.dart: independent foreground and background task edits merge without dropping either
+android-web	Run flutter test	2026-12-13T00:58:32.3707823Z ✅ /workspace/jide/test/state_repository_test.dart: stale background AI result cannot resurrect a foreground deletion
+android-web	Run flutter test	2026-12-13T00:58:32.3737798Z ✅ /workspace/jide/test/state_repository_test.dart: stale sync response preserves a concurrent user edit and a remote copy
+android-web	Run flutter test	2026-12-13T00:58:32.8668838Z ✅ /workspace/jide/test/sync_engine_test.dart: 同步后不重复上传，完成、删除、撤销都会成为后续变更
+android-web	Run flutter test	2026-12-13T00:58:32.8717602Z ✅ /workspace/jide/test/sync_engine_test.dart: 网络请求期间的本地编辑保留，并在下一轮上传
+android-web	Run flutter test	2026-12-13T00:58:32.8756626Z ✅ /workspace/jide/test/sync_engine_test.dart: 同步冲突期间继续编辑也保留云端与本地两个版本
+android-web	Run flutter test	2026-12-13T00:58:32.8845906Z ✅ /workspace/jide/test/sync_engine_test.dart: 空轮询期间两端并发修改保留云端原任务和最新本地副本
+android-web	Run flutter test	2026-12-13T00:58:32.8896453Z ✅ /workspace/jide/test/sync_engine_test.dart: 云端冲突保留服务器版本并生成本地副本，无效响应不部分写入
+android-web	Run flutter test	2026-12-13T00:58:34.9022408Z ✅ /workspace/jide/test/device_settings_test.dart: settings show permission changes and launcher fallback on a small screen
+android-web	Run flutter test	2026-12-13T00:58:35.8961439Z ✅ /workspace/jide/test/island_test.dart: snapshot carries current tasks and rules without completed tasks
+android-web	Run flutter test	2026-12-13T00:58:36.5454773Z ✅ /workspace/jide/test/island_test.dart: Android 24 blocks test notifications and keeps root detection available
+android-web	Run flutter test	2026-12-13T00:58:36.6374974Z ✅ /workspace/jide/test/island_test.dart: Android 25 blocks test notifications and keeps root detection available
+android-web	Run flutter test	2026-12-13T00:58:36.8260893Z ✅ /workspace/jide/test/island_test.dart: Android 26 enables and routes ordinary and root test notification buttons
+android-web	Run flutter test	2026-12-13T00:58:36.9368520Z ✅ /workspace/jide/test/island_test.dart: root is requested only from its explicit button and rejection stays visible
+android-web	Run flutter test	2026-12-13T00:58:39.4686624Z ✅ /workspace/jide/test/cloud_ui_test.dart: 首页三态图标在搜索左侧，未配对可打开配置
+android-web	Run flutter test	2026-12-13T00:58:39.9729402Z ✅ /workspace/jide/test/cloud_ui_test.dart: 小屏配置AI与超时可保存并重载，不出现布局溢出
+android-web	Run flutter test	2026-12-13T00:58:40.6522853Z ✅ /workspace/jide/test/cloud_address_test.dart: only the known bootstrap service address follows its IPv6 change
+android-web	Run flutter test	2026-12-13T00:58:42.8087184Z ✅ /workspace/jide/test/task_actions_test.dart: 快录提示精简，加号打开录入，卡片无完成对勾且右滑完成可撤销
+android-web	Run flutter test	2026-12-13T00:58:43.1486298Z ✅ /workspace/jide/test/task_actions_test.dart: 无时间收进右侧筛选菜单，选择和返回全部可更新任务列表
+android-web	Run flutter test	2026-12-13T00:58:43.5223317Z ✅ /workspace/jide/test/task_actions_test.dart: 取消须确认，默认保留历史，先划去再移除
+android-web	Run flutter test	2026-12-13T00:58:43.9940120Z ✅ /workspace/jide/test/task_actions_test.dart: 取消不保留记录会彻底删除任务，重载也不出现
+android-web	Run flutter test	2026-12-13T00:58:44.3144830Z ✅ /workspace/jide/test/task_actions_test.dart: 首次有任务才展示右滑教程，关闭后持久化且不重复显示
+android-web	Run flutter test	2026-12-13T00:58:44.3255681Z ✅ /workspace/jide/test/task_actions_test.dart: 彻底删除周期实例不再从该实例生成，恢复快照可撤销删除
+android-web	Run flutter test	2026-12-13T00:58:45.0366823Z ✅ /workspace/jide/test/ai_parser_test.dart: OpenAI兼容接口返回严格任务格式并转换时区
+android-web	Run flutter test	2026-12-13T00:58:45.0387548Z ✅ /workspace/jide/test/ai_parser_test.dart: 不存在的AI日期和越界时间必须拒绝，闰日正常解析
+android-web	Run flutter test	2026-12-13T00:58:45.0706082Z ✅ /workspace/jide/test/ai_parser_test.dart: AI格式错误、HTTP失败、超时均返回错误供本地回退
+android-web	Run flutter test	2026-12-13T00:58:46.3593363Z ✅ /workspace/jide/test/device_permissions_test.dart: a missing request result cannot claim that blocked notifications are granted
+android-web	Run flutter test	2026-12-13T00:58:46.3628255Z ✅ /workspace/jide/test/device_permissions_test.dart: startup asks once after denial, including concurrent callers
+android-web	Run flutter test	2026-12-13T00:58:46.3647669Z ✅ /workspace/jide/test/device_permissions_test.dart: an existing system grant skips the startup permission dialog
+android-web	Run flutter test	2026-12-13T00:58:46.3664349Z ✅ /workspace/jide/test/device_permissions_test.dart: refresh reads changes made in the system settings without prompting
+android-web	Run flutter test	2026-12-13T00:58:46.3682128Z ✅ /workspace/jide/test/device_permissions_test.dart: system notification settings can be opened without requesting a grant
+android-web	Run flutter test	2026-12-13T00:58:46.3731617Z ✅ /workspace/jide/test/device_permissions_test.dart: AI completion notices respect the current system permission
+android-web	Run flutter test	2026-12-13T00:58:46.8777066Z ✅ /workspace/jide/test/cloud_controller_test.dart: 配对新服务器期间不会把旧设备令牌发给新地址
+android-web	Run flutter test	2026-12-13T00:58:46.8873010Z ✅ /workspace/jide/test/cloud_controller_test.dart: 服务器 AI 未配对时提示回退并保存本地
+android-web	Run flutter test	2026-12-13T00:58:46.9498558Z ✅ /workspace/jide/test/cloud_controller_test.dart: AI失败/超时各保存一条本地任务，迟到响应不重复创建
+android-web	Run flutter test	2026-12-13T00:58:46.9708782Z ✅ /workspace/jide/test/cloud_controller_test.dart: 服务器 AI 异步返回立即保存，重启后拉取同一任务且不重复创建
+android-web	Run flutter test	2026-12-13T00:58:46.9901005Z ✅ /workspace/jide/test/cloud_controller_test.dart: 配对凭据写入安全存储，AI先本地落盘再同步，失败后手动重试
+android-web	Run flutter test	2026-12-13T00:58:47.4944684Z ✅ /workspace/jide/test/domain_test.dart: 中文时间、优先级、锚点和无时间输入
+android-web	Run flutter test	2026-12-13T00:58:47.5096198Z ✅ /workspace/jide/test/domain_test.dart: 顺延保留截止、改期更新提醒、保存后重载不丢任务
+android-web	Run flutter test	2026-12-13T00:58:47.5119945Z ✅ /workspace/jide/test/domain_test.dart: 排序为置顶、优先级、截止；空时间排在同级最后
+android-web	Run flutter test	2026-12-13T00:58:47.5140714Z ✅ /workspace/jide/test/domain_test.dart: 跨午夜静默区间
+android-web	Run flutter test	2026-12-13T00:58:47.5177672Z ✅ /workspace/jide/test/domain_test.dart: 工作日和月末重复计算
+android-web	Run flutter test	2026-12-13T00:58:47.5224065Z ✅ /workspace/jide/test/domain_test.dart: 周期生成不堆积历史且重复执行幂等
+android-web	Run flutter test	2026-12-13T00:58:47.5260890Z ✅ /workspace/jide/test/domain_test.dart: 未完成阻止下期，完成后生成，取消后终止重复
+android-web	Run flutter test	2026-12-13T00:58:47.5292378Z ✅ /workspace/jide/test/domain_test.dart: 无效备份不会部分修改现有数据
+android-web	Run flutter test	2026-12-13T00:58:47.5379193Z ✅ /workspace/jide/test/domain_test.dart: 备份重复导入不生成重复任务
 android-web	Run flutter test	2026-12-13T00:58:47.5496934Z ##[endgroup]
 android-web	Run flutter test	2026-12-13T00:58:47.5497366Z 
 android-web	Run flutter test	2026-12-13T00:58:47.5520194Z ##[error]67 tests passed, 1 failed.

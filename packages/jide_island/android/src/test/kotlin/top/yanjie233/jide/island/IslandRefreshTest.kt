@@ -132,6 +132,20 @@ class IslandRefreshTest {
         }
     }
 
+    @Test fun detailsSeparateTimeFromSelectableTitlesAndKeepPunctuation() {
+        val title = "在南门 · 取件 · 记得带证件"
+        sync(listOf(task(1, title), task(2)))
+        val controller = Robolectric.buildActivity(IslandDetailsActivity::class.java).setup()
+        try {
+            val visible = text(controller.get().window.decorView)
+            assertTrue(visible.contains(title))
+            assertTrue(visible.contains("任务2"))
+            assertTrue(visible.any { Regex("\\d{2}-\\d{2} \\d{2}:\\d{2}").matches(it) })
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test fun openAllReadsEveryTaskFromSnapshotWithLongTextAndReflectsCancellation() {
         val title = "完整标题".repeat(30)
         sync((1..9).map { task(it, if (it == 9) title else "任务$it") })
