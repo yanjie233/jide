@@ -13,17 +13,26 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
-def test_source_and_server_archives_are_complete_and_verifiable(tmp_path):
+def test_source_only_preflight_builds_and_verifies_both_source_archives(tmp_path):
     result = subprocess.run([sys.executable, str(ROOT / "tool/package_delivery.py"), "--out", str(tmp_path)],
                             cwd=ROOT, capture_output=True, text=True)
-    assert result.returncode != 0
-    assert "--apk" in result.stderr or "Release deliverables missing" in result.stderr
+    assert result.returncode == 0, result.stderr
+    expected = {"jide-source-0.2.9-beta.1.zip", "jide-server-0.2.9-beta.1.zip",
+                "jide-source-0.2.9-beta.1.manifest.json", "jide-server-0.2.9-beta.1.manifest.json",
+                "SHA256SUMS.txt", "release-manifest.json", "SERVER_DEPLOYMENT.md"}
+    assert {path.name for path in tmp_path.iterdir()} == expected
+    preflight = json.loads((tmp_path / "release-manifest.json").read_text())
+    assert "not included" in preflight["stage"]
+    assert not module.RELEASE_NAMES.issubset({path.name for path in tmp_path.iterdir()})
+    checked = subprocess.run(["sha256sum", "-c", "SHA256SUMS.txt"], cwd=tmp_path,
+                             capture_output=True, text=True)
+    assert checked.returncode == 0, checked.stdout + checked.stderr
 
 
 def test_source_and_server_manifests_cover_each_archive(tmp_path):
     result = subprocess.run([sys.executable, str(ROOT / "tool/package_delivery.py"), "--out", str(tmp_path)],
                             cwd=ROOT, capture_output=True, text=True)
-    assert result.returncode != 0
+    assert result.returncode == 0, result.stderr
     for name in ["jide-source-0.2.9-beta.1.zip", "jide-server-0.2.9-beta.1.zip"]:
         path = tmp_path / name
         assert path.exists()

@@ -91,6 +91,21 @@ def record_for(path: Path, display_name: str | None = None) -> dict:
     return {'name': display_name or path.name, 'bytes': len(data), 'sha256': sha256(data)}
 
 
+def verify_checksums(checksum_path: Path, directory: Path) -> None:
+    entries = {}
+    for line in checksum_path.read_text().splitlines():
+        digest, separator, name = line.partition('  ')
+        if not separator or len(digest) != 64 or not re.fullmatch(r'[0-9a-f]{64}', digest):
+            raise ValueError(f'Invalid checksum line: {line}')
+        if Path(name).name != name or name in entries:
+            raise ValueError(f'Invalid or duplicate checksum path: {name}')
+        entries[name] = digest
+    for name, digest in entries.items():
+        path = directory / name
+        if not path.is_file() or sha256(path.read_bytes()) != digest:
+            raise ValueError(f'Checksum verification failed: {name}')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=ROOT / 'artifacts')
@@ -145,24 +160,42 @@ def main() -> None:
     verify_archive(server_package, server_manifest, 'jide-server/')
     (args.out / f'jide-server-{version}.manifest.json').write_bytes(server_encoded)
 
+    if args.apk is None and args.ipa is None:
+        source_only = [source_package, server_package,
+                       args.out / f'jide-source-{version}.manifest.json',
+                       args.out / f'jide-server-{version}.manifest.json']
+        deployment = args.out / 'SERVER_DEPLOYMENT.md'
+        deployment.write_bytes(indexed['docs/SERVER_DEPLOYMENT.md'].read_bytes())
+        source_only.append(deployment)
+        checksum_path = args.out / 'SHA256SUMS.txt'
+        checksum_path.write_text(''.join(
+            f'{sha256(path.read_bytes())}  {path.name}\n'
+            for path in sorted(source_only, key=lambda item: item.name)))
+        verify_checksums(checksum_path, args.out)
+        preflight = {
+            'version': version, 'client_build': int(code), 'server_version': version,
+            'protocol': 1, 'source_commit': commit,
+            'stage': 'source packages prepared; Android and iOS build artifacts are not included',
+            'files': [record_for(path) for path in source_only],
+            'checksum_file': checksum_path.name,
+        }
+        release_manifest_path = args.out / 'release-manifest.json'
+        release_manifest_path.write_text(json.dumps(preflight, ensure_ascii=False, indent=2) + '\n')
+        for path in source_only + [release_manifest_path, checksum_path]:
+            print(json.dumps({'file': path.name, **record_for(path)}, ensure_ascii=False))
+        print(json.dumps({'source_files_verified': len(paths), 'server_files_verified': len(server_paths),
+                          'source_zip_integrity': 'passed', 'server_zip_integrity': 'passed'}, ensure_ascii=False))
+        return
+    if args.apk is None or args.ipa is None:
+        raise ValueError('A full release bundle requires both --apk and --ipa')
     package_inputs = []
-    for source, expected, validate in [
-        (args.apk, 'jide-android-' + version + '-arm64.apk',
-         lambda p: p.suffix == '.apk' and p.is_file()),
-        (args.ipa, 'jide-ios-' + version + '-unsigned.ipa',
-         lambda p: p.suffix == '.ipa' and p.is_file()),
+    for source, expected in [
+        (args.apk, 'jide-android-' + version + '-arm64.apk'),
+        (args.ipa, 'jide-ios-' + version + '-unsigned.ipa'),
     ]:
-        if source:
-            if not validate(source):
-                raise ValueError(f'Invalid release binary path: {source}')
-            package_inputs.append((expected, source.read_bytes()))
-    release_manifest = {
-        'version': version, 'client_build': int(code), 'server_version': version,
-        'protocol': 1, 'source_commit': commit,
-        'android_signing': 'local Android debug key; verify certificate before distribution',
-        'ios_signing': 'unsigned; signing is required before installation',
-        'files': [],
-    }
+        if source.suffix not in {'.apk', '.ipa'} or not source.is_file():
+            raise ValueError(f'Invalid release binary path: {source}')
+        package_inputs.append((expected, source.read_bytes()))
     deliverables = [
         (f'jide-source-{version}.zip', source_package.read_bytes()),
         (f'jide-server-{version}.zip', server_package.read_bytes()),
@@ -176,13 +209,23 @@ def main() -> None:
         raise ValueError(f'Release deliverables missing or unexpected: expected {sorted(RELEASE_NAMES - {"SHA256SUMS.txt", "release-manifest.json"})}, got {sorted(actual_names)}')
     for name, data in deliverables:
         (args.out / name).write_bytes(data)
-        release_manifest['files'].append({'name': name, 'bytes': len(data), 'sha256': sha256(data)})
-    (args.out / 'release-manifest.json').write_text(
-        json.dumps(release_manifest, ensure_ascii=False, indent=2) + '\n')
-    checksum_files = sorted([args.out / name for name in actual_names] + [args.out / 'release-manifest.json'])
-    (args.out / 'SHA256SUMS.txt').write_text(
-        ''.join(f'{sha256(path.read_bytes())}  {path.name}\n' for path in checksum_files))
-    for path in checksum_files + [args.out / 'SHA256SUMS.txt']:
+    release_manifest = {
+        'version': version, 'client_build': int(code), 'server_version': version,
+        'protocol': 1, 'source_commit': commit,
+        'android_signing': 'local Android debug key; verify certificate before distribution',
+        'ios_signing': 'unsigned; signing is required before installation',
+        'files': [{'name': name, 'bytes': len(data), 'sha256': sha256(data)}
+                  for name, data in deliverables],
+        'checksum_file': 'SHA256SUMS.txt',
+    }
+    release_manifest_path = args.out / 'release-manifest.json'
+    release_manifest_path.write_text(json.dumps(release_manifest, ensure_ascii=False, indent=2) + '\n')
+    checksum_files = sorted([args.out / name for name in actual_names] + [release_manifest_path])
+    checksum_path = args.out / 'SHA256SUMS.txt'
+    checksum_path.write_text(''.join(
+        f'{sha256(path.read_bytes())}  {path.name}\n' for path in checksum_files))
+    verify_checksums(checksum_path, args.out)
+    for path in checksum_files + [checksum_path]:
         print(json.dumps({'file': path.name, **record_for(path)}, ensure_ascii=False))
     print(json.dumps({'source_files_verified': len(paths), 'server_files_verified': len(server_paths),
                       'source_zip_integrity': 'passed', 'server_zip_integrity': 'passed'}, ensure_ascii=False))

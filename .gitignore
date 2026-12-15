@@ -62,8 +62,9 @@ app.*.map.json
 *.keystore
 key.properties
 
-# Local delivery archives
-artifacts/*.apk
+# Release binaries live in the local delivery directory and GitHub Release only
+/artifacts/release-*/
+/artifacts/*.apk
 artifacts/*.aab
 artifacts/*.ipa
 artifacts/*.zip
