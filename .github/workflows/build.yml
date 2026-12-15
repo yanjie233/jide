@@ -74,9 +74,10 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = top.yanjie233.jide
           test "$(/usr/libexec/PlistBuddy -c 'Print :DTPlatformName' "$app/Info.plist")" = iphoneos
           test ! -e "$app/embedded.mobileprovision"
-          for binary in Runner Frameworks/App.framework/App Frameworks/Flutter.framework/Flutter; do
-            xcrun lipo "$app/$binary" -verify_arch arm64
-            chmod 755 "$app/$binary"
+          for bundle in "$app" "$app"/Frameworks/*.framework; do
+            binary="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$bundle/Info.plist")"
+            xcrun lipo "$bundle/$binary" -verify_arch arm64
+            chmod 755 "$bundle/$binary"
           done
           cd "$stage"
           zip -qry "$GITHUB_WORKSPACE/jide-ios-unsigned.ipa" Payload
@@ -89,3 +90,29 @@ jobs:
           path: jide-ios-unsigned.ipa
           if-no-files-found: error
           compression-level: 0
+      - name: Preview glass on an iOS 26 simulator
+        if: startsWith(github.ref, 'refs/heads/ci/ios-')
+        timeout-minutes: 13
+        shell: bash
+        run: |
+          set -euo pipefail
+          udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; candidates=[d for key,ds in devices.items() if "SimRuntime.iOS-26-" in key for d in ds if "iPhone" in d["name"]]; print(next((d for d in candidates if d["name"]=="iPhone 17"), candidates[0])["udid"])')
+          mkdir -p glass-preview
+          xcrun simctl boot "$udid"
+          trap 'xcrun simctl shutdown "$udid" || true' EXIT
+          flutter build ios --simulator --debug -t test/ios_glass_preview.dart
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/ios/iphonesimulator/Runner.app
+          xcrun simctl ui "$udid" appearance light
+          xcrun simctl launch "$udid" top.yanjie233.jide
+          sleep 17
+          xcrun simctl io "$udid" screenshot glass-preview/ios-light.png
+          xcrun simctl ui "$udid" appearance dark
+          sleep 5
+          xcrun simctl io "$udid" screenshot glass-preview/ios-dark.png
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(github.ref, 'refs/heads/ci/ios-')
+        with:
+          name: jide-glass-preview
+          path: glass-preview/*.png
+          if-no-files-found: warn

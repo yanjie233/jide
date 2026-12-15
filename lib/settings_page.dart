@@ -19,7 +19,13 @@ import 'design.dart';
 class SettingsPage extends StatefulWidget {
   final TaskStore store;
   final CloudController? cloud;
-  const SettingsPage({super.key, required this.store, this.cloud});
+  final double dockInset;
+  const SettingsPage({
+    super.key,
+    required this.store,
+    this.cloud,
+    this.dockInset = 0,
+  });
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
@@ -439,7 +445,7 @@ class _SettingsPageState extends State<SettingsPage>
     await refreshDeviceState();
     if (!mounted) return;
     final text =
-        '记得 0.2.7+9\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n任务提醒：${s.notifications ? '开启' : '关闭'}\n系统通知：$permissionText\n通知诊断：${reminders.lastError ?? '正常'}\n通知调度：允许省电延迟的非精确提醒\n云端同步：${widget.cloud?.label ?? '未初始化'}\n同步详情：${widget.cloud?.error ?? '正常'}\nAI：${s.aiMode} / 超时 ${s.aiTimeoutSeconds} 秒\n后台 AI 检查：${_backgroundStatus ?? '尚未注册或首次启动中'}\n最近后台检查：${savedTime(_lastBackgroundPoll)}\n桌面组件：${android ? '${_widgetCount ?? '未知'} 个已添加' : '仅支持 Android'}\n组件数据更新：${savedTime(_widgetUpdated)}\n组件诊断：${_deviceError ?? '正常'}\n远程推送（APNs / 小米）：未配置；任务提醒使用本机通知\n\n${store.logs.join('\n')}';
+        '记得 0.2.8+10\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n任务提醒：${s.notifications ? '开启' : '关闭'}\n系统通知：$permissionText\n通知诊断：${reminders.lastError ?? '正常'}\n通知调度：允许省电延迟的非精确提醒\n云端同步：${widget.cloud?.label ?? '未初始化'}\n同步详情：${widget.cloud?.error ?? '正常'}\nAI：${s.aiMode} / 超时 ${s.aiTimeoutSeconds} 秒\n后台 AI 检查：${_backgroundStatus ?? '尚未注册或首次启动中'}\n最近后台检查：${savedTime(_lastBackgroundPoll)}\n桌面组件：${android ? '${_widgetCount ?? '未知'} 个已添加' : '仅支持 Android'}\n组件数据更新：${savedTime(_widgetUpdated)}\n组件诊断：${_deviceError ?? '正常'}\n远程推送（APNs / 小米）：未配置；任务提醒使用本机通知\n\n${store.logs.join('\n')}';
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -470,7 +476,7 @@ class _SettingsPageState extends State<SettingsPage>
   @override
   Widget build(BuildContext context) => ListView(
     key: const PageStorageKey('settings'),
-    padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
+    padding: EdgeInsets.fromLTRB(16, 6, 16, 28 + widget.dockInset),
     children: [
       Panel(
         padding: const EdgeInsets.all(0),
@@ -733,7 +739,7 @@ class _SettingsPageState extends State<SettingsPage>
 
       const SizedBox(height: 26),
       Text(
-        '记得 0.2.7+9\n@ Yanjie233',
+        '记得 0.2.8+10\n@ Yanjie233',
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.bodySmall,
       ),

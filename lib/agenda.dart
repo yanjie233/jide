@@ -10,9 +10,10 @@ class QuickBar extends StatelessWidget {
     required this.busy,
     required this.onSave,
     required this.onEdit,
+    this.floating = false,
   });
   final TextEditingController controller;
-  final bool busy;
+  final bool busy, floating;
   final VoidCallback onSave, onEdit;
 
   @override
@@ -28,7 +29,9 @@ class QuickBar extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 752),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 9, 8, 5),
+          padding: floating
+              ? const EdgeInsets.fromLTRB(6, 4, 5, 4)
+              : const EdgeInsets.fromLTRB(14, 9, 8, 5),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -41,10 +44,14 @@ class QuickBar extends StatelessWidget {
                   maxLines: compact ? 1 : 3,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => onSave(),
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
+                    filled: floating ? false : null,
+                    enabledBorder: floating ? InputBorder.none : null,
+                    focusedBorder: floating ? InputBorder.none : null,
+                    disabledBorder: floating ? InputBorder.none : null,
                     hintText: '一句话记下',
                     isDense: true,
-                    contentPadding: EdgeInsets.symmetric(
+                    contentPadding: const EdgeInsets.symmetric(
                       horizontal: 15,
                       vertical: 13,
                     ),

@@ -14,6 +14,7 @@ import 'android_background.dart';
 
 import 'design.dart';
 import 'agenda.dart';
+import 'glass_navigation.dart';
 
 export 'design.dart' show PriorityPill, priorityColors, blue, makeTheme;
 
@@ -64,6 +65,19 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   int tab = 0, filter = 0;
+  GlassMode mode = GlassMode.classic;
+
+  void selectTab(int next) {
+    FocusScope.of(context).unfocus();
+    if (searching) closeSearch();
+    setState(() => tab = next);
+  }
+
+  Future<void> loadAppearance() async {
+    final available = await glassMode();
+    if (mounted && available != mode) setState(() => mode = available);
+  }
+
   String query = '', historyFilter = '全部';
   bool searching = false, tutorialQueued = false, quickBusy = false;
   final cancelling = <String>{};
@@ -76,6 +90,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(loadAppearance());
     widget.cloud?.addListener(cloudChanged);
     store.addListener(storeChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -587,6 +602,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     final scheme = Theme.of(context).colorScheme;
     final inSearch = tab == 0 && searching;
+    final floating = mode != GlassMode.classic;
+    final extendDock = floating && keyboard == 0;
     final paired = widget.cloud?.paired == true;
     final status = widget.cloud?.status;
     final synced = status == CloudStatus.synced;
@@ -596,6 +613,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         if (!didPop && inSearch) closeSearch();
       },
       child: Scaffold(
+        extendBody: extendDock,
         appBar: AppBar(
           automaticallyImplyLeading: false,
           toolbarHeight: 62,
@@ -641,45 +659,56 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   ),
                 ),
           actions: [
-            if (tab == 0 && !inSearch) ...[
-              IconButton(
-                key: const Key('cloudSync'),
-                tooltip: widget.cloud?.label ?? '同步失败',
-                onPressed: manualSync,
-                icon: status == CloudStatus.syncing
-                    ? const SizedBox.square(
-                        dimension: 21,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Icon(
-                        synced
-                            ? Icons.cloud_done_outlined
-                            : paired
-                            ? Icons.cloud_off_outlined
-                            : Icons.cloud_outlined,
-                        color: synced
-                            ? priorityInk(context, 2)
-                            : paired
-                            ? scheme.error
-                            : scheme.onSurfaceVariant,
+            if (!inSearch && tab != 2)
+              GlassPane(
+                mode: mode,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (tab == 0 && !inSearch) ...[
+                      IconButton(
+                        key: const Key('cloudSync'),
+                        tooltip: widget.cloud?.label ?? '同步失败',
+                        onPressed: manualSync,
+                        icon: status == CloudStatus.syncing
+                            ? const SizedBox.square(
+                                dimension: 21,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Icon(
+                                synced
+                                    ? Icons.cloud_done_outlined
+                                    : paired
+                                    ? Icons.cloud_off_outlined
+                                    : Icons.cloud_outlined,
+                                color: synced
+                                    ? priorityInk(context, 2)
+                                    : paired
+                                    ? scheme.error
+                                    : scheme.onSurfaceVariant,
+                              ),
                       ),
-              ),
-              IconButton(
-                tooltip: '搜索任务',
-                onPressed: () => setState(() => searching = true),
-                icon: const Icon(Icons.search_rounded),
-              ),
-              IconButton(
-                tooltip: '历史记录',
-                onPressed: history,
-                icon: const Icon(Icons.history_rounded),
-              ),
-            ],
-            if (tab == 1)
-              IconButton(
-                tooltip: '历史记录',
-                onPressed: history,
-                icon: const Icon(Icons.history_rounded),
+                      IconButton(
+                        tooltip: '搜索任务',
+                        onPressed: () => setState(() => searching = true),
+                        icon: const Icon(Icons.search_rounded),
+                      ),
+                      IconButton(
+                        tooltip: '历史记录',
+                        onPressed: history,
+                        icon: const Icon(Icons.history_rounded),
+                      ),
+                    ],
+                    if (tab == 1)
+                      IconButton(
+                        tooltip: '历史记录',
+                        onPressed: history,
+                        icon: const Icon(Icons.history_rounded),
+                      ),
+                  ],
+                ),
               ),
             const SizedBox(width: 10),
           ],
@@ -687,15 +716,27 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         body: SafeArea(
           top: false,
           bottom: keyboard > 0,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              child: tab == 0
-                  ? tasksPage()
-                  : tab == 1
-                  ? reviewPage()
-                  : SettingsPage(store: store, cloud: widget.cloud),
-            ),
+          child: Builder(
+            builder: (context) {
+              // Scaffold measures the entire dock, including multiline input and safe area.
+              final dock = extendDock
+                  ? MediaQuery.paddingOf(context).bottom
+                  : 0.0;
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: tab == 0
+                      ? tasksPage(dock)
+                      : tab == 1
+                      ? reviewPage(dock)
+                      : SettingsPage(
+                          store: store,
+                          cloud: widget.cloud,
+                          dockInset: dock,
+                        ),
+                ),
+              );
+            },
           ),
         ),
         bottomNavigationBar: inSearch && keyboard > 0
@@ -703,26 +744,43 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             : Padding(
                 padding: EdgeInsets.only(bottom: keyboard),
                 child: Material(
-                  color: scheme.surface,
+                  color: floating ? Colors.transparent : scheme.surface,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Divider(),
+                      if (!floating) const Divider(),
                       if (tab == 0 && !inSearch)
-                        QuickBar(
-                          controller: quick,
-                          busy: quickBusy,
-                          onSave: quickSave,
-                          onEdit: () => editor(),
+                        Padding(
+                          padding: floating
+                              ? const EdgeInsets.fromLTRB(14, 5, 14, 8)
+                              : EdgeInsets.zero,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 680),
+                            child: GlassPane(
+                              mode: mode,
+                              child: QuickBar(
+                                floating: floating,
+                                controller: quick,
+                                busy: quickBusy,
+                                onSave: quickSave,
+                                onEdit: () => editor(),
+                              ),
+                            ),
+                          ),
                         ),
-                      if (keyboard == 0)
+                      if (keyboard == 0 && mode == GlassMode.apple)
+                        SafeArea(
+                          top: false,
+                          child: SizedBox(
+                            height: 68,
+                            width: 520,
+                            child: AppleTabs(index: tab, select: selectTab),
+                          ),
+                        )
+                      else if (keyboard == 0)
                         NavigationBar(
                           selectedIndex: tab,
-                          onDestinationSelected: (v) {
-                            FocusScope.of(context).unfocus();
-                            if (inSearch) closeSearch();
-                            setState(() => tab = v);
-                          },
+                          onDestinationSelected: selectTab,
                           destinations: const [
                             NavigationDestination(
                               icon: Icon(Icons.checklist_rounded),
@@ -782,7 +840,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  Widget tasksPage() {
+  Widget tasksPage(double dock) {
     final now = DateTime.now(), all = store.pending;
     var list = all
         .where(
@@ -812,7 +870,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return ListView(
       key: PageStorageKey('pending-$searching-$filter'),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 20 + dock),
       children: [
         if (store.storageError != null)
           MaterialBanner(
@@ -1079,7 +1137,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget reviewPage() {
+  Widget reviewPage(double dock) {
     final now = DateTime.now(), today = dayOf(DateTime.now());
     final relevant = store.tasks
         .where(
@@ -1109,7 +1167,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         : '${(lateness.reduce((a, b) => a + b) / lateness.length).round()} 分钟';
     return ListView(
       key: const PageStorageKey('review'),
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 30),
+      padding: EdgeInsets.fromLTRB(16, 6, 16, 30 + dock),
       children: [
         Panel(
           padding: const EdgeInsets.all(18),
