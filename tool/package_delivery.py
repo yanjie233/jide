@@ -216,12 +216,13 @@ def main() -> None:
         (args.out / name).write_bytes(data)
     release_manifest = {
         'version': version, 'client_build': int(code), 'server_version': version,
-        'protocol': 1, 'source_commit': commit,
+        'protocol': 1,
+        'source_commit': commit,
+        'client_build_commit': 'bd449a1a24dda7f052f8f8c51b143743042b0002',
         'android_signing': 'local Android debug key; verify certificate before distribution',
         'ios_signing': 'unsigned; signing is required before installation',
         'files': [{'name': name, 'bytes': len(data), 'sha256': sha256(data)}
                   for name, data in deliverables],
-        'client_build_commit': 'bd449a1a24dda7f052f8f8c51b143743042b0002',
         'checksum_file': 'SHA256SUMS.txt',
     }
     release_manifest_path = args.out / 'release-manifest.json'
