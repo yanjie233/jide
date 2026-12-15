@@ -77,7 +77,8 @@ def test_full_release_bundle_requires_both_verified_binaries_and_checksums(tmp_p
     manifest = json.loads((tmp_path / "release-manifest.json").read_text())
     assert manifest["version"] == "0.2.9-beta.1"
     assert manifest["client_build"] == 11
-    assert manifest["source_commit"] == "e38f349d95f55606650e703f6063283cce9e1631"
+    source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    assert manifest["source_commit"] == source_commit
     assert manifest["client_build_commit"] == "bd449a1a24dda7f052f8f8c51b143743042b0002"
     for item in manifest["files"]:
         path = tmp_path / item["name"]
