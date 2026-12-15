@@ -56,16 +56,27 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def tracked_files() -> list[Path]:
+def ensure_clean_checkout(repo: Path = ROOT) -> str:
+    """Require every packaged path to match the commit recorded in the manifest."""
+    status = subprocess.run(
+        ['git', 'status', '--porcelain', '--untracked-files=all'],
+        cwd=repo, capture_output=True, check=True, text=True,
+    ).stdout
+    if status.strip():
+        raise ValueError('Git working tree is not clean; commit intended source and evidence before packaging')
+    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+
+
+def tracked_files(repo: Path = ROOT) -> list[Path]:
     names = subprocess.run(
-        ['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True,
+        ['git', 'ls-files', '-z'], cwd=repo, capture_output=True, check=True,
     ).stdout.decode('utf-8').split('\0')
     paths = []
     for name in sorted(set(filter(None, names))):
         relative = PurePosixPath(name)
         if relative.is_absolute() or '..' in relative.parts:
             raise ValueError(f'Invalid tracked path: {name}')
-        path = ROOT / name
+        path = repo / name
         if not path.is_file() or path.is_symlink():
             raise ValueError(f'Missing, non-regular or symlink source file: {name}')
         if BLOCKED_PARTS.intersection(relative.parts):
@@ -77,7 +88,7 @@ def tracked_files() -> list[Path]:
             raise ValueError(f'Private, runtime or archive file tracked: {name}')
         if name not in EXCLUDED_SOURCE_PATHS:
             paths.append(path)
-    missing = REQUIRED - {p.relative_to(ROOT).as_posix() for p in paths}
+    missing = REQUIRED - {p.relative_to(repo).as_posix() for p in paths}
     if missing:
         raise ValueError('Incomplete source index: ' + ', '.join(sorted(missing)))
     return paths
@@ -127,7 +138,7 @@ def main() -> None:
     paths = tracked_files()
     indexed = {p.relative_to(ROOT).as_posix(): p for p in paths}
     args.out.mkdir(parents=True, exist_ok=True)
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    commit = ensure_clean_checkout()
     client_manifest = {'version': version + '+' + code, 'commit': commit,
                        'selection': 'Git indexed paths; packaged bytes are from working tree', 'files': []}
     source_package = args.out / f'jide-source-{version}.zip'

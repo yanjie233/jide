@@ -60,7 +60,7 @@ HTTP loopback 用于健康检查；Secure 管理 Cookie 需 HTTPS 才能完成�
 
 ## 打包完整源码
 
-审查并暂存新文件后：
+先将要交付的源码和证据提交到 Git，确认工作树完全干净，再执行：
 
 ```sh
 python3 tool/check_repository.py
