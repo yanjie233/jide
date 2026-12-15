@@ -1,0 +1,17 @@
+{
+  "file": "jide-ios-0.2.9-beta.1-unsigned.ipa",
+  "bundle": "top.yanjie233.jide",
+  "version": "0.2.9",
+  "build": "11",
+  "bytes": 8614702,
+  "sha256": "ab527ea2467a414ea5deb72f61b491315cbe856b2df621311cb880e3c4c09c5e",
+  "platform": "iphoneos",
+  "minimum_ios": "15.0",
+  "architecture": "arm64",
+  "provisioning_profile": false,
+  "signed": false,
+  "cloud_run": 49655050077,
+  "cloud_commit": "bd449a1a24dda7f052f8f8c51b143743042b0002",
+  "artifact_id": 16934486938,
+  "real_device_install_tested": false
+}

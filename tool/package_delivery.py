@@ -37,6 +37,10 @@ REQUIRED = {
     'ios/Runner/Info.plist', 'web/index.html', '.github/workflows/build.yml',
     'docs/ARCHITECTURE.md', 'docs/DEVELOPMENT.md', 'test/island_test.dart',
 }
+EXCLUDED_SOURCE_PATHS = {
+    'docs/evidence/release-0.2.6/keyboard-visible.png',
+    'artifacts/jide-ios-glass-0.2.8.jpg',
+}
 RELEASE_NAMES = {
     'jide-android-0.2.9-beta.1-arm64.apk',
     'jide-ios-0.2.9-beta.1-unsigned.ipa',
@@ -71,7 +75,8 @@ def tracked_files() -> list[Path]:
                 or path.suffix.lower() in BLOCKED_SUFFIXES
                 or any(marker in path.name for marker in ('.db-', '.sqlite-', '.sqlite3-'))):
             raise ValueError(f'Private, runtime or archive file tracked: {name}')
-        paths.append(path)
+        if name not in EXCLUDED_SOURCE_PATHS:
+            paths.append(path)
     missing = REQUIRED - {p.relative_to(ROOT).as_posix() for p in paths}
     if missing:
         raise ValueError('Incomplete source index: ' + ', '.join(sorted(missing)))
@@ -216,6 +221,7 @@ def main() -> None:
         'ios_signing': 'unsigned; signing is required before installation',
         'files': [{'name': name, 'bytes': len(data), 'sha256': sha256(data)}
                   for name, data in deliverables],
+        'client_build_commit': 'bd449a1a24dda7f052f8f8c51b143743042b0002',
         'checksum_file': 'SHA256SUMS.txt',
     }
     release_manifest_path = args.out / 'release-manifest.json'

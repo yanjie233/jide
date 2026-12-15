@@ -51,6 +51,8 @@ def test_source_and_server_manifests_cover_each_archive(tmp_path):
             assert prefix + "server/manage.py" in names
             if prefix == "jide/":
                 assert archive.getinfo(prefix + "android/gradlew").external_attr >> 16 & 0o111
+                assert "jide/artifacts/jide-ios-glass-0.2.8.jpg" not in names
+                assert "jide/docs/evidence/release-0.2.6/keyboard-visible.png" not in names
             else:
                 assert not any("AGENTS.md" in item or "AI_HANDOFF.md" in item for item in names)
                 assert all(item.startswith(("jide-server/server/", "jide-server/docs/",
