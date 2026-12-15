@@ -28,7 +28,10 @@ void main() {
     widgetData.clear();
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(island, (_) async => <String, dynamic>{'ok': true});
+    messenger.setMockMethodCallHandler(
+      island,
+      (_) async => <String, dynamic>{'ok': true},
+    );
     messenger.setMockMethodCallHandler(
       const MethodChannel('flutter_timezone'),
       (_) async => 'Asia/Shanghai',
@@ -107,9 +110,10 @@ void main() {
         find.byKey(const Key('addHomeWidget')),
         250,
       );
-      await tester.drag(find.byType(ListView), const Offset(0, -200));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('addHomeWidget')));
+      final add = find.byKey(const Key('addHomeWidget')).hitTestable();
+      expect(add, findsOneWidget);
+      await tester.tap(add);
       await tester.pumpAndSettle();
       expect(deviceCalls, contains('pinWidget'));
       expect(find.textContaining('长按桌面空白处'), findsWidgets);

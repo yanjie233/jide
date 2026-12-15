@@ -14,7 +14,7 @@ import 'connection_page.dart';
 import 'local_reminders.dart';
 import 'island_page.dart';
 import 'task_editor.dart';
-import 'main.dart' show blue, PriorityPill;
+import 'design.dart';
 
 class SettingsPage extends StatefulWidget {
   final TaskStore store;
@@ -254,6 +254,7 @@ class _SettingsPageState extends State<SettingsPage>
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      useSafeArea: true,
       isScrollControlled: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, refresh) => SafeArea(
@@ -262,8 +263,9 @@ class _SettingsPageState extends State<SettingsPage>
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
+                  leading: PriorityPill(p),
                   title: Text(
-                    '${priorities[p]}任务',
+                    '提醒规则',
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -332,7 +334,7 @@ class _SettingsPageState extends State<SettingsPage>
                   padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
                   child: Text(
                     '主动稍后提醒后，连续次数重新计算；累计次数保留在操作记录。',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                    style: TextStyle(fontSize: 13),
                   ),
                 ),
               ],
@@ -367,6 +369,7 @@ class _SettingsPageState extends State<SettingsPage>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, change) => AlertDialog(
+          scrollable: true,
           title: Text(importing ? '导入备份' : '导出备份'),
           content: SizedBox(
             width: 560,
@@ -384,8 +387,8 @@ class _SettingsPageState extends State<SettingsPage>
                   TextFormField(
                     controller: ctrl,
                     readOnly: !importing,
-                    minLines: 6,
-                    maxLines: 10,
+                    minLines: 4,
+                    maxLines: 8,
                     decoration: InputDecoration(
                       labelText: 'JSON',
                       errorText: error,
@@ -436,7 +439,7 @@ class _SettingsPageState extends State<SettingsPage>
     await refreshDeviceState();
     if (!mounted) return;
     final text =
-        '记得 0.2.6+8\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n任务提醒：${s.notifications ? '开启' : '关闭'}\n系统通知：$permissionText\n通知诊断：${reminders.lastError ?? '正常'}\n通知调度：允许省电延迟的非精确提醒\n云端同步：${widget.cloud?.label ?? '未初始化'}\n同步详情：${widget.cloud?.error ?? '正常'}\nAI：${s.aiMode} / 超时 ${s.aiTimeoutSeconds} 秒\n后台 AI 检查：${_backgroundStatus ?? '尚未注册或首次启动中'}\n最近后台检查：${savedTime(_lastBackgroundPoll)}\n桌面组件：${android ? '${_widgetCount ?? '未知'} 个已添加' : '仅支持 Android'}\n组件数据更新：${savedTime(_widgetUpdated)}\n组件诊断：${_deviceError ?? '正常'}\n远程推送（APNs / 小米）：未配置；任务提醒使用本机通知\n\n${store.logs.join('\n')}';
+        '记得 0.2.7+9\n任务 ${store.tasks.length} 条 / 待办 ${store.pending.length} 条\n本地保存：${store.storageError ?? '正常'}\n任务提醒：${s.notifications ? '开启' : '关闭'}\n系统通知：$permissionText\n通知诊断：${reminders.lastError ?? '正常'}\n通知调度：允许省电延迟的非精确提醒\n云端同步：${widget.cloud?.label ?? '未初始化'}\n同步详情：${widget.cloud?.error ?? '正常'}\nAI：${s.aiMode} / 超时 ${s.aiTimeoutSeconds} 秒\n后台 AI 检查：${_backgroundStatus ?? '尚未注册或首次启动中'}\n最近后台检查：${savedTime(_lastBackgroundPoll)}\n桌面组件：${android ? '${_widgetCount ?? '未知'} 个已添加' : '仅支持 Android'}\n组件数据更新：${savedTime(_widgetUpdated)}\n组件诊断：${_deviceError ?? '正常'}\n远程推送（APNs / 小米）：未配置；任务提醒使用本机通知\n\n${store.logs.join('\n')}';
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -466,264 +469,275 @@ class _SettingsPageState extends State<SettingsPage>
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+    key: const PageStorageKey('settings'),
+    padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
     children: [
-      Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: blue,
-                borderRadius: BorderRadius.circular(14),
+      Panel(
+        padding: const EdgeInsets.all(0),
+        children: [
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 5,
+            ),
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(13),
+              child: Image.asset(
+                'assets/branding/jide-mark.png',
+                width: 46,
+                height: 46,
               ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Image.asset(
-                  'assets/branding/jide-mark.png',
-                  width: 48,
-                  height: 48,
+            ),
+            title: const Text('云端同步与 AI'),
+            subtitle: Text(
+              widget.cloud?.paired == true
+                  ? '${widget.cloud!.label} · ${s.aiMode == 'off' ? '本地解析' : 'AI 录入'}'
+                  : '云端未配对，任务保存在本机',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: connection,
+          ),
+        ],
+      ),
+      const SectionHeading('提醒策略'),
+      Panel(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        divided: true,
+        children: [
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('启用任务提醒'),
+            subtitle: const Text('截止时提醒，省电模式下可能延迟'),
+            value: s.notifications,
+            onChanged: setNotifications,
+          ),
+          ListTile(
+            key: const Key('notificationPermission'),
+            contentPadding: EdgeInsets.zero,
+            leading: IconTile(
+              reminders.notificationsGranted == true
+                  ? Icons.notifications_active_outlined
+                  : Icons.notifications_off_outlined,
+            ),
+            title: const Text('系统通知权限'),
+            subtitle: Text(permissionText),
+            trailing: _permissionBusy
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.chevron_right),
+            onTap: !reminders.supported || _permissionBusy
+                ? null
+                : reminders.notificationsGranted == true
+                ? openNotificationSettings
+                : requestNotifications,
+          ),
+        ],
+      ),
+      const SectionHeading('按优先级催办'),
+      Panel(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        divided: true,
+        children: [
+          for (var p = 0; p < 4; p++)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: PriorityPill(p),
+              title: Text('每 ${s.intervals[p]} 分钟 · 铃声 ${s.sounds[p]} 秒'),
+              subtitle: Text('${s.limits[p]} 次未处理后静默'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => prioritySettings(p),
+            ),
+        ],
+      ),
+      const SectionHeading('免打扰与结算'),
+      Panel(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        divided: true,
+        children: [
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('夜间静默'),
+            subtitle: const Text('静默结束后汇总一次，不补发整夜催办'),
+            value: s.quiet,
+            onChanged: (v) => update(() => s.quiet = v),
+          ),
+          if (s.quiet)
+            Row(
+              children: [
+                Expanded(
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('开始'),
+                    subtitle: Text(minuteText(s.quietStart)),
+                    onTap: () =>
+                        pickTime('静默开始', s.quietStart, (v) => s.quietStart = v),
+                  ),
+                ),
+                Expanded(
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('结束'),
+                    subtitle: Text(minuteText(s.quietEnd)),
+                    onTap: () =>
+                        pickTime('静默结束', s.quietEnd, (v) => s.quietEnd = v),
+                  ),
+                ),
+              ],
+            ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('每日结算提醒'),
+            subtitle: Text('每天 ${minuteText(s.reviewAt)} · 仅保存偏好，暂不单独通知'),
+            value: s.dailyReview,
+            onChanged: (v) => update(() => s.dailyReview = v),
+          ),
+          if (s.dailyReview)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('结算时间'),
+              trailing: Text(minuteText(s.reviewAt)),
+              onTap: () =>
+                  pickTime('每日结算时间', s.reviewAt, (v) => s.reviewAt = v),
+            ),
+        ],
+      ),
+      if (android) ...[
+        const SectionHeading('桌面组件与后台'),
+        Panel(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          divided: true,
+          children: [
+            ListTile(
+              key: const Key('openXiaomiIsland'),
+              contentPadding: EdgeInsets.zero,
+              leading: const IconTile(Icons.sensors_outlined),
+              title: const Text('小米超级岛与 Root 测试'),
+              subtitle: const Text('展示规则、测试通知和诊断日志'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => IslandPage(store: store),
                 ),
               ),
             ),
-            const SizedBox(width: 14),
-            const Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '记得',
-                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-                  ),
-                  Text('本地记录，联网后自动同步', style: TextStyle(fontSize: 12)),
-                ],
+            ListTile(
+              key: const Key('addHomeWidget'),
+              contentPadding: EdgeInsets.zero,
+              leading: const IconTile(Icons.widgets_outlined),
+              title: const Text('添加桌面组件'),
+              subtitle: Text(
+                '${_widgetCount == null ? '待办数与前三条优先任务' : '已添加 $_widgetCount 个 · 待办数与前三条优先任务'}\n长按桌面空白处 → 小组件 → 记得，也可点击此处添加',
               ),
+
+              trailing: const Icon(Icons.add),
+              onTap: _widgetBusy ? null : () => refreshHomeWidget(pin: true),
+            ),
+            ListTile(
+              key: const Key('refreshHomeWidget'),
+              contentPadding: EdgeInsets.zero,
+              leading: const IconTile(Icons.refresh),
+              title: const Text('刷新桌面组件'),
+              subtitle: Text('最近更新 ${savedTime(_widgetUpdated)}'),
+              onTap: _widgetBusy ? null : refreshHomeWidget,
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const IconTile(Icons.battery_saver_outlined),
+              title: const Text('系统电池设置（可选）'),
+              subtitle: const Text('后台检查经常延迟时，可自行调整记得的后台运行限制'),
+              onTap: openBatterySettings,
             ),
           ],
         ),
-      ),
-      const SizedBox(height: 16),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.cloud_outlined),
-        title: const Text('云端同步与 AI'),
-        subtitle: Text(
-          widget.cloud?.paired == true
-              ? '${widget.cloud!.label} · ${s.aiMode == 'off' ? '本地解析' : 'AI 录入'}'
-              : '配对云端、配置 AI 与超时',
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: connection,
-      ),
-      section('提醒策略'),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('启用任务提醒'),
-        subtitle: const Text('在截止和催办时间发送本机通知，省电模式下可能延迟'),
-        value: s.notifications,
-        onChanged: setNotifications,
-      ),
-      ListTile(
-        key: const Key('notificationPermission'),
-        contentPadding: EdgeInsets.zero,
-        leading: Icon(
-          reminders.notificationsGranted == true
-              ? Icons.notifications_active_outlined
-              : Icons.notifications_off_outlined,
-        ),
-        title: const Text('系统通知权限'),
-        subtitle: Text(permissionText),
-        trailing: _permissionBusy
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : const Icon(Icons.chevron_right),
-        onTap: !reminders.supported || _permissionBusy
-            ? null
-            : reminders.notificationsGranted == true
-            ? openNotificationSettings
-            : requestNotifications,
-      ),
-      if (reminders.supported)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.settings_outlined),
-          title: const Text('打开系统通知设置'),
-          subtitle: const Text('调整通知渠道、声音和振动；返回后自动刷新授权状态'),
-          onTap: openNotificationSettings,
-        ),
-      for (var p = 0; p < 4; p++)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: PriorityPill(p),
-          title: Text('每 ${s.intervals[p]} 分钟 · 铃声 ${s.sounds[p]} 秒'),
-          subtitle: Text('连续 ${s.limits[p]} 次未处理后静默'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => prioritySettings(p),
-        ),
-      const Divider(height: 30),
-      section('免打扰与结算'),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('夜间静默'),
-        subtitle: const Text('静默结束后汇总一次，不补发整夜催办'),
-        value: s.quiet,
-        onChanged: (v) => update(() => s.quiet = v),
-      ),
-      if (s.quiet)
-        Row(
-          children: [
-            Expanded(
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('开始'),
-                subtitle: Text(minuteText(s.quietStart)),
-                onTap: () =>
-                    pickTime('静默开始', s.quietStart, (v) => s.quietStart = v),
-              ),
-            ),
-            Expanded(
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('结束'),
-                subtitle: Text(minuteText(s.quietEnd)),
-                onTap: () =>
-                    pickTime('静默结束', s.quietEnd, (v) => s.quietEnd = v),
-              ),
-            ),
-          ],
-        ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('每日结算提醒'),
-        subtitle: Text('每天 ${minuteText(s.reviewAt)} · 保存结算偏好，暂不单独发送结算通知'),
-        value: s.dailyReview,
-        onChanged: (v) => update(() => s.dailyReview = v),
-      ),
-      if (s.dailyReview)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('结算时间'),
-          trailing: Text(minuteText(s.reviewAt)),
-          onTap: () => pickTime('每日结算时间', s.reviewAt, (v) => s.reviewAt = v),
-        ),
-      if (android) ...[
-        const Divider(height: 30),
-        ListTile(
-          key: const Key('openXiaomiIsland'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.sensors_outlined),
-          title: const Text('小米超级岛与 Root 测试'),
-          subtitle: const Text('真实焦点通知、自动任务岛、权限检测和可复制日志'),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(builder: (_) => IslandPage(store: store)),
-          ),
-        ),
-        section('桌面组件与后台'),
-        ListTile(
-          key: const Key('addHomeWidget'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.widgets_outlined),
-          title: const Text('添加桌面组件'),
-          subtitle: Text(
-            '${_widgetCount == null ? '待办数与前三条优先任务' : '已添加 $_widgetCount 个 · 待办数与前三条优先任务'}\n长按桌面空白处 → 小组件 → 记得，也可点击此处添加',
-          ),
-          isThreeLine: true,
-          trailing: const Icon(Icons.add),
-          onTap: _widgetBusy ? null : () => refreshHomeWidget(pin: true),
-        ),
-        ListTile(
-          key: const Key('refreshHomeWidget'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.refresh),
-          title: const Text('刷新桌面组件'),
-          subtitle: Text('组件数据更新：${savedTime(_widgetUpdated)}'),
-          onTap: _widgetBusy ? null : refreshHomeWidget,
-        ),
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            '后台 AI 检查由 Android 系统调度，至少每 15 分钟一次；省电、休眠或强行停止可能延迟。打开 App 会立即继续检查。',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
+
+        const SizedBox(height: 10),
+        const HintLine(
+          '后台 AI 检查最短间隔 15 分钟，省电或休眠时可能推迟。打开应用会继续检查。',
+          icon: Icons.info_outline_rounded,
         ),
         if (_backgroundStatus != null)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              '后台调度状态：$_backgroundStatus',
-              style: const TextStyle(fontSize: 12),
-            ),
+            padding: const EdgeInsets.only(top: 6, left: 23),
+            child: HintLine('调度状态：$_backgroundStatus'),
           ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.battery_saver_outlined),
-          title: const Text('系统电池设置（可选）'),
-          subtitle: const Text('后台检查经常延迟时，可自行调整记得的后台运行限制'),
-          onTap: openBatterySettings,
+      ],
+      if (reminders.supported) ...[
+        const SectionHeading('系统通知'),
+        Panel(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          divided: true,
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const IconTile(Icons.settings_outlined),
+              title: const Text('打开系统通知设置'),
+              subtitle: const Text('调整通知渠道、声音和振动；返回后自动刷新授权状态'),
+              onTap: openNotificationSettings,
+            ),
+          ],
         ),
       ],
-      section('数据'),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.ios_share),
-        title: const Text('导出备份'),
-        onTap: () => backup(false),
+      const SectionHeading('数据'),
+      Panel(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        divided: true,
+        children: [
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const IconTile(Icons.ios_share),
+            title: const Text('导出备份'),
+            onTap: () => backup(false),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const IconTile(Icons.download_outlined),
+            title: const Text('导入备份'),
+            onTap: () => backup(true),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const IconTile(Icons.troubleshoot),
+            title: const Text('诊断与操作日志'),
+            onTap: diagnostics,
+          ),
+        ],
       ),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.download_outlined),
-        title: const Text('导入备份'),
-        onTap: () => backup(true),
+      const SectionHeading('外观与交互'),
+      Panel(
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+        divided: false,
+        children: [
+          DropdownButtonFormField<String>(
+            initialValue: s.theme,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: '主题'),
+            items: [
+              '跟随系统',
+              '浅色',
+              '深色',
+            ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+            onChanged: (v) => update(() => s.theme = v!),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('完成时触觉反馈'),
+            value: s.haptics,
+            onChanged: (v) => update(() => s.haptics = v),
+          ),
+        ],
       ),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.troubleshoot),
-        title: const Text('诊断与操作日志'),
-        onTap: diagnostics,
-      ),
-      const Divider(height: 30),
-      section('外观与交互'),
-      DropdownButtonFormField<String>(
-        initialValue: s.theme,
-        decoration: const InputDecoration(labelText: '主题'),
-        items: [
-          '跟随系统',
-          '浅色',
-          '深色',
-        ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
-        onChanged: (v) => update(() => s.theme = v!),
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('完成时触觉反馈'),
-        value: s.haptics,
-        onChanged: (v) => update(() => s.haptics = v),
-      ),
+
       const SizedBox(height: 26),
-      const Text(
-        '记得 0.2.6+8 · 本地与云端\n@ Yanjie233',
+      Text(
+        '记得 0.2.7+9\n@ Yanjie233',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: Colors.grey),
+        style: Theme.of(context).textTheme.bodySmall,
       ),
     ],
-  );
-  Widget section(String title) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Text(
-      title,
-      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-    ),
   );
 }
 
@@ -756,7 +770,10 @@ class WidgetPreview extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.done_all_rounded, color: blue),
+                          Icon(
+                            Icons.done_all_rounded,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(

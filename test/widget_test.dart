@@ -27,7 +27,10 @@ void main() {
       find.byKey(const Key('quickInput')),
       '明天下午3点去南门取快递 紧急 #南门顺丰',
     );
-    await tester.tap(find.byKey(const Key('quickSave')));
+    await tester.pump();
+    final submit = find.byKey(const Key('quickSave'));
+    expect(tester.widget<IconButton>(submit).onPressed, isNotNull);
+    await tester.tap(submit.hitTestable());
     await tester.pumpAndSettle();
     expect(s.tasks.length, 1);
     final task = s.tasks.single;

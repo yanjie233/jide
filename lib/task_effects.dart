@@ -101,19 +101,22 @@ Future<bool?> showSwipeTutorial(BuildContext context) => showDialog<bool>(
   context: context,
   barrierDismissible: false,
   builder: (ctx) => AlertDialog(
-    title: const Text('向右滑到底，完成一件事'),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.swipe_right_alt_rounded,
-          size: 64,
-          color: Theme.of(ctx).colorScheme.primary,
-        ),
-        const SizedBox(height: 16),
-        const Text('将任务卡片向右滑到底即可完成，也可以在详情中选择完成。完成后有 3 秒可以撤销。'),
-      ],
+    scrollable: true,
+    icon: Container(
+      height: 60,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Theme.of(ctx).colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Icon(
+        Icons.swipe_right_alt_rounded,
+        size: 44,
+        color: Theme.of(ctx).colorScheme.primary,
+      ),
     ),
+    title: const Text('向右滑到底，完成一件事'),
+    content: const Text('也可以点开任务，在详情里选择完成。误操作时，3 秒内点「撤销」就能恢复。'),
     actions: [
       FilledButton(
         onPressed: () => Navigator.pop(ctx, true),

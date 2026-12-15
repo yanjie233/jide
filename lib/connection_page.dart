@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'cloud_controller.dart';
 import 'domain.dart';
+import 'design.dart';
 
 class ConnectionPage extends StatefulWidget {
   final TaskStore store;
@@ -89,235 +90,279 @@ class _ConnectionPageState extends State<ConnectionPage> {
     }
   }
 
-  Widget heading(String text) => Padding(
-    padding: const EdgeInsets.only(top: 22, bottom: 12),
-    child: Text(
-      text,
-      style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-    ),
-  );
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: cloud,
     builder: (context, _) => Scaffold(
       appBar: AppBar(title: const Text('云端同步与 AI')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-        children: [
-          heading('云端同步'),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              cloud.status == CloudStatus.synced
-                  ? Icons.cloud_done_outlined
-                  : cloud.status == CloudStatus.syncing
-                  ? Icons.cloud_sync_outlined
-                  : Icons.cloud_off_outlined,
-            ),
-            title: Text(cloud.label),
-            subtitle: Text(
-              cloud.error ??
-                  (cloud.lastSync == null
-                      ? '等待同步'
-                      : '最近同步 ${dateText(DateTime.tryParse(cloud.lastSync!))}'),
-            ),
-            trailing: TextButton(
-              onPressed: busy
-                  ? null
-                  : () async {
-                      await cloud.sync();
-                      toast(cloud.error ?? '同步完成');
-                    },
-              child: const Text('立即同步'),
-            ),
-          ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('自动同步'),
-            subtitle: const Text('本地变更后自动上传，打开 App 时检查云端更新'),
-            value: s.autoSync,
-            onChanged: (value) async {
-              s.autoSync = value;
-              await widget.store.persist();
-              if (value) await cloud.sync();
-              if (mounted) setState(() {});
-            },
-          ),
-          Form(
-            key: cloudForm,
-            child: Column(
+      body: PageFrame(
+        child: ListView(
+          key: const PageStorageKey('pair-and-ai'),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 36),
+          children: [
+            Panel(
+              divided: true,
               children: [
-                TextFormField(
-                  key: const Key('cloudServer'),
-                  controller: server,
-                  decoration: const InputDecoration(labelText: '服务器地址'),
-                  validator: url,
-                  keyboardType: TextInputType.url,
-                  autocorrect: false,
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: IconTile(
+                    !cloud.paired
+                        ? Icons.cloud_outlined
+                        : cloud.status == CloudStatus.synced
+                        ? Icons.cloud_done_outlined
+                        : cloud.status == CloudStatus.syncing
+                        ? Icons.cloud_sync_outlined
+                        : Icons.cloud_off_outlined,
+                  ),
+                  title: Text(cloud.paired ? cloud.label : '云端未配对'),
+                  subtitle: Text(
+                    !cloud.paired
+                        ? '任务保存在本机，可以离线记录。'
+                        : cloud.error ??
+                              (cloud.lastSync == null
+                                  ? '等待同步'
+                                  : '最近同步 ${dateText(DateTime.tryParse(cloud.lastSync!))}'),
+                  ),
+                  trailing: cloud.paired
+                      ? TextButton(
+                          onPressed: busy || cloud.status == CloudStatus.syncing
+                              ? null
+                              : () async {
+                                  await cloud.sync();
+                                  if (mounted) toast(cloud.error ?? '同步完成');
+                                },
+                          child: const Text('立即同步'),
+                        )
+                      : null,
                 ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: name,
-                  decoration: const InputDecoration(labelText: '设备名称'),
-                  maxLength: 80,
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? '请填写设备名称' : null,
-                ),
-                const SizedBox(height: 8),
-                TextFormField(
-                  key: const Key('pairCode'),
-                  controller: code,
-                  decoration: const InputDecoration(
-                    labelText: '一次性配对码',
-                    helperText: '从服务器管理页生成',
-                  ),
-                  autocorrect: false,
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? '请填写配对码' : null,
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: busy ? null : pair,
-                        child: Text(
-                          busy
-                              ? '连接中…'
-                              : cloud.paired
-                              ? '重新配对'
-                              : '连接并配对',
-                        ),
-                      ),
-                    ),
-                    if (cloud.paired)
-                      TextButton(
-                        onPressed: busy
-                            ? null
-                            : () async {
-                                await cloud.disconnect();
-                                if (mounted) setState(() {});
-                                toast('已断开，本地任务保留');
-                              },
-                        child: const Text('断开'),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            '任务先存本机再上传。更换服务器后重新配对；删除操作会同步到其他设备。离线期间仍可记录，自动重试在 App 打开时执行。',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-          const Divider(height: 36),
-          heading('AI 录入'),
-          const Text('一句话先保存到本机。服务器 AI 在后台识别，完成后更新原任务；断网或失败会保留本地结果。'),
-          const SizedBox(height: 16),
-          Form(
-            key: aiForm,
-            child: Column(
-              children: [
-                DropdownButtonFormField<String>(
-                  key: const Key('aiMode'),
-                  initialValue: mode,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: '解析方式'),
-                  items: const [
-                    DropdownMenuItem(value: 'server', child: Text('服务器 AI 配置')),
-                    DropdownMenuItem(
-                      value: 'local',
-                      child: Text('App 内配置 OpenAI 兼容接口'),
-                    ),
-                    DropdownMenuItem(value: 'off', child: Text('仅本地解析')),
-                  ],
-                  onChanged: (v) => setState(() => mode = v!),
-                ),
-                if (mode == 'server')
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Text(
-                      '使用管理页中的 AI 地址、模型和密钥。请先配对云端；未配置或失败时会回退本地。',
-                      style: TextStyle(fontSize: 12, color: Colors.grey),
-                    ),
-                  ),
-                if (mode == 'local') ...[
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: base,
-                    decoration: const InputDecoration(
-                      labelText: 'OpenAI 兼容地址',
-                      hintText: 'https://api.example.com/v1',
-                    ),
-                    validator: url,
-                    keyboardType: TextInputType.url,
-                    autocorrect: false,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: model,
-                    decoration: const InputDecoration(labelText: '模型名称'),
-                    validator: (v) =>
-                        v == null || v.trim().isEmpty ? '请填写模型名称' : null,
-                    autocorrect: false,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: keyInput,
-                    obscureText: true,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    decoration: InputDecoration(
-                      labelText: 'API Key',
-                      helperText: cloud.hasAIKey
-                          ? '已保存；留空保留原密钥'
-                          : '密钥保存在本机安全存储，不会同步',
-                    ),
-                  ),
-                  if (cloud.hasAIKey)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () async {
-                          await cloud.saveAIKey('');
-                          if (mounted) setState(() {});
-                          toast('本机 AI 密钥已清除');
-                        },
-                        child: const Text('清除已有密钥'),
-                      ),
-                    ),
-                ],
-                const SizedBox(height: 12),
-                TextFormField(
-                  key: const Key('aiTimeout'),
-                  controller: timeout,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: mode == 'server'
-                        ? '云端 AI 处理时间 / 秒'
-                        : 'AI 超时 / 秒',
-                    helperText: mode == 'server'
-                        ? '后台至少等待 60 秒，不阻塞输入；上限仍受服务器配置约束'
-                        : '1–120 秒，失败时保留本地任务',
-                  ),
-                  validator: (v) {
-                    final n = int.tryParse(v ?? '');
-                    return n == null || n < 1 || n > 120 ? '请输入 1–120 秒' : null;
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('自动同步'),
+                  subtitle: const Text('配对后自动上传更改，打开应用时检查更新'),
+                  value: s.autoSync,
+                  onChanged: (value) async {
+                    s.autoSync = value;
+                    await widget.store.persist();
+                    if (value && cloud.paired) await cloud.sync();
+                    if (mounted) setState(() {});
                   },
                 ),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: saveAI,
-                    child: const Text('保存 AI 配置'),
+              ],
+            ),
+            SectionHeading(cloud.paired ? '设备配对' : '连接设备'),
+            Panel(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+              divided: false,
+              children: [
+                Form(
+                  key: cloudForm,
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        key: const Key('cloudServer'),
+                        controller: server,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(labelText: '服务器地址'),
+                        validator: url,
+                        keyboardType: TextInputType.url,
+                        autocorrect: false,
+                      ),
+                      const SizedBox(height: 18),
+                      TextFormField(
+                        controller: name,
+                        textInputAction: TextInputAction.next,
+                        decoration: const InputDecoration(labelText: '设备名称'),
+                        maxLength: 80,
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? '请填写设备名称' : null,
+                      ),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        key: const Key('pairCode'),
+                        controller: code,
+                        obscureText: true,
+                        enableSuggestions: false,
+                        decoration: const InputDecoration(
+                          labelText: '一次性配对码',
+                          helperText: '从服务器管理页生成',
+                        ),
+                        autocorrect: false,
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? '请填写配对码' : null,
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FilledButton(
+                              onPressed: busy ? null : pair,
+                              child: Text(
+                                busy
+                                    ? '连接中…'
+                                    : cloud.paired
+                                    ? '重新配对'
+                                    : '连接并配对',
+                              ),
+                            ),
+                          ),
+                          if (cloud.paired)
+                            TextButton(
+                              onPressed: busy
+                                  ? null
+                                  : () async {
+                                      await cloud.disconnect();
+                                      if (mounted) setState(() {});
+                                      toast('已断开，本地任务保留');
+                                    },
+                              style: TextButton.styleFrom(
+                                foregroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .error,
+                              ),
+                              child: const Text('断开'),
+                            ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+
+            const SizedBox(height: 10),
+            const HintLine(
+              '更换服务器后需重新配对。删除任务也会同步到其他设备。',
+              icon: Icons.info_outline_rounded,
+            ),
+            const SectionHeading('AI 录入'),
+            Panel(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+              divided: false,
+              children: [
+                const HintLine(
+                  '快录先保存在本机，识别失败时保留本地结果。',
+                  icon: Icons.auto_awesome_outlined,
+                ),
+                const SizedBox(height: 20),
+                Form(
+                  key: aiForm,
+                  child: Column(
+                    children: [
+                      DropdownButtonFormField<String>(
+                        key: const Key('aiMode'),
+                        initialValue: mode,
+                        isExpanded: true,
+                        selectedItemBuilder: (context) => const [
+                          Text('服务器 AI 配置', overflow: TextOverflow.ellipsis),
+                          Text('App 内配置', overflow: TextOverflow.ellipsis),
+                          Text('仅本地解析', overflow: TextOverflow.ellipsis),
+                        ],
+                        decoration: const InputDecoration(labelText: '解析方式'),
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'server',
+                            child: Text('服务器 AI 配置'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'local',
+                            child: Text('App 内配置 OpenAI 兼容接口'),
+                          ),
+                          DropdownMenuItem(value: 'off', child: Text('仅本地解析')),
+                        ],
+                        onChanged: (v) => setState(() => mode = v!),
+                      ),
+                      if (mode == 'server')
+                        const Padding(
+                          padding: EdgeInsets.only(top: 10, bottom: 6),
+                          child: HintLine('使用管理页中的地址、模型和密钥。配对后，识别结果会自动更新到原任务。'),
+                        ),
+                      if (mode == 'local') ...[
+                        const SizedBox(height: 18),
+                        TextFormField(
+                          key: const Key('aiBase'),
+                          controller: base,
+                          textInputAction: TextInputAction.next,
+                          decoration: const InputDecoration(
+                            labelText: 'OpenAI 兼容地址',
+                            hintText: 'https://api.example.com/v1',
+                          ),
+                          validator: url,
+                          keyboardType: TextInputType.url,
+                          autocorrect: false,
+                        ),
+                        const SizedBox(height: 18),
+                        TextFormField(
+                          key: const Key('aiModel'),
+                          controller: model,
+                          textInputAction: TextInputAction.next,
+                          decoration: const InputDecoration(labelText: '模型名称'),
+                          validator: (v) =>
+                              v == null || v.trim().isEmpty ? '请填写模型名称' : null,
+                          autocorrect: false,
+                        ),
+                        const SizedBox(height: 18),
+                        TextFormField(
+                          controller: keyInput,
+                          textInputAction: TextInputAction.next,
+                          obscureText: true,
+                          enableSuggestions: false,
+                          autocorrect: false,
+                          decoration: InputDecoration(
+                            labelText: 'API Key',
+                            helperText: cloud.hasAIKey
+                                ? '已保存；留空保留原密钥'
+                                : '密钥保存在本机安全存储，不会同步',
+                          ),
+                        ),
+                        if (cloud.hasAIKey)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: () async {
+                                await cloud.saveAIKey('');
+                                if (mounted) setState(() {});
+                                toast('本机 AI 密钥已清除');
+                              },
+                              child: const Text('清除已有密钥'),
+                            ),
+                          ),
+                      ],
+                      const SizedBox(height: 18),
+                      TextFormField(
+                        key: const Key('aiTimeout'),
+                        controller: timeout,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: mode == 'server'
+                              ? '云端 AI 处理时间 / 秒'
+                              : 'AI 超时 / 秒',
+                          helperText: mode == 'server'
+                              ? '后台至少等待 60 秒，不阻塞输入；上限仍受服务器配置约束'
+                              : '1–120 秒，失败时保留本地任务',
+                        ),
+                        validator: (v) {
+                          final n = int.tryParse(v ?? '');
+                          return n == null || n < 1 || n > 120
+                              ? '请输入 1–120 秒'
+                              : null;
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: saveAI,
+                          child: const Text('保存 AI 配置'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     ),
   );

@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   backend:
+    if: ${{ !startsWith(github.ref, 'refs/heads/ci/ios-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +19,7 @@ jobs:
       - run: pip install -r server/requirements.txt pytest
       - run: python -m pytest server/tests -q
   android-web:
+    if: ${{ !startsWith(github.ref, 'refs/heads/ci/ios-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,8 +51,11 @@ jobs:
             build/web/
   ios-unsigned:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
@@ -58,9 +63,29 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
-      - name: Archive unsigned app
-        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app jide-ios-unsigned.zip
+      - name: Package unsigned device IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d "$RUNNER_TEMP/jide-ipa.XXXXXX")"
+          mkdir -p "$stage/Payload"
+          app="$stage/Payload/Runner.app"
+          ditto --norsrc build/ios/iphoneos/Runner.app "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = top.yanjie233.jide
+          test "$(/usr/libexec/PlistBuddy -c 'Print :DTPlatformName' "$app/Info.plist")" = iphoneos
+          test ! -e "$app/embedded.mobileprovision"
+          for binary in Runner Frameworks/App.framework/App Frameworks/Flutter.framework/Flutter; do
+            xcrun lipo "$app/$binary" -verify_arch arm64
+            chmod 755 "$app/$binary"
+          done
+          cd "$stage"
+          zip -qry "$GITHUB_WORKSPACE/jide-ios-unsigned.ipa" Payload
+          cd "$GITHUB_WORKSPACE"
+          unzip -tq jide-ios-unsigned.ipa
+          shasum -a 256 jide-ios-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: jide-ios-unsigned
-          path: jide-ios-unsigned.zip
+          path: jide-ios-unsigned.ipa
+          if-no-files-found: error
+          compression-level: 0

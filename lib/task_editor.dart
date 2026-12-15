@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'domain.dart';
-import 'main.dart' show blue, priorityColors;
+import 'design.dart';
 
 class TaskEditor extends StatefulWidget {
   final TaskStore store;
@@ -78,6 +78,7 @@ class _TaskEditorState extends State<TaskEditor> {
     return await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
+            scrollable: true,
             title: const Text('放弃未保存的修改？'),
             content: const Text('返回后，本次修改不会保存。'),
             actions: [
@@ -137,206 +138,240 @@ class _TaskEditorState extends State<TaskEditor> {
       appBar: AppBar(
         title: Text(widget.task == null ? '新建任务' : '编辑任务'),
         actions: [
-          TextButton(
+          FilledButton(
             key: const Key('editorSave'),
+            style: FilledButton.styleFrom(minimumSize: const Size(64, 38)),
             onPressed: saving ? null : save,
             child: Text(saving ? '保存中' : '保存'),
           ),
           const SizedBox(width: 12),
         ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: Form(
-            key: form,
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                TextFormField(
-                  key: const Key('taskTitle'),
-                  controller: title,
-                  maxLength: 300,
-                  minLines: 1,
-                  maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: '要做什么',
-                    hintText: '例如：去南门拿顺丰快递',
-                  ),
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? '请填写任务标题' : null,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: anchor,
-                  maxLength: 80,
-                  decoration: const InputDecoration(
-                    labelText: '行动锚点（地点或关键提示）',
-                    hintText: '例如：南门顺丰 · 一眼知道去哪做什么',
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: note,
-                  maxLength: 5000,
-                  minLines: 3,
-                  maxLines: 8,
-                  textAlignVertical: TextAlignVertical.top,
-                  decoration: const InputDecoration(
-                    labelText: '备注',
-                    hintText: '取件码、地址或需要带的东西',
-                  ),
-                ),
-                const SizedBox(height: 16),
-                heading('优先级'),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (var p = 0; p < 4; p++)
-                      ChoiceChip(
-                        label: Text(priorities[p]),
-                        selected: draft.priority == p,
-                        selectedColor: priorityColors[p].withValues(alpha: .16),
-                        onSelected: (_) => edit(() {
-                          draft.priority = p;
-                          if (!customInterval) {
-                            interval.text =
-                                '${widget.store.settings.intervals[p]}';
-                          }
-                        }),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                heading('截止与提醒'),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.event_outlined, color: blue),
-                  title: const Text('截止时间'),
-                  subtitle: Text(dateText(draft.due)),
-                  trailing: draft.due == null
-                      ? const Icon(Icons.chevron_right)
-                      : IconButton(
-                          tooltip: '清除截止时间',
-                          onPressed: () => edit(() => draft.due = null),
-                          icon: const Icon(Icons.close),
-                        ),
-                  onTap: chooseDate,
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final option in ['今天 18:00', '明天 09:00'])
-                      ActionChip(
-                        label: Text(option),
-                        onPressed: () {
-                          final n = DateTime.now();
-                          edit(
-                            () => draft.due = option.startsWith('今天')
-                                ? DateTime(n.year, n.month, n.day, 18)
-                                : DateTime(n.year, n.month, n.day + 1, 9),
-                          );
-                        },
-                      ),
-                  ],
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('单独设置提醒间隔'),
-                  subtitle: Text(
-                    '默认每 ${widget.store.settings.intervals[draft.priority]} 分钟催办一次',
-                  ),
-                  value: customInterval,
-                  onChanged: (v) => edit(() => customInterval = v),
-                ),
-                if (customInterval)
+
+      body: PageFrame(
+        child: Form(
+          key: form,
+          child: ListView(
+            key: const PageStorageKey('task-editor'),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              Panel(
+                padding: const EdgeInsets.fromLTRB(14, 20, 14, 6),
+                divided: false,
+                children: [
                   TextFormField(
-                    controller: interval,
-                    keyboardType: TextInputType.number,
+                    key: const Key('taskTitle'),
+                    controller: title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    maxLength: 300,
+                    minLines: 1,
+                    maxLines: 3,
                     decoration: const InputDecoration(
-                      labelText: '提醒间隔',
-                      suffixText: '分钟 · 1–1440',
+                      labelText: '要做什么',
+                      hintText: '例如：去南门拿顺丰快递',
                     ),
-                    validator: (v) {
-                      final n = int.tryParse(v ?? '');
-                      return n == null || n < 1 || n > 1440
-                          ? '请输入 1–1440 之间的整数'
-                          : null;
-                    },
+                    validator: (v) =>
+                        v == null || v.trim().isEmpty ? '请填写任务标题' : null,
                   ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Text(
-                    '截止时开始催办。稍后提醒保留截止时间，改期会调整截止时间。未设时间的任务只保存在列表中。',
-                    style: TextStyle(fontSize: 12),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: anchor,
+                    maxLength: 80,
+                    textInputAction: TextInputAction.next,
+                    decoration: const InputDecoration(
+                      labelText: '地点或关键提示',
+                      hintText: '例如：南门顺丰',
+                    ),
                   ),
-                ),
-                const SizedBox(height: 26),
-                heading('周期任务'),
-                const SizedBox(height: 10),
-                DropdownButtonFormField<String>(
-                  initialValue: draft.repeat,
-                  items: repeatLabels
-                      .map((v) => DropdownMenuItem(value: v, child: Text(v)))
-                      .toList(),
-                  onChanged: (v) => edit(() => draft.repeat = v!),
-                  decoration: const InputDecoration(labelText: '重复规则'),
-                ),
-                if (draft.repeat == '自定义间隔')
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: TextFormField(
-                      controller: custom,
+                  const SizedBox(height: 8),
+                  TextFormField(
+                    controller: note,
+                    maxLength: 5000,
+                    minLines: 2,
+                    maxLines: 8,
+                    textAlignVertical: TextAlignVertical.top,
+                    decoration: const InputDecoration(
+                      labelText: '备注',
+                      alignLabelWithHint: true,
+                      hintText: '取件码、地址或需要带的东西',
+                    ),
+                  ),
+                ],
+              ),
+              const SectionHeading('优先级'),
+              Wrap(
+                spacing: 6,
+                runSpacing: 8,
+                children: [
+                  for (var p = 0; p < 4; p++)
+                    ChoiceChip(
+                      label: Text(
+                        priorities[p],
+                        style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                          fontSize: 13,
+                          color: draft.priority == p
+                              ? priorityInk(context, p)
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      side: BorderSide(
+                        color: draft.priority == p
+                            ? priorityInk(context, p)
+                            : Colors.transparent,
+                      ),
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+                      selected: draft.priority == p,
+                      selectedColor: priorityInk(
+                        context,
+                        p,
+                      ).withValues(alpha: .11),
+                      onSelected: (_) => edit(() {
+                        draft.priority = p;
+                        if (!customInterval) {
+                          interval.text =
+                              '${widget.store.settings.intervals[p]}';
+                        }
+                      }),
+                    ),
+                ],
+              ),
+              const SectionHeading('截止与提醒'),
+              Panel(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 15),
+                divided: false,
+                children: [
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const IconTile(Icons.event_outlined),
+                    title: const Text('截止时间'),
+                    subtitle: Text(dateText(draft.due)),
+                    trailing: draft.due == null
+                        ? const Icon(Icons.chevron_right)
+                        : IconButton(
+                            tooltip: '清除截止时间',
+                            onPressed: () => edit(() => draft.due = null),
+                            icon: const Icon(Icons.close),
+                          ),
+                    onTap: chooseDate,
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final option in ['今天 18:00', '明天 09:00'])
+                        ActionChip(
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainer,
+                          label: Text(
+                            option,
+                            style: Theme.of(context).textTheme.labelLarge!
+                                .copyWith(
+                                  fontSize: 13,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                          onPressed: () {
+                            final n = DateTime.now();
+                            edit(
+                              () => draft.due = option.startsWith('今天')
+                                  ? DateTime(n.year, n.month, n.day, 18)
+                                  : DateTime(n.year, n.month, n.day + 1, 9),
+                            );
+                          },
+                        ),
+                    ],
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('单独设置提醒间隔'),
+                    subtitle: Text(
+                      '默认每 ${widget.store.settings.intervals[draft.priority]} 分钟催办一次',
+                    ),
+                    value: customInterval,
+                    onChanged: (v) => edit(() => customInterval = v),
+                  ),
+                  if (customInterval)
+                    TextFormField(
+                      controller: interval,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        labelText: '每隔多少天',
-                        suffixText: '天',
+                        labelText: '提醒间隔',
+                        suffixText: '分钟',
+                        helperText: '1–1440 分钟',
                       ),
                       validator: (v) {
                         final n = int.tryParse(v ?? '');
-                        return n == null || n < 1 || n > 365
-                            ? '请输入 1–365 天'
+                        return n == null || n < 1 || n > 1440
+                            ? '请输入 1–1440 之间的整数'
                             : null;
                       },
                     ),
+                  const SizedBox(height: 6),
+                  const HintLine('截止后开始催办。选择稍后提醒会保留截止时间，未设时间的任务只留在列表中。'),
+                ],
+              ),
+              const SectionHeading('重复和排序'),
+              Panel(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 4),
+                divided: false,
+                children: [
+                  DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    initialValue: draft.repeat,
+                    items: repeatLabels
+                        .map((v) => DropdownMenuItem(value: v, child: Text(v)))
+                        .toList(),
+                    onChanged: (v) => edit(() => draft.repeat = v!),
+                    decoration: const InputDecoration(labelText: '重复规则'),
                   ),
-                if (draft.repeat != '不重复')
+                  if (draft.repeat == '自定义间隔')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: TextFormField(
+                        controller: custom,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: '每隔多少天',
+                          suffixText: '天',
+                        ),
+                        validator: (v) {
+                          final n = int.tryParse(v ?? '');
+                          return n == null || n < 1 || n > 365
+                              ? '请输入 1–365 天'
+                              : null;
+                        },
+                      ),
+                    ),
+                  if (draft.repeat != '不重复')
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('上一期未完成也生成下一期'),
+                      subtitle: const Text('关闭后，等待上一期结算再补生成；离开很久只补最近一期。'),
+                      value: draft.generateIfPending,
+                      onChanged: (v) => edit(() => draft.generateIfPending = v),
+                    ),
+                  const SizedBox(height: 4),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('上一期未完成也生成下一期'),
-                    subtitle: const Text('关闭后，等待上一期结算再补生成；离开很久只补最近一期。'),
-                    value: draft.generateIfPending,
-                    onChanged: (v) => edit(() => draft.generateIfPending = v),
+                    title: const Text('手动置顶'),
+                    subtitle: const Text('置顶任务排在所有优先级之前'),
+                    value: draft.pinned,
+                    onChanged: (v) => edit(() => draft.pinned = v),
                   ),
-                const SizedBox(height: 12),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('手动置顶'),
-                  subtitle: const Text('置顶任务排在所有优先级之前'),
-                  value: draft.pinned,
-                  onChanged: (v) => edit(() => draft.pinned = v),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: saving ? null : save,
-                  icon: const Icon(Icons.check),
-                  label: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    child: Text('保存任务'),
-                  ),
-                ),
-                const SizedBox(height: 24),
-              ],
-            ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: saving ? null : save,
+                icon: const Icon(Icons.check_rounded),
+                label: Text(saving ? '保存中…' : '保存任务'),
+              ),
+            ],
           ),
         ),
       ),
     ),
-  );
-  Widget heading(String text) => Text(
-    text,
-    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
   );
 }

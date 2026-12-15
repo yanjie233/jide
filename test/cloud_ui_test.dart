@@ -51,11 +51,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.byKey(const Key('aiMode')),
-      350,
+      find.byKey(const Key('aiMode')).hitTestable(),
+      220,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.byKey(const Key('aiMode')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('aiMode')).hitTestable());
     await tester.pumpAndSettle();
     await tester.tap(find.text('App 内配置 OpenAI 兼容接口').last);
     await tester.pumpAndSettle();
@@ -65,9 +66,12 @@ void main() {
       250,
       scrollable: find.byType(Scrollable).first,
     );
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(3), 'https://ai.example/v1');
-    await tester.enterText(fields.at(4), 'custom-model');
+    final base = find.byKey(const Key('aiBase'));
+    final model = find.byKey(const Key('aiModel'));
+    await tester.ensureVisible(base);
+    await tester.enterText(base, 'https://ai.example/v1');
+    await tester.ensureVisible(model);
+    await tester.enterText(model, 'custom-model');
     await tester.scrollUntilVisible(
       find.byKey(const Key('aiTimeout')),
       300,
