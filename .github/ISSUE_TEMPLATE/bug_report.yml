@@ -1,4 +1,4 @@
-name: Bug report
+name: 问题反馈
 description: 报告可复现的问题；安全问题请私下反馈。
 body:
   - type: input

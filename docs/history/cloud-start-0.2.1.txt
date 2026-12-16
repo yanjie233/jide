@@ -1,7 +1,9 @@
-记得 0.2.1+3 云同步版
+历史交付说明：记得 0.2.1+3 云同步版
 
-后台：https://[2001:db8::1]:44111
-APK直链：https://[2001:db8::1]:44111/downloads/jide-cloud-0.2.1.apk
+本文件只保留当时的交付记录，不是当前安装指南。旧默认地址和自签名证书方案已停用，现行步骤见 [服务端部署指南](../SERVER_DEPLOYMENT.md)。历史地址统一替换为 IANA 文档保留地址 `cloud.example.com` / `192.0.2.1`；它们只是示例，已不对应可访问服务。
+
+后台：https://cloud.example.com:44111
+APK直链：https://cloud.example.com:44111/downloads/jide-cloud-0.2.1.apk
 已校验直链全量下载与本地包的 SHA-256 一致。
 管理员密码：使用你指定的密码（不在文件中记录）。
 

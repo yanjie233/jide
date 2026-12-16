@@ -19,7 +19,7 @@ sudo apt-get install -y python3.13 python3.13-venv nginx certbot unzip curl ca-c
 
 ## 2. 下载与核验
 
-从 [Release](https://github.com/yanjie233/jide/releases/tag/v0.2.9-beta.1) 下载 `jide-server-0.2.9-beta.1.zip` 和 `SHA256SUMS.txt`。仓库当前私有，可通过已登录浏览器或 `gh release download` 下载，勿把 token 拼入 URL。
+从 [Release](https://github.com/yanjie233/jide/releases/tag/v0.2.9-beta.1) 下载 `jide-server-0.2.9-beta.1.zip` 和 `SHA256SUMS.txt`。仓库和 Release 已公开，可直接使用浏览器下载；已配置 GitHub CLI 的使用者也可运行 `gh release download`。公开附件无需在 URL 中携带 token。
 
 ```sh
 sha256sum jide-server-0.2.9-beta.1.zip

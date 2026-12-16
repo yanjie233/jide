@@ -38,7 +38,7 @@
     "Warning": 18
   },
   "dart_analyze": "passed",
-  "independent_static_review": "artifacts/jide-island-review-0.2.5.json",
+  "independent_static_review": "docs/evidence/release-0.2.5/jide-island-review-0.2.5.json",
   "signing_certificate_sha256": "0dc0a3a1d2966fe81f1d0098a64b21a3020cff285513aa1a25fd629630e83a36",
   "signing_schemes_verified": [
     "v1 with --min-sdk-version 23",

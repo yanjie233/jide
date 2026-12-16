@@ -62,26 +62,15 @@ app.*.map.json
 *.keystore
 key.properties
 
-# Release binaries live in the local delivery directory and GitHub Release only
-/artifacts/release-*/
-/artifacts/*.apk
-artifacts/*.aab
-artifacts/*.ipa
-artifacts/*.zip
-artifacts/*.manifest.json
-artifacts/*.SHA256SUMS.txt
-# Admin screenshots can contain ephemeral pairing codes
-artifacts/cloud-admin-*.png
+# Local delivery output; curated evidence lives under docs/evidence/
+/artifacts/*
+!/artifacts/README.md
 
 # Runtime cloud credentials and database
 __pycache__/
 .pytest_cache/
 .venv/
 .local/
-artifacts/*.tar.gz
-artifacts/SHA256SUMS.txt
-artifacts/release-manifest.json
-artifacts/SERVER_DEPLOYMENT.md
 *.sqlite3*
 *.sqlite
 *.sqlite-*
@@ -92,13 +81,14 @@ server/secrets.json
 .env
 .env.*
 
-# Credentials and generated device evidence
+# Credentials and local platform state
 **/secrets.json
 **/local.properties
 **/key.properties
 **/.kotlin/
-artifacts/device-check/
-artifacts/jide-telegram-delivery-*.json
+
+# Historical screenshots without confirmed data provenance are not versioned
+/docs/evidence/release-0.2.6/keyboard-visible.png
 
 # Only explicitly curated evidence logs are versioned
 !docs/evidence/**/*.log

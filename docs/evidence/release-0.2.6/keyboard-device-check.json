@@ -11,5 +11,6 @@
   "synthetic_input": "926026",
   "quick_save_task_visible_after_submission": true,
   "crash_buffer_empty": true,
-  "image": "keyboard-visible.png"
+  "image": null,
+  "image_note": "历史截图的数据来源未确认，已从当前受跟踪文件移除；保留当时文字记录，不新增验收结论。"
 }

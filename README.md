@@ -4,7 +4,7 @@
 
 @ Yanjie233 · [GPL-3.0-only](LICENSE) · 测试版本 **0.2.9-beta.1**
 
-项目仍在测试阶段。仓库目前保持私有，已按开源项目方式整理源码、许可证、贡献流程和发布资料；下载需要仓库访问权限。
+项目已公开，当前为测试版本。源码采用 GPL-3.0-only，客户端、服务端与校验文件可从 Release 直接下载。欢迎通过 [Issue](https://github.com/yanjie233/jide/issues) 报告问题、通过 [Pull Request](https://github.com/yanjie233/jide/pulls) 贡献修改。
 
 ## 下载与开始使用
 
@@ -40,7 +40,25 @@ Android 的桌面组件、WorkManager、小米焦点通知与手动 Root 诊断�
 
 **Web** 可构建为界面预览；存储、TLS / CORS 和原生功能受浏览器限制。本次 Release 不提供 Web 安装包。
 
+## 技术栈与目录
+
+客户端使用 Flutter / Dart，Android 原生功能使用 Kotlin，iOS 原生界面使用 Swift / UIKit；本地存储使用 SQLite。服务端使用 Python、FastAPI、Uvicorn 和 SQLite，管理页为 HTML / CSS / JavaScript，构建与检查由 GitHub Actions 执行。
+
+```text
+lib/                  Flutter 客户端、任务规则与同步
+android/、ios/、web/   各平台宿主工程
+packages/jide_island/  Android 焦点通知与 Root 诊断插件
+assets/、shaders/     品牌资源、第三方许可与玻璃 Shader
+server/               API、管理页、部署模板与服务端测试
+test/                 Flutter 回归测试
+tool/                 构建、打包、诊断与验收工具
+docs/                 使用、开发、部署、历史与验证资料
+artifacts/            本地生成物，仅提交目录说明
+```
+
 ## 文档导航
+
+完整分类索引见 [docs/README.md](docs/README.md)，工具用途和执行条件见 [tool/README.md](tool/README.md)。
 
 - [使用指南](docs/USER_GUIDE.md)：本地任务、备份、配对和 AI 配置。
 - [服务端部署](docs/SERVER_DEPLOYMENT.md)：安装、HTTPS、启动、配对、备份、升级、回滚和排障。
@@ -66,7 +84,7 @@ flutter test --no-pub
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r server/requirements.lock.txt -r server/requirements-dev.txt
-.venv/bin/python -m pytest server/tests -q
+.venv/bin/python -m pytest server/tests tool/tests -q
 python3 tool/check_repository.py
 ```
 

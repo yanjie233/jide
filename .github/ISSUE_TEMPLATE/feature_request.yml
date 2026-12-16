@@ -1,0 +1,21 @@
+name: 功能建议
+description: 描述使用场景和希望改善的行为。
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景和遇到的问题
+      description: 说明在哪个平台、进行什么操作时遇到限制。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望实现的行为
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已尝试的办法或补充信息
+      description: 请勿提交私人任务、配对码、密码、token 或 Key。

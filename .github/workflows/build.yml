@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r server/requirements.lock.txt -r server/requirements-dev.txt
-      - run: python -m pytest server/tests -q
+      - run: python -m pytest server/tests tool/tests -q
       - run: python tool/check_repository.py
       - run: python tool/package_delivery.py --out build/release
       - uses: actions/upload-artifact@v4

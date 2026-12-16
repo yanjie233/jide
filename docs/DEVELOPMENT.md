@@ -20,7 +20,7 @@ flutter analyze --no-pub
 flutter test --no-pub --reporter expanded
 python3 -m venv .venv
 .venv/bin/pip install -r server/requirements.lock.txt -r server/requirements-dev.txt
-.venv/bin/python -m pytest server/tests -q
+.venv/bin/python -m pytest server/tests tool/tests -q
 python3 tool/check_repository.py
 ```
 
@@ -67,7 +67,7 @@ python3 tool/check_repository.py
 python3 tool/package_delivery.py --out artifacts
 ```
 
-脚本以 Git index 选择文件、以工作树内容打包，不会自动包含未暂存新文件；生成完整源码 ZIP、逐文件 manifest、服务端 ZIP 与 SHA256SUMS。包内含 `SOURCE_MANIFEST.json` 和构建提交，保留 wrapper 执行位。数据库、私钥、签名材料、缓存和二进制产物被拒绝。生成后解压并运行实际测试。
+脚本先确认工作树干净，再以 Git 跟踪文件选择源码、读取当前已提交的内容；存在已暂存、未暂存或未跟踪改动时会拒绝打包。生成完整源码 ZIP、逐文件 manifest、服务端 ZIP 与 SHA256SUMS。包内含 `SOURCE_MANIFEST.json` 和构建提交，保留 wrapper 执行位。数据库、私钥、签名材料、缓存和二进制产物被拒绝。生成后解压并运行实际测试。
 
 APK / IPA / ZIP 仅放 Release，Git 保存源码与筛选后的证据。
 

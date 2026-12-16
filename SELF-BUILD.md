@@ -20,6 +20,10 @@ Flutter 179 项通过、Android 原生 31 项、lint 0 错误 / 15 警告。Andr
 
 iOS 0.2.8 设备 IPA 云编译成功，验证包名、版本、ARM64、设备平台与可执行位；iOS 26 预览来自模拟器，没有签名及真机安装。历史构建记录见 [run 49477002732](https://github.com/yanjie233/jide/actions/runs/49477002732)。
 
+## 公开仓库维护
+
+`main` 上的文档导航、贡献入口和历史证据目录已按公开仓库整理。此次维护不改变客户端 / 服务端行为或版本；`v0.2.9-beta.1` 标签和 Release 附件继续对应各自记录的构建提交。新提交的检查结果见 [Actions](https://github.com/yanjie233/jide/actions/workflows/build.yml)。
+
 ## 资料边界
 
 二进制放 Release，Git 保存源码、资源与脱敏证据。配置、数据库、私钥与签名材料不进入发行。当前 Release 不更新既有生产服务。部署自己的服务器请按 [独立指南](docs/SERVER_DEPLOYMENT.md)，不要复制历史机器位置或服务地址。

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用与部署文档
+    url: https://github.com/yanjie233/jide/blob/main/docs/README.md
+    about: 使用说明、服务端部署、开发构建和已知问题。
+  - name: 安全问题
+    url: https://github.com/yanjie233/jide/blob/main/SECURITY.md
+    about: 按安全反馈说明私下联系；不要在公开 Issue 提交凭据或可利用细节。

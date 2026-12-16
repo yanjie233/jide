@@ -21,7 +21,7 @@
   "lint_errors": 0,
   "lint_warnings": 18,
   "packaging_only_change": true,
-  "functional_test_reference": "artifacts/jide-island-acceptance-0.2.4.json",
+  "functional_test_reference": "docs/evidence/release-0.2.4/jide-island-acceptance-0.2.4.json",
   "device": {
     "apk": "/workspace/jide/artifacts/jide-cloud-0.2.4-arm64.apk",
     "sha256": "305ec2bdf637df72de6ed33a5252436735e0299b8b7766290595070a31f6a790",
